@@ -1,5 +1,6 @@
 // مكتبة الرسوم القابلة لإعادة الاستعمال (المنطقة A، إحداثيات محلية 820×500)
 // كل نوع كيتختار من ملف الحلقة: { "type": "hero", "at": "كلمة", ... }
+import { DIR, LANG, setLang, tr } from './lang';
 import React from 'react';
 import { Easing, Img, staticFile } from 'remotion';
 import { FONT } from '../theme';
@@ -16,7 +17,7 @@ const At: React.FC<{ x: number; y: number; at?: number; children: React.ReactNod
   return <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${0.3 + 0.7 * s})`, opacity: Math.min(1, s * 1.6) }}>{children}</div>;
 };
 const T: React.FC<{ size: number; color?: string; weight?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ size, color = '#fff', weight = 800, children, style }) => (
-  <div style={{ fontFamily: FONT, fontWeight: weight, fontSize: size, color, direction: 'rtl', whiteSpace: 'nowrap', lineHeight: 1.2, textAlign: 'center', textShadow: '0 4px 18px #000a', ...style }}>{children}</div>
+  <div style={{ fontFamily: FONT, fontWeight: weight, fontSize: size, color, direction: DIR, whiteSpace: 'nowrap', lineHeight: 1.2, textAlign: 'center', textShadow: '0 4px 18px #000a', ...style }}>{children}</div>
 );
 const fit = (s: string, base: number, max: number) => Math.round(base * Math.min(1, max / Math.max(1, [...s].length)));
 
@@ -79,7 +80,7 @@ export const RenderBlock: React.FC<{ b: Block; color: string; partEnd: number }>
       const stamp = b.stamp ? sp(b.at + 0.6, 8, 200) : 0;
       return (
         <At at={b.at} x={CX} y={H / 2}>
-          <div style={{ position: 'relative', width: 560, padding: 30, borderRadius: 24, background: '#f5f5f5', boxShadow: '0 20px 60px #0009', direction: 'rtl' }}>
+          <div style={{ position: 'relative', width: 560, padding: 30, borderRadius: 24, background: '#f5f5f5', boxShadow: '0 20px 60px #0009', direction: DIR }}>
             <div style={{ position: 'relative', display: 'inline-block', fontFamily: FONT, fontWeight: 900, fontSize: 52, color: strike > 0.5 ? '#9e9e9e' : '#212121', marginBottom: 18 }}>
               {b.title}
               <div style={{ position: 'absolute', left: -6, right: -6, top: '52%', height: 8, background: '#d32f2f', transform: `scaleX(${strike})`, transformOrigin: 'right' }} />
@@ -128,7 +129,7 @@ export const RenderBlock: React.FC<{ b: Block; color: string; partEnd: number }>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 22,
           transform: `translateX(${shake}px) scale(${1.25 - 0.25 * k})` }}>
           {b.lines.map((l: any, i: number) => (
-            <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: fit(l.text, l.size ?? 96, 11), lineHeight: 1.3, direction: 'rtl', whiteSpace: 'nowrap',
+            <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: fit(l.text, l.size ?? 96, 11), lineHeight: 1.3, direction: DIR, whiteSpace: 'nowrap',
               color: l.color ?? '#fff', textShadow: '0 6px 0 #000a, 0 0 40px #000', opacity: Math.min(1, k * 2) }}>
               {l.mark ? <span style={{ display: 'inline-block', lineHeight: 1.25, background: color, padding: '0 20px 6px', borderRadius: 16, boxShadow: `0 0 40px ${color}aa` }}>{l.text}</span> : l.text}
             </div>
@@ -145,7 +146,7 @@ export const RenderBlock: React.FC<{ b: Block; color: string; partEnd: number }>
       return (<>
         {before ? (
           <At at={b.at} x={CX} y={H / 2}>
-            <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 300, color: '#ffd23f', filter: `blur(${4 + 3 * Math.abs(Math.sin(t * 4))}px)`, transform: `scale(${1 + 0.06 * Math.sin(t * 8)})` }}>؟</div>
+            <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 300, color: '#ffd23f', filter: `blur(${4 + 3 * Math.abs(Math.sin(t * 4))}px)`, transform: `scale(${1 + 0.06 * Math.sin(t * 8)})` }}>{tr('q')}</div>
           </At>
         ) : (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18,
@@ -167,14 +168,14 @@ export const RenderBlock: React.FC<{ b: Block; color: string; partEnd: number }>
         {(b.labels ?? []).map((l: any, i: number) => {
           const n = b.labels.length, s2 = sp((l.at ?? b.at) + i * 0.15, 12, 200);
           return <div key={i} style={{ position: 'absolute', left: (W / n) * i + W / n / 2, bottom: b.lines ? 150 : 22, transform: `translate(-50%,0) scale(${s2})`, opacity: Math.min(1, s2 * 1.5),
-            background: l.c, padding: '4px 16px', borderRadius: 12, fontFamily: FONT, fontWeight: 900, fontSize: 30, color: '#fff', direction: 'rtl', whiteSpace: 'nowrap',
+            background: l.c, padding: '4px 16px', borderRadius: 12, fontFamily: FONT, fontWeight: 900, fontSize: 30, color: '#fff', direction: DIR, whiteSpace: 'nowrap',
             boxShadow: '0 6px 20px #0008' }}>{l.t}</div>;
         })}
         {b.lines && (
           <div style={{ position: 'absolute', left: 0, right: 0, bottom: 18, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
             {b.lines.map((l: any, i: number) => {
               const k = sp(b.at - 0.75 + i * 0.1, 9, 230);
-              return <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: fit(l.text, l.size ?? 70, 14), lineHeight: 1.25, direction: 'rtl', whiteSpace: 'nowrap', color: l.color ?? '#fff',
+              return <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: fit(l.text, l.size ?? 70, 14), lineHeight: 1.25, direction: DIR, whiteSpace: 'nowrap', color: l.color ?? '#fff',
                 textShadow: '0 5px 0 #000a, 0 0 30px #000', transform: `scale(${1.2 - 0.2 * k})`, opacity: Math.min(1, k * 2) }}>
                 {l.mark ? <span style={{ display: 'inline-block', background: color, padding: '0 16px 4px', borderRadius: 12 }}>{l.text}</span> : l.text}</div>;
             })}
@@ -183,9 +184,9 @@ export const RenderBlock: React.FC<{ b: Block; color: string; partEnd: number }>
       </>);
     }
     case 'question':
-      return <At at={b.at} x={CX} y={H / 2}><div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 330, lineHeight: 1, color: '#ffd23f', transform: `scale(${1 + 0.04 * Math.sin(t * 6)})`, textShadow: '0 0 70px #ffd23f88' }}>؟</div></At>;
+      return <At at={b.at} x={CX} y={H / 2}><div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 330, lineHeight: 1, color: '#ffd23f', transform: `scale(${1 + 0.04 * Math.sin(t * 6)})`, textShadow: '0 0 70px #ffd23f88' }}>{tr('q')}</div></At>;
     case 'recap':
-      return <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, direction: 'rtl' }}>
+      return <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, direction: DIR }}>
         {b.items.map((it: any, i: number) => { const s = sp(b.at + i * 0.3, 10, 180);
           return <div key={i} style={{ width: 140, height: 140, borderRadius: 34, background: `linear-gradient(145deg, ${it.c}, ${it.c}66)`, display: 'flex', alignItems: 'center', justifyContent: 'center',
             transform: `scale(${s}) translateY(${Math.sin(t * 3 + i) * 6}px)`, opacity: Math.min(1, s * 1.5) }}><Emoji e={it.e} size={78} /></div>; })}
@@ -219,7 +220,7 @@ export const RenderBlock: React.FC<{ b: Block; color: string; partEnd: number }>
     }
     case 'text':
       return <div style={{ position: 'absolute', inset: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: b.size ?? 60, color: '#fff', direction: 'rtl', textAlign: 'center', lineHeight: 1.4 }}>{b.text}</div></div>;
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: b.size ?? 60, color: '#fff', direction: DIR, textAlign: 'center', lineHeight: 1.4 }}>{b.text}</div></div>;
     case 'tiles': {
       const n = b.items.length, two = n === 4;
       return <>{b.items.map((it: any, i: number) => {
@@ -233,7 +234,7 @@ export const RenderBlock: React.FC<{ b: Block; color: string; partEnd: number }>
       const max = b.max ?? Math.max(...b.items.map((x: any) => x.v));
       const hgt = Math.min(110, 400 / b.items.length);
       return <>{b.items.map((it: any, i: number) => { const w = lin((it.at ?? b.at) + i * 0.25, (it.at ?? b.at) + 1 + i * 0.25);
-        return <div key={i} style={{ position: 'absolute', left: 50, top: (H - b.items.length * (hgt + 20) + 20) / 2 + i * (hgt + 20), width: 720, height: hgt, direction: 'rtl' }}>
+        return <div key={i} style={{ position: 'absolute', left: 50, top: (H - b.items.length * (hgt + 20) + 20) / 2 + i * (hgt + 20), width: 720, height: hgt, direction: DIR }}>
           <div style={{ position: 'absolute', right: 0, top: 0, height: hgt, width: 560 * (it.v / max) * w, borderRadius: 16, background: it.c ?? color }} />
           <T size={Math.min(40, hgt * 0.45)} style={{ position: 'absolute', right: 20, top: hgt / 2 - 24 }}>{it.l}</T>
           <div style={{ position: 'absolute', left: 0, top: hgt / 2 - 34, fontFamily: FONT, fontWeight: 900, fontSize: 56, color: '#fff', direction: 'ltr' }}>{(it.v * w).toFixed(it.d ?? 0)}{it.u ?? ''}</div>

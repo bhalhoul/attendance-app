@@ -1,4 +1,5 @@
 // كوفر ملفت (1080×1920) — كل ما هو مهم داخل 1080×1440 ف الوسط (قصّ شبكة Instagram)
+import { DIR, LANG, setLang, tr } from './lang';
 import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { FONT } from '../theme';
@@ -22,6 +23,7 @@ export type CoverProps = { spec: CoverSpec; brand: Brand };
 const stroke = (w: number, c = '#000') => ({ WebkitTextStroke: `${w}px ${c}`, paintOrder: 'stroke fill' } as React.CSSProperties);
 
 export const Cover: React.FC<CoverProps> = ({ spec, brand }) => {
+  setLang((spec as any).lang);
   const acc = brand.colors.accent, pri = brand.colors.primary;
   return (
     <AbsoluteFill style={{ background: '#07070f', overflow: 'hidden', fontFamily: FONT }}>
@@ -46,7 +48,7 @@ export const Cover: React.FC<CoverProps> = ({ spec, brand }) => {
 
       {/* المحتوى ف المنطقة 240..1680 */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 260, display: 'flex', justifyContent: 'center' }}>
-        <div style={{ fontWeight: 900, fontSize: 54, color: '#fff', background: pri, padding: '8px 36px', borderRadius: 18, direction: 'rtl',
+        <div style={{ fontWeight: 900, fontSize: 54, color: '#fff', background: pri, padding: '8px 36px', borderRadius: 18, direction: DIR,
           transform: 'rotate(-3deg)', boxShadow: `0 0 40px ${pri}, 0 10px 0 #0008`, border: '4px solid #fff' }}>{spec.kicker}</div>
       </div>
 
@@ -56,7 +58,7 @@ export const Cover: React.FC<CoverProps> = ({ spec, brand }) => {
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 60%, #000c 100%)' }} />
           <div style={{ position: 'absolute', left: 0, right: 0, bottom: 18, display: 'flex' }}>
             {(spec.labels ?? []).map((l, i) => <div key={i} style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
-              <div style={{ background: l.c, padding: '4px 18px', borderRadius: 12, fontWeight: 900, fontSize: 40, color: '#fff', direction: 'rtl' }}>{l.t}</div></div>)}
+              <div style={{ background: l.c, padding: '4px 18px', borderRadius: 12, fontWeight: 900, fontSize: 40, color: '#fff', direction: DIR }}>{l.t}</div></div>)}
           </div>
         </div>
       ) : spec.style === 'versus' && spec.a && spec.b ? (
@@ -75,7 +77,7 @@ export const Cover: React.FC<CoverProps> = ({ spec, brand }) => {
       ) : (
         <div style={{ position: 'absolute', left: 540, top: 640, transform: 'translate(-50%,-50%)', filter: `drop-shadow(0 0 80px ${acc})` }}>
           <Emoji e={spec.e ?? '🔥'} size={420} />
-          <div style={{ position: 'absolute', right: -90, top: -60, fontWeight: 900, fontSize: 300, color: acc, ...stroke(14), transform: 'rotate(12deg)' }}>؟</div>
+          <div style={{ position: 'absolute', right: -90, top: -60, fontWeight: 900, fontSize: 300, color: acc, ...stroke(14), transform: 'rotate(12deg)' }}>{tr('q')}</div>
         </div>
       )}
 
@@ -85,7 +87,7 @@ export const Cover: React.FC<CoverProps> = ({ spec, brand }) => {
           const hl = i === spec.highlight;
           const size = Math.min(hl ? 150 : 120, Math.round(1000 / Math.max(4, [...l].length) * 1.7));
           return (
-            <div key={i} style={{ fontWeight: 900, fontSize: size, lineHeight: 1.18, direction: 'rtl', whiteSpace: 'nowrap', color: hl ? acc : '#fff',
+            <div key={i} style={{ fontWeight: 900, fontSize: size, lineHeight: 1.18, direction: DIR, whiteSpace: 'nowrap', color: hl ? acc : '#fff',
               ...stroke(hl ? 16 : 12), textShadow: '0 14px 0 #000a', transform: hl ? 'rotate(-2deg) scale(1.03)' : undefined }}>{l}</div>
           );
         })}
@@ -94,17 +96,17 @@ export const Cover: React.FC<CoverProps> = ({ spec, brand }) => {
       {spec.badge && (
         <div style={{ position: 'absolute', left: -40, right: -40, top: 1395, height: 96, background: pri, transform: 'rotate(-4deg)', display: 'flex', alignItems: 'center',
           justifyContent: 'center', boxShadow: '0 10px 40px #000a', borderTop: '6px solid #fff', borderBottom: '6px solid #fff' }}>
-          <div style={{ fontWeight: 900, fontSize: 56, color: '#fff', direction: 'rtl', whiteSpace: 'nowrap' }}>{spec.badge}</div>
+          <div style={{ fontWeight: 900, fontSize: 56, color: '#fff', direction: DIR, whiteSpace: 'nowrap' }}>{spec.badge}</div>
         </div>
       )}
 
       <div style={{ position: 'absolute', left: 0, right: 0, top: 1545, display: 'flex', justifyContent: 'center' }}>
-        <div style={{ fontWeight: 900, fontSize: 60, color: '#111', background: acc, padding: '10px 44px', borderRadius: 999, direction: 'rtl', boxShadow: `0 0 50px ${acc}aa, 0 10px 0 #0008`,
+        <div style={{ fontWeight: 900, fontSize: 60, color: '#111', background: acc, padding: '10px 44px', borderRadius: 999, direction: DIR, boxShadow: `0 0 50px ${acc}aa, 0 10px 0 #0008`,
           border: '5px solid #111' }}>{spec.cta}</div>
       </div>
 
       {/* اللوغو */}
-      <div style={{ position: 'absolute', right: 60, top: 1700, display: 'flex', alignItems: 'center', gap: 14, direction: 'rtl' }}>
+      <div style={{ position: 'absolute', right: 60, top: 1700, display: 'flex', alignItems: 'center', gap: 14, direction: DIR }}>
         <Logo brand={brand} size={70} />
         <div style={{ fontWeight: 900, fontSize: 40, color: '#fff' }}>{brand.name}</div>
       </div>

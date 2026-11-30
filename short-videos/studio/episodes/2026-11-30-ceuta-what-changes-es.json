@@ -1,0 +1,303 @@
+{
+  "id": "2026-11-30-ceuta-what-changes-es",
+  "lang": "es",
+  "format": "trend",
+  "dateLabel": "Ceuta",
+  "tempo": 1.08,
+  "gap": 0.3,
+  "lead": 0.2,
+  "tail": 1.0,
+  "voice": {
+    "id": "gpMzl7dbkfC9dIxAqQZT",
+    "name": "Mateo – News",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.2,
+      "use_speaker_boost": true
+    }
+  },
+  "brand": {
+    "tagline": "Las noticias que importan… bilmukhtasar"
+  },
+  "sources": [
+    "El Faro de Ceuta",
+    "laSexta",
+    "elDiario.es",
+    "RTVE",
+    "Ceuta Actualidad",
+    "elEconomista",
+    "Constitución art. 11"
+  ],
+  "covers": [
+    {
+      "lang": "es",
+      "style": "hero",
+      "kicker": "🚨 CEUTA",
+      "e": "🏙️",
+      "lines": [
+        "Vox quiere devolverlos…",
+        "¡y quitar la nacionalidad!"
+      ],
+      "highlight": 1,
+      "badge": "🇲🇦 ¿A quién afecta en Ceuta?",
+      "cta": "La respuesta, al final 👀"
+    }
+  ],
+  "parts": [
+    {
+      "key": "hook",
+      "color": "#C62828",
+      "text": "¡Vox quiere devolver a todos los migrantes que siguen en Ceuta, y sus candidatos hablaron incluso de quitar la nacionalidad! ¿A quién afecta? ¿Y a los residentes con papeles? La respuesta, al final del vídeo.",
+      "visuals": [
+        {
+          "type": "hook",
+          "at": "start",
+          "e": "🏙️",
+          "lines": [
+            {
+              "text": "Ceuta:",
+              "size": 80
+            },
+            {
+              "text": "Vox quiere devolverlos 😳",
+              "size": 80,
+              "mark": true
+            },
+            {
+              "text": "¡y quitar la nacionalidad!",
+              "size": 60,
+              "color": "#ffd23f"
+            }
+          ]
+        }
+      ],
+      "heads": [
+        {
+          "at": "start",
+          "chip": "🚨 Ceuta tras el 29N",
+          "color": "#C62828"
+        },
+        {
+          "at": "quitar",
+          "chip": "🪪 ¿Quitar la nacionalidad?",
+          "color": "#B71C1C"
+        },
+        {
+          "at": "¿Y a los",
+          "chip": "📄 ¿Y los que tienen papeles?",
+          "color": "#2E7D32"
+        },
+        {
+          "at": "La respuesta",
+          "chip": "👇 Respuesta al final",
+          "color": "#FFB300",
+          "textColor": "#111"
+        }
+      ]
+    },
+    {
+      "key": "context",
+      "color": "#2E7D32",
+      "tag": "Resultados",
+      "text": "Primero, los resultados en Ceuta: el PP ganó el escaño con cerca del cuarenta y cinco por ciento, y el PSOE rozó el treinta y ocho. Vox cayó del veintitrés al quince por ciento, tras una participación récord en las barriadas.",
+      "visuals": [
+        {
+          "type": "bars",
+          "at": "start",
+          "max": 50,
+          "items": [
+            {
+              "l": "PP",
+              "v": 45,
+              "c": "#1E5AA8",
+              "u": "%",
+              "at": "el PP"
+            },
+            {
+              "l": "PSOE",
+              "v": 38,
+              "c": "#E30613",
+              "u": "%",
+              "at": "el PSOE"
+            },
+            {
+              "l": "Vox",
+              "v": 15,
+              "c": "#5AB031",
+              "u": "%",
+              "at": "Vox cayó"
+            }
+          ]
+        },
+        {
+          "type": "hero",
+          "at": "tras una",
+          "e": "🗳️",
+          "badge": "74%",
+          "label": "Participación récord en Ceuta"
+        }
+      ],
+      "heads": [
+        {
+          "at": "start",
+          "chip": "🗳️ Ceuta · 29 de noviembre",
+          "color": "#2E7D32"
+        },
+        {
+          "at": "Vox cayó",
+          "chip": "📉 Vox: del 23% al 15%",
+          "color": "#5AB031"
+        },
+        {
+          "at": "tras una",
+          "chip": "🏘️ Récord en las barriadas",
+          "color": "#37474F"
+        }
+      ]
+    },
+    {
+      "key": "build",
+      "color": "#6A1B9A",
+      "tag": "Propuestas",
+      "text": "Tras la entrada de julio, el presidente de Ceuta dice que unos quince mil siguen en la ciudad, y promete con Feijóo un despliegue sin precedentes en la frontera. El PP quiere identificar en siete días a quien entre de forma irregular. Vox quiere devolver a los que quedan y a los menores no acompañados, y sus candidatos en Ceuta proponen quitar la nacionalidad a quien no aporte.",
+      "visuals": [
+        {
+          "type": "hero",
+          "at": "start",
+          "e": "🧍",
+          "badge": "~15K",
+          "label": "Según Vivas: siguen en la ciudad"
+        },
+        {
+          "type": "tiles",
+          "at": "El PP quiere",
+          "items": [
+            {
+              "e": "🔵",
+              "l": "PP: identificar en 7 días",
+              "c": "#1E5AA8",
+              "at": "El PP quiere"
+            },
+            {
+              "e": "✈️",
+              "l": "Vox: devolver a los que quedan",
+              "c": "#5AB031",
+              "at": "Vox quiere"
+            },
+            {
+              "e": "🧒",
+              "l": "Vox: devolver a los menores",
+              "c": "#5AB031",
+              "at": "menores"
+            },
+            {
+              "e": "🪪",
+              "l": "Candidatos Vox: quitar nacionalidad",
+              "c": "#C62828",
+              "at": "proponen"
+            }
+          ]
+        }
+      ],
+      "heads": [
+        {
+          "at": "start",
+          "chip": "🏙️ Vivas: ~15.000 siguen",
+          "color": "#6A1B9A"
+        },
+        {
+          "at": "El PP quiere",
+          "chip": "🔵 PP: identificar en 7 días",
+          "color": "#1E5AA8"
+        },
+        {
+          "at": "Vox quiere",
+          "chip": "🟢 Vox: devoluciones + menores",
+          "color": "#5AB031"
+        },
+        {
+          "at": "proponen",
+          "chip": "🪪 Candidatos Vox: nacionalidad",
+          "color": "#C62828"
+        }
+      ]
+    },
+    {
+      "key": "reveal",
+      "color": "#FF9100",
+      "tag": "Respuesta",
+      "text": "Pero lo importante: el objetivo principal son quienes entraron de forma irregular. ¿Y quitar la nacionalidad? La Constitución prohíbe quitársela a un español de origen. Y Vox necesita al PP, que se distancia de la remigración. Es decir: si vives en Ceuta con papeles o con nacionalidad, no eres el objetivo declarado.",
+      "visuals": [
+        {
+          "type": "reveal",
+          "at": "start",
+          "revealAt": "el objetivo",
+          "e": "🎯",
+          "label": "Objetivo: la entrada irregular",
+          "sub": "No los residentes con papeles"
+        },
+        {
+          "type": "hero",
+          "at": "La Constitución",
+          "e": "📜",
+          "badge": "Art. 11",
+          "label": "Prohibido quitarla a un español de origen"
+        },
+        {
+          "type": "hero",
+          "at": "Es decir",
+          "e": "🏠",
+          "badge": "✅",
+          "label": "¿Papeles o nacionalidad? No eres el objetivo"
+        }
+      ],
+      "heads": [
+        {
+          "at": "start",
+          "chip": "✅ Lo importante",
+          "color": "#FF9100"
+        },
+        {
+          "at": "La Constitución",
+          "chip": "📜 Constitución · artículo 11",
+          "color": "#37474F"
+        },
+        {
+          "at": "Y Vox necesita",
+          "chip": "🔵 El PP se distancia de la remigración",
+          "color": "#1E5AA8"
+        },
+        {
+          "at": "Es decir",
+          "chip": "🏠 Con papeles: no eres el objetivo",
+          "color": "#2E7D32"
+        }
+      ]
+    },
+    {
+      "key": "outro",
+      "color": "#FFB300",
+      "text": "¿Eres de Ceuta? Cuéntanos cómo lo ves, y comparte el vídeo con tu gente.",
+      "visuals": [
+        {
+          "type": "question",
+          "at": "start"
+        }
+      ],
+      "heads": [
+        {
+          "at": "start",
+          "chip": "💬 ¿Eres de Ceuta?",
+          "color": "#E53935"
+        },
+        {
+          "at": "comparte",
+          "chip": "📲 Compártelo con tu gente",
+          "color": "#1E88E5"
+        }
+      ]
+    }
+  ]
+}

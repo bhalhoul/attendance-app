@@ -6,8 +6,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const brand = JSON.parse(fs.readFileSync('studio/brand.json', 'utf8'));
 const ep = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const brand = { ...JSON.parse(fs.readFileSync('studio/brand.json', 'utf8')), ...(ep.brand ?? {}) }; // تعديلات خاصة بالحلقة (مثلاً tagline بالإسبانية)
 const V = { ...brand.voice, ...(ep.voice ?? {}), tempo: ep.tempo ?? ep.voice?.tempo ?? brand.voice.tempo }; // صوت/سرعة خاصة بالحلقة (اختياري)
 const OUTDIR = ep.outDir ?? path.join('studio', 'build');
 const cacheDir = path.join('public', 'voice', 'studio');

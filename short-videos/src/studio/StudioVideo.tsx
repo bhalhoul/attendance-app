@@ -1,4 +1,5 @@
 // استوديو الأخبار — قالب واحد لكل الأشكال (الخبر الأهم / اليوم في دقيقة / خبر سريع)
+import { DIR, LANG, setLang, tr } from './lang';
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile } from 'remotion';
 import { SAFE_AREA } from '../../shared/safe-zones.js';
@@ -38,12 +39,12 @@ const Kicker: React.FC<{ tl: StudioTimeline; p: SPart }> = ({ tl, p }) => {
   const idx = stories.findIndex((x) => x.key === p.key);
   const s = p.sceneStart <= 0.01 ? 1 : sp(p.sceneStart + 0.2, 13, 170);
   return (
-    <div style={{ position: 'absolute', left: SAFE_AREA.left, width: SAFE_AREA.width, top: 258, height: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center', direction: 'rtl' }}>
+    <div style={{ position: 'absolute', left: SAFE_AREA.left, width: SAFE_AREA.width, top: 258, height: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center', direction: DIR }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <Logo brand={tl.brand} size={58} />
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
           <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, color: '#fff', whiteSpace: 'nowrap' }}>{tl.brand.name}</div>
-          <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 20, color: '#ffffff99', direction: 'ltr', textAlign: 'right' }}>{tl.brand.handle}</div>
+          <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 20, color: '#ffffff99', direction: 'ltr', textAlign: DIR === 'rtl' ? 'right' : 'left' }}>{tl.brand.handle}</div>
         </div>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, opacity: s, transform: `translateX(${(1 - s) * -120}px)` }}>
@@ -54,7 +55,7 @@ const Kicker: React.FC<{ tl: StudioTimeline; p: SPart }> = ({ tl, p }) => {
           return (
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: FONT, fontWeight: 900, fontSize: 28, color: done ? '#111' : '#fff', whiteSpace: 'nowrap',
               background: done ? '#ffd23f' : f.color, padding: '4px 18px', borderRadius: 12, boxShadow: `0 0 ${10 + 10 * Math.abs(Math.sin(t * 4))}px ${done ? '#ffd23f' : f.color}` }}>
-              {done ? '✅ الجواب' : <>⏳ الجواب بعد <span style={{ direction: 'ltr', display: 'inline-block', minWidth: 44, textAlign: 'center' }}>{left}ث</span></>}
+              {done ? tr('answer') : <>{tr('answerIn')} <span style={{ direction: 'ltr', display: 'inline-block', minWidth: 44, textAlign: 'center' }}>{left}{tr('sec')}</span></>}
             </div>);
         })() : p.tag && (tl.format === 'minute' || tl.format === 'results') ? (
           <>
@@ -82,7 +83,7 @@ const Captions: React.FC<{ parts: SPart[] }> = ({ parts }) => {
   const o = interpolate(t, [ph.end + 0.1, ph.end + 0.25], [1, 0], clampX);
   return (
     <div style={{ position: 'absolute', left: ZC.left, width: ZC.w, top: ZC.top, height: ZC.h, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', direction: 'rtl', columnGap: 10, rowGap: 8, maxWidth: ZC.w, opacity: k * o, transform: `translateY(${(1 - k) * 30}px)` }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', direction: DIR, columnGap: 10, rowGap: 8, maxWidth: ZC.w, opacity: k * o, transform: `translateY(${(1 - k) * 30}px)` }}>
         {ph.words.map((w, i) => {
           const active = t >= w.start - 0.02 && t < w.end + 0.05;
           return <span key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: 56, lineHeight: 1.3, padding: '0 10px', borderRadius: 12, whiteSpace: 'nowrap',
@@ -125,6 +126,7 @@ const Scene: React.FC<{ p: SPart; last: boolean; tl: StudioTimeline }> = ({ p, l
 };
 
 export const StudioVideo: React.FC<StudioProps> = ({ tl, withAudio, showSafeZones }) => {
+  setLang((tl as any).lang);
   const { t } = useTime();
   const cur = tl.parts.find((p) => t >= p.sceneStart && t < p.sceneEnd) ?? tl.parts[tl.parts.length - 1];
   return (
