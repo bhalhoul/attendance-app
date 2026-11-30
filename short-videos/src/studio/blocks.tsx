@@ -36,7 +36,9 @@ export const RenderBlock: React.FC<{ b: Block; color: string; partEnd: number }>
           <div style={{ position: 'relative', display: 'flex', gap: 30, transform: `translateY(${Math.sin(t * 2) * 6}px)` }}>
             <div style={{ position: 'absolute', inset: -60, borderRadius: '50%', background: `radial-gradient(circle, ${color}55, transparent 65%)` }} />
             <Emoji e={b.e} size={b.e2 ? 170 : 220} />{b.e2 && <Emoji e={b.e2} size={170} />}
-            {b.badge && <div style={{ position: 'absolute', right: -40, bottom: -20, transform: `scale(${sp(b.at + 0.5, 8, 200)})` }}><Emoji e={b.badge} size={110} /></div>}
+            {b.badge && <div style={{ position: 'absolute', right: -40, bottom: -20, transform: `scale(${sp(b.at + 0.5, 8, 200)})` }}>{/[0-9A-Za-z%~\u0600-\u06FF]/.test(b.badge)
+              ? <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 52, color: '#111', background: '#ffd23f', padding: '2px 20px', borderRadius: 16, whiteSpace: 'nowrap', direction: 'ltr', boxShadow: '0 6px 0 #0007, 0 0 30px #ffd23f88' }}>{b.badge}</div>
+              : <Emoji e={b.badge} size={110} />}</div>}
           </div>
         </At>
         {lbl && <At at={b.at + 0.25} x={CX} y={430}><T size={fit(lbl, 52, 16)}>{lbl}</T></At>}
