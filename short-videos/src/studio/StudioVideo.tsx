@@ -104,15 +104,16 @@ const HookTitle: React.FC<{ p: SPart }> = ({ p }) => {
   const h = p.hookTitle!;
   const end = p.start + HOOK_SECS;
   if (t > end + 0.3) return null;
-  const k = p.sceneStart <= 0.01 && t < 0.05 ? 1 : sp(p.sceneStart, 12, 220);
+  const first = p.sceneStart <= 0.01; // أول فريم = الصورة اللي كتوقف المتصفح: كاملة من البداية
+  const k = first ? 1 : sp(p.sceneStart, 12, 220);
   const o = interpolate(t, [end, end + 0.3], [1, 0], clampX);
   const c = h.color ?? '#E53935';
   return (
     <div style={{ position: 'absolute', left: 40, right: 40, top: ZC.top - 30, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: o, direction: DIR }}>
       <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: '#fff', background: c, padding: '6px 28px', borderRadius: 14, boxShadow: `0 0 ${18 + 12 * Math.abs(Math.sin(t * 6))}px ${c}`, transform: `scale(${k})`, whiteSpace: 'nowrap' }}>{h.kicker}</div>
       {h.lines.map((l, i) => {
-        const ki = sp(p.sceneStart + 0.12 * (i + 1), 11, 230);
-        return <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: fitSize(l, 96, 13, 60), lineHeight: 1.15, whiteSpace: 'nowrap', color: i === h.lines.length - 1 ? '#ffd23f' : '#fff',
+        const ki = first ? 1 : sp(p.sceneStart + 0.12 * (i + 1), 11, 230);
+        return <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: fitSize(l, 112, 12, 64), lineHeight: 1.15, whiteSpace: 'nowrap', color: i === h.lines.length - 1 ? '#ffd23f' : '#fff',
           WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', textShadow: '0 8px 30px #000', transform: `scale(${1.25 - 0.25 * ki})`, opacity: Math.min(1, ki * 1.6) }}>{l}</div>;
       })}
     </div>
@@ -151,7 +152,7 @@ const Scene: React.FC<{ p: SPart; last: boolean; tl: StudioTimeline }> = ({ p, l
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #000000aa 0%, #00000000 18%, #00000000 55%, #000000cc 100%)' }} />
         </Group>
         {p.hookTitle && <HookTitle p={p} />}
-        <ZoneB until={p.sceneEnd} items={p.heads.map((h) => ({ at: h.at, node: h.stat ? <BStat value={h.stat} label={h.label ?? ''} color={h.color ?? p.color} />
+        <ZoneB until={p.sceneEnd} items={p.heads.filter((h) => !p.hookTitle || h.at > p.start + HOOK_SECS).map((h) => ({ at: h.at, node: h.stat ? <BStat value={h.stat} label={h.label ?? ''} color={h.color ?? p.color} />
           : <BChip text={h.chip!} color={h.color ?? p.color} textColor={h.textColor} /> }))} />
       </>
     );
