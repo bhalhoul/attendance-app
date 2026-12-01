@@ -6,14 +6,14 @@ import { SAFE_AREA } from '../../shared/safe-zones.js';
 import { SafeZoneOverlay } from '../components/SafeZoneOverlay';
 import { FONT } from '../theme';
 import { clampX, Emoji, FPS, useTime } from '../weeklypro/kit';
-import { BChip, BStat, Group, ZC, ZoneA, ZoneB } from '../weeklypro/layout';
+import { BChip, BStat, fitSize, Group, ZC, ZoneA, ZoneB } from '../weeklypro/layout';
 import { Cinematic, LightSweep, SceneWrap } from '../weeklypro/WeeklyPro';
 import { RenderBlock, type Block } from './blocks';
 
 type Word = { w: string; start: number; end: number };
 type Phrase = { words: Word[]; start: number; end: number };
 type Head = { at: number; chip?: string; stat?: string; label?: string; color?: string; textColor?: string };
-export type SPart = { key: string; clip?: string; full?: boolean; photo?: string; color: string; tag?: string; text: string; visuals: Block[]; heads: Head[]; audio: string;
+export type SPart = { key: string; clip?: string; full?: boolean; photo?: string; hookTitle?: { kicker: string; lines: string[]; color?: string }; color: string; tag?: string; text: string; visuals: Block[]; heads: Head[]; audio: string;
   start: number; end: number; sceneStart: number; sceneEnd: number; words: Word[]; phrases: Phrase[] };
 export type Brand = { name: string; latin: string; handle: string; tagline: string; colors: { primary: string; accent: string };
   formats: Record<string, { label: string; icon: string; color: string }> };
@@ -76,6 +76,7 @@ const Kicker: React.FC<{ tl: StudioTimeline; p: SPart }> = ({ tl, p }) => {
 const Captions: React.FC<{ parts: SPart[] }> = ({ parts }) => {
   const { t } = useTime();
   let cur: { ph: Phrase; color: string } | null = null;
+  for (const p of parts) if (p.hookTitle && t >= p.sceneStart && t <= p.start + HOOK_SECS + 0.3) return null;
   for (const p of parts) for (const ph of p.phrases) if (t >= ph.start - 0.08 && t <= ph.end + 0.25) cur = { ph, color: p.color };
   if (!cur) return null;
   const { ph, color } = cur;
@@ -91,6 +92,29 @@ const Captions: React.FC<{ parts: SPart[] }> = ({ parts }) => {
             textShadow: active ? 'none' : '0 4px 18px #000, 0 2px 0 #000' }}>{w.w}</span>;
         })}
       </div>
+    </div>
+  );
+};
+
+
+const HOOK_SECS = 3.6;
+// عنوان الهوك: كبير وواضح فوق لقطة المذيع الحقيقية — أول ثواني فقط
+const HookTitle: React.FC<{ p: SPart }> = ({ p }) => {
+  const { t, sp } = useTime();
+  const h = p.hookTitle!;
+  const end = p.start + HOOK_SECS;
+  if (t > end + 0.3) return null;
+  const k = p.sceneStart <= 0.01 && t < 0.05 ? 1 : sp(p.sceneStart, 12, 220);
+  const o = interpolate(t, [end, end + 0.3], [1, 0], clampX);
+  const c = h.color ?? '#E53935';
+  return (
+    <div style={{ position: 'absolute', left: 40, right: 40, top: ZC.top - 30, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: o, direction: DIR }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: '#fff', background: c, padding: '6px 28px', borderRadius: 14, boxShadow: `0 0 ${18 + 12 * Math.abs(Math.sin(t * 6))}px ${c}`, transform: `scale(${k})`, whiteSpace: 'nowrap' }}>{h.kicker}</div>
+      {h.lines.map((l, i) => {
+        const ki = sp(p.sceneStart + 0.12 * (i + 1), 11, 230);
+        return <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: fitSize(l, 96, 13, 60), lineHeight: 1.15, whiteSpace: 'nowrap', color: i === h.lines.length - 1 ? '#ffd23f' : '#fff',
+          WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', textShadow: '0 8px 30px #000', transform: `scale(${1.25 - 0.25 * ki})`, opacity: Math.min(1, ki * 1.6) }}>{l}</div>;
+      })}
     </div>
   );
 };
@@ -126,6 +150,7 @@ const Scene: React.FC<{ p: SPart; last: boolean; tl: StudioTimeline }> = ({ p, l
           <Sequence from={Math.round(p.start * FPS)}><OffthreadVideo src={staticFile(p.clip)} muted style={vs} /></Sequence>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #000000aa 0%, #00000000 18%, #00000000 55%, #000000cc 100%)' }} />
         </Group>
+        {p.hookTitle && <HookTitle p={p} />}
         <ZoneB until={p.sceneEnd} items={p.heads.map((h) => ({ at: h.at, node: h.stat ? <BStat value={h.stat} label={h.label ?? ''} color={h.color ?? p.color} />
           : <BChip text={h.chip!} color={h.color ?? p.color} textColor={h.textColor} /> }))} />
       </>
