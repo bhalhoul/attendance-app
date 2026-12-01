@@ -46,9 +46,9 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
       {/* الرمز/الصورة */}
       <div style={{ position: 'absolute', left: 70, right: 70, top: 170, height: tall ? 470 : 330, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {spec.image
-          ? <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-              <Img src={staticFile(spec.image)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: spec.imagePos ?? '50% 18%', borderRadius: 36, boxShadow: '0 24px 60px #000a' }} />
-              {spec.credit && <div style={{ position: 'absolute', right: 18, bottom: 14, fontSize: 22, fontWeight: 700, color: '#fff', background: '#000a', padding: '4px 14px', borderRadius: 10, direction: 'ltr' }}>{spec.credit}</div>}
+          ? <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 36, overflow: 'hidden', boxShadow: '0 24px 60px #000a' }}>
+              <Img src={staticFile(spec.image)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(0.55)', transform: 'scale(1.2)' }} />
+              <Img src={staticFile(spec.image)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
           : <div style={{ filter: `drop-shadow(0 0 60px ${acc}88)` }}><Emoji e={spec.e ?? '📰'} size={tall ? 380 : 270} /></div>}
       </div>
