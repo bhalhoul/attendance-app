@@ -8,20 +8,21 @@ import path from 'node:path';
 
 const ep = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const brand = { ...JSON.parse(fs.readFileSync('studio/brand.json', 'utf8')), ...(ep.brand ?? {}) }; // تعديلات خاصة بالحلقة (مثلاً tagline بالإسبانية)
+if (ep.edition) brand.formats = { ...brand.formats, [ep.format]: { label: ep.edition, icon: ep.editionIcon ?? '📺', color: ep.editionColor ?? '#E53935' } }; // اسم النشرة (نشرة المساء…)
 const V = { ...brand.voice, ...(ep.voice ?? {}), tempo: ep.tempo ?? ep.voice?.tempo ?? brand.voice.tempo }; // صوت/سرعة خاصة بالحلقة (اختياري)
 const OUTDIR = ep.outDir ?? path.join('studio', 'build');
 const cacheDir = path.join('public', 'voice', 'studio');
 fs.mkdirSync(cacheDir, { recursive: true });
 const LEAD = ep.lead ?? 0.35, GAP = ep.gap ?? (ep.format === 'quick' ? 0.35 : 0.5), TAIL = ep.tail ?? 1.3;
 
-function tts(text, prev, next) {
-  const h = crypto.createHash('sha1').update(JSON.stringify([V.id, V.model, V.settings, text])).digest('hex').slice(0, 16);
+function tts(text, prev, next, VV = V) {
+  const h = crypto.createHash('sha1').update(JSON.stringify([VV.id, VV.model, VV.settings, text])).digest('hex').slice(0, 16);
   const mp3 = path.join(cacheDir, `${h}.mp3`), al = path.join(cacheDir, `${h}.align.json`);
   if (!fs.existsSync(mp3)) {
-    const body = { text, model_id: V.model, voice_settings: V.settings, ...(V.model === 'eleven_v3' ? {} : { previous_text: prev, next_text: next }) };
+    const body = { text, model_id: VV.model, voice_settings: VV.settings, ...(VV.model === 'eleven_v3' ? {} : { previous_text: prev, next_text: next }) };
     const req = path.join(cacheDir, `.${h}.req.json`); fs.writeFileSync(req, JSON.stringify(body));
     const raw = execFileSync('curl', ['-sS', '--max-time', '180', '-w', '\n%{http_code}', '-X', 'POST',
-      `https://api.elevenlabs.io/v1/text-to-speech/${V.id}/with-timestamps?output_format=mp3_44100_128`,
+      `https://api.elevenlabs.io/v1/text-to-speech/${VV.id}/with-timestamps?output_format=mp3_44100_128`,
       '-H', 'Content-Type: application/json', '-H', `xi-api-key: ${process.env.ELEVENLABS_API_KEY ?? 'proxy-injected'}`, '--data-binary', `@${req}`], { maxBuffer: 1 << 28 }).toString();
     fs.rmSync(req);
     const code = raw.slice(raw.lastIndexOf('\n') + 1), json = raw.slice(0, raw.lastIndexOf('\n'));
@@ -32,10 +33,22 @@ function tts(text, prev, next) {
     console.log(`🎙 جديد: ${text.slice(0, 40)}… (${text.length} حرف)`);
   } else console.log(`♻ من الذاكرة: ${text.slice(0, 40)}…`);
   // تسريع خفيف بلا تغيير الطبقة
-  const fast = path.join(cacheDir, `${h}.t${V.tempo}.mp3`);
-  if (!fs.existsSync(fast)) execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', mp3, ...(V.tempo === 1 ? [] : ['-filter:a', `atempo=${V.tempo}`]), '-b:a', '192k', fast]);
+  const fast = path.join(cacheDir, `${h}.t${VV.tempo}.mp3`);
+  if (!fs.existsSync(fast)) execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', mp3, ...(VV.tempo === 1 ? [] : ['-filter:a', `atempo=${VV.tempo}`]), '-b:a', '192k', fast]);
   const a = JSON.parse(fs.readFileSync(al, 'utf8'));
-  return { audio: path.relative('public', fast), al: { ...a, start: a.start.map((x) => x / V.tempo), end: a.end.map((x) => x / V.tempo) } };
+  return { audio: path.relative('public', fast), al: { ...a, start: a.start.map((x) => x / VV.tempo), end: a.end.map((x) => x / VV.tempo) } };
+}
+
+
+// مقطع جاهز (مذيع/فاصل/خاتمة): الصوت كيتستخرج من الفيديو، والتوقيت من مدتو، والكلمات موزعة بالتناسب
+function clipInfo(p) {
+  const src = path.join('public', p.clip);
+  const dur = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]).toString().trim();
+  const h = crypto.createHash('sha1').update(p.clip + fs.statSync(src).size).digest('hex').slice(0, 10);
+  const mp3 = path.join(cacheDir, `clip-${h}.mp3`);
+  if (!fs.existsSync(mp3)) execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', src, '-vn', '-ac', '1', '-ar', '44100', '-b:a', '192k', mp3]);
+  const chars = p.text.split(''), n = chars.length;
+  return { audio: path.relative('public', mp3), al: { text: p.text, chars, start: chars.map((_, i) => dur * i / n), end: chars.map((_, i) => dur * (i + 1) / n) } };
 }
 
 function words(al, off) {
@@ -115,7 +128,7 @@ if (ep.single) {
 let t = LEAD;
 const parts = [];
 ep.parts.forEach((p, i) => {
-  const { audio, al } = tts(p.text, ep.parts[i - 1]?.text, ep.parts[i + 1]?.text);
+  const { audio, al } = p.clip ? clipInfo(p) : tts(p.text, ep.parts[i - 1]?.text, ep.parts[i + 1]?.text, { ...V, ...(p.voice ?? {}) });
   const dur = al.end.at(-1);
   // "at": نص كلمة → وقت أول ظهور ديالها ف الصوت ("start" = بداية الجزء)
   const resolve = (o) => {

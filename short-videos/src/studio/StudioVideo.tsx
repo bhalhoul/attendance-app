@@ -1,7 +1,7 @@
 // استوديو الأخبار — قالب واحد لكل الأشكال (الخبر الأهم / اليوم في دقيقة / خبر سريع)
 import { DIR, LANG, setLang, tr } from './lang';
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile } from 'remotion';
+import { AbsoluteFill, Audio, Freeze, OffthreadVideo, Sequence, interpolate, staticFile } from 'remotion';
 import { SAFE_AREA } from '../../shared/safe-zones.js';
 import { SafeZoneOverlay } from '../components/SafeZoneOverlay';
 import { FONT } from '../theme';
@@ -13,7 +13,7 @@ import { RenderBlock, type Block } from './blocks';
 type Word = { w: string; start: number; end: number };
 type Phrase = { words: Word[]; start: number; end: number };
 type Head = { at: number; chip?: string; stat?: string; label?: string; color?: string; textColor?: string };
-export type SPart = { key: string; color: string; tag?: string; text: string; visuals: Block[]; heads: Head[]; audio: string;
+export type SPart = { key: string; clip?: string; color: string; tag?: string; text: string; visuals: Block[]; heads: Head[]; audio: string;
   start: number; end: number; sceneStart: number; sceneEnd: number; words: Word[]; phrases: Phrase[] };
 export type Brand = { name: string; latin: string; handle: string; tagline: string; colors: { primary: string; accent: string };
   formats: Record<string, { label: string; icon: string; color: string }> };
@@ -101,6 +101,16 @@ const Scene: React.FC<{ p: SPart; last: boolean; tl: StudioTimeline }> = ({ p, l
   return (
     <>
       <ZoneA color={p.color}>
+        {p.clip && (
+          <Group from={p.sceneStart} to={visEnd}>
+            <Sequence from={Math.round(p.sceneStart * FPS)} durationInFrames={Math.max(1, Math.round((p.start - p.sceneStart) * FPS))}>
+              <Freeze frame={0}><OffthreadVideo src={staticFile(p.clip)} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></Freeze>
+            </Sequence>
+            <Sequence from={Math.round(p.start * FPS)}>
+              <OffthreadVideo src={staticFile(p.clip)} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            </Sequence>
+          </Group>
+        )}
         {vis.map((b, i) => (
           <Group key={i} from={i === 0 ? p.sceneStart : b.at} to={i + 1 < vis.length ? vis[i + 1].at : visEnd}>
             <RenderBlock b={b} color={p.color} partEnd={p.end} />
