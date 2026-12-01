@@ -4,21 +4,10 @@
   "edition": "نشرة المساء",
   "editionIcon": "📺",
   "dateLabel": "نشرة المساء",
-  "tempo": 1.1,
+  "tempo": 1.05,
   "gap": 0.3,
   "lead": 0.2,
   "tail": 2.4,
-  "voice": {
-    "id": "w4LX7bK479eHGM1k15Em",
-    "name": "Habibah",
-    "model": "eleven_multilingual_v2",
-    "settings": {
-      "stability": 0.5,
-      "similarity_boost": 0.8,
-      "style": 0.2,
-      "use_speaker_boost": true
-    }
-  },
   "sources": [
     "Europa Press",
     "El Mundo",
