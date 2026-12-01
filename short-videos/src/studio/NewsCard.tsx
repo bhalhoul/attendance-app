@@ -22,7 +22,10 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
   const tall = height > 1500;
   const pri = brand.colors.primary, acc = brand.colors.accent, tagC = spec.tagColor ?? pri;
   const rows = spec.rows ?? [];
-  const rowH = tall ? 112 : 96;
+  const photo = !!spec.image;
+  const rowH = photo ? (tall ? 120 : 112) : (tall ? 112 : 96);
+  const headTop = photo ? (tall ? 1010 : 690) : (tall ? 700 : 530);
+  const rowsTop = photo ? (tall ? 1300 : 960) : (tall ? 1060 : 800);
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(160deg, #0b1330 0%, #1b1033 55%, #3a0f1c 100%)', fontFamily: FONT, direction: 'rtl', overflow: 'hidden' }}>
       <svg width={1080} height={height} style={{ position: 'absolute', inset: 0, opacity: 0.08 }}>
@@ -30,6 +33,11 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
           return <polygon key={i} fill="#fff" points={`${cx},${cy} ${cx + Math.cos(a) * 1900},${cy + Math.sin(a) * 1900} ${cx + Math.cos(a + 0.08) * 1900},${cy + Math.sin(a + 0.08) * 1900}`} />; })}
       </svg>
       <div style={{ position: 'absolute', left: -120, top: tall ? 160 : 90, width: 620, height: 620, borderRadius: '50%', background: `radial-gradient(circle, ${pri}55 0%, transparent 68%)` }} />
+
+      {photo && <>
+        <Img src={staticFile(spec.image!)} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: height, objectFit: 'cover', objectPosition: spec.imagePos ?? '50% 0%' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #0b1330cc 0%, #0b133000 16%, #0b133000 38%, #0b1330ee 58%, #0b1330 72%)' }} />
+      </>}
 
       {/* الشريط العلوي */}
       <div style={{ position: 'absolute', left: 50, right: 50, top: 46, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -43,18 +51,13 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
         <div style={{ fontWeight: 900, fontSize: 40, color: tagC === acc ? '#111' : '#fff', background: tagC, padding: '8px 30px', borderRadius: 18, boxShadow: `0 10px 30px ${tagC}66`, whiteSpace: 'nowrap' }}>{spec.tag}</div>
       </div>
 
-      {/* الرمز/الصورة */}
-      <div style={{ position: 'absolute', left: 70, right: 70, top: 170, height: tall ? 470 : 330, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        {spec.image
-          ? <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 36, overflow: 'hidden', boxShadow: '0 24px 60px #000a' }}>
-              <Img src={staticFile(spec.image)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(0.55)', transform: 'scale(1.2)' }} />
-              <Img src={staticFile(spec.image)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
-            </div>
-          : <div style={{ filter: `drop-shadow(0 0 60px ${acc}88)` }}><Emoji e={spec.e ?? '📰'} size={tall ? 380 : 270} /></div>}
-      </div>
+      {/* الرمز */}
+      {!photo && <div style={{ position: 'absolute', left: 70, right: 70, top: 170, height: tall ? 470 : 330, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ filter: `drop-shadow(0 0 60px ${acc}88)` }}><Emoji e={spec.e ?? '📰'} size={tall ? 380 : 270} /></div>
+      </div>}
 
       {/* العنوان */}
-      <div style={{ position: 'absolute', left: 40, right: 40, top: tall ? 700 : 530, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+      <div style={{ position: 'absolute', left: 40, right: 40, top: headTop, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         {spec.lines.map((l, i) => (
           <div key={i} style={{ fontWeight: 900, fontSize: tall ? 100 : 88, lineHeight: 1.12, color: i === (spec.highlight ?? 1) ? acc : '#fff', whiteSpace: 'nowrap', ...stroke(7) }}>{l}</div>
         ))}
@@ -62,13 +65,13 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
       </div>
 
       {/* لائحة المعطيات */}
-      <div style={{ position: 'absolute', left: 60, right: 60, top: tall ? 1060 : 800, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: rowsTop, display: 'flex', flexDirection: 'column', gap: 14 }}>
         {rows.map((r, i) => (
           <div key={i} style={{ height: rowH, display: 'flex', alignItems: 'center', gap: 18, padding: '0 26px', borderRadius: 24,
             background: '#ffffff14', boxShadow: `inset 0 0 0 2px #ffffff22, inset -8px 0 0 ${r.c ?? acc}` }}>
-            <Emoji e={r.e} size={56} />
-            <div style={{ flex: 1, fontWeight: 800, fontSize: 40, color: '#fff' }}>{r.t}</div>
-            {r.v && <div style={{ fontWeight: 900, fontSize: 48, color: acc, direction: 'ltr', whiteSpace: 'nowrap' }}>{LRI}{r.v}{PDI}</div>}
+            <Emoji e={r.e} size={photo ? 70 : 56} />
+            <div style={{ flex: 1, fontWeight: 800, fontSize: photo ? 48 : 40, color: '#fff' }}>{r.t}</div>
+            {r.v && <div style={{ fontWeight: 900, fontSize: photo ? 60 : 48, color: acc, direction: 'ltr', whiteSpace: 'nowrap' }}>{LRI}{r.v}{PDI}</div>}
           </div>
         ))}
         {spec.note && <div style={{ fontWeight: 800, fontSize: 36, color: '#ffffffcc', textAlign: 'center', marginTop: 6 }}>{spec.note}</div>}
