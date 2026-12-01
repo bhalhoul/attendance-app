@@ -20,6 +20,7 @@ import { StudioVideo, type StudioProps, Logo } from './studio/StudioVideo';
 import { Cover, type CoverProps } from './studio/Cover';
 import { FbCover } from './studio/FbCover';
 import { ArticleCover } from './studio/ArticleCover';
+import { NewsCard } from './studio/NewsCard';
 import brandJson from '../studio/brand.json';
 import { AbsoluteFill } from 'remotion';
 
@@ -74,6 +75,8 @@ export const RemotionRoot: React.FC = () => (
     />
     <Composition<any, CoverProps> id="studio-cover" component={Cover} width={1080} height={1920} fps={30} durationInFrames={1}
       defaultProps={{ brand: brandJson as any, spec: { style: 'hero', kicker: '🔥 ترند', lines: ['عنوان'], cta: 'الجواب في الفيديو 👀' } }} />
+    <Composition id="news-card" component={NewsCard as any} width={1080} height={1350} fps={30} durationInFrames={1} defaultProps={{ brand: brandJson as any, spec: { tag: 'عاجل', lines: ['عنوان'], source: '' } }} />
+    <Composition id="news-card-story" component={NewsCard as any} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ brand: brandJson as any, spec: { tag: 'عاجل', lines: ['عنوان'], source: '' } }} />
     <Composition id="article-cover" component={ArticleCover as any} width={1200} height={630} fps={30} durationInFrames={1}
       defaultProps={{ kicker: 'الهجرة · إسبانيا', lines: ['عنوان'], e: '✈️', chips: [], site: '', domain: '' }} />
     <Composition id="fb-cover" component={FbCover as any} width={1640} height={624} fps={30} durationInFrames={1} defaultProps={{ brand: brandJson as any }} />
