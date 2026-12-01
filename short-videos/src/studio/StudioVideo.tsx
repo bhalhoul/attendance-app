@@ -1,7 +1,7 @@
 // استوديو الأخبار — قالب واحد لكل الأشكال (الخبر الأهم / اليوم في دقيقة / خبر سريع)
 import { DIR, LANG, setLang, tr } from './lang';
 import React from 'react';
-import { AbsoluteFill, Audio, Freeze, OffthreadVideo, Sequence, interpolate, staticFile } from 'remotion';
+import { AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, interpolate, staticFile } from 'remotion';
 import { SAFE_AREA } from '../../shared/safe-zones.js';
 import { SafeZoneOverlay } from '../components/SafeZoneOverlay';
 import { FONT } from '../theme';
@@ -13,7 +13,7 @@ import { RenderBlock, type Block } from './blocks';
 type Word = { w: string; start: number; end: number };
 type Phrase = { words: Word[]; start: number; end: number };
 type Head = { at: number; chip?: string; stat?: string; label?: string; color?: string; textColor?: string };
-export type SPart = { key: string; clip?: string; full?: boolean; color: string; tag?: string; text: string; visuals: Block[]; heads: Head[]; audio: string;
+export type SPart = { key: string; clip?: string; full?: boolean; photo?: string; color: string; tag?: string; text: string; visuals: Block[]; heads: Head[]; audio: string;
   start: number; end: number; sceneStart: number; sceneEnd: number; words: Word[]; phrases: Phrase[] };
 export type Brand = { name: string; latin: string; handle: string; tagline: string; colors: { primary: string; accent: string };
   formats: Record<string, { label: string; icon: string; color: string }> };
@@ -98,6 +98,22 @@ const Captions: React.FC<{ parts: SPart[] }> = ({ parts }) => {
 const Scene: React.FC<{ p: SPart; last: boolean; tl: StudioTimeline }> = ({ p, last, tl }) => {
   const vis = [...p.visuals].sort((a, b) => a.at - b.at);
   const visEnd = last ? p.sceneEnd - ENDCARD : p.sceneEnd;
+  if (p.photo && !p.clip) {
+    // صورة حقيقية كبيرة بعرض الشاشة — كاملة بلا قصّ (contain)، والفراغ يتعبّى بنسخة مموّهة منها
+    return (
+      <>
+        <Group from={p.sceneStart} to={p.sceneEnd}>
+          <Img src={staticFile(p.photo)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(40px) brightness(0.45)', transform: 'scale(1.15)' }} />
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 340, bottom: 0 }}>
+            <Img src={staticFile(p.photo)} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 0%' }} />
+          </div>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #000000cc 0%, #00000000 17%, #00000000 48%, #000000b0 70%, #000000dd 100%)' }} />
+        </Group>
+        <ZoneB until={last ? p.sceneEnd + 1 : p.sceneEnd} items={p.heads.map((h) => ({ at: h.at, node: h.stat ? <BStat value={h.stat} label={h.label ?? ''} color={h.color ?? p.color} />
+          : <BChip text={h.chip!} color={h.color ?? p.color} textColor={h.textColor} /> }))} />
+      </>
+    );
+  }
   if (p.clip && p.full) {
     // مذيع عمودي بملء الشاشة (1080×1920): الفيديو ورا كل شيء، والشارات فوقو
     const vs: React.CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' };

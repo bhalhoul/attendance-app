@@ -60,8 +60,7 @@
    "heads": [
     {
      "at": "start",
-     "stat": "1.2 م",
-     "label": "طلب تسوية",
+     "chip": "📄 طلبات التسوية",
      "color": "#1E5AA8"
     },
     {
@@ -76,21 +75,15 @@
    "key": "b",
    "color": "#C62828",
    "text": "وجمعيات المهاجرين تطالب الحكومة الحالية بإنهاء التسوية قبل تشكيل الحكومة الجديدة.",
-   "visuals": [
-    {
-     "type": "photo",
-     "at": "start",
-     "src": "photos/sanchez.jpg",
-     "origin": "50% 25%"
-    }
-   ],
+   "visuals": [],
    "heads": [
     {
      "at": "start",
      "chip": "📣 مطالب بإنهائها الآن",
      "color": "#C62828"
     }
-   ]
+   ],
+   "photo": "photos/sanchez.jpg"
   },
   {
    "key": "c",

@@ -48,34 +48,21 @@
    "key": "a",
    "color": "#1E5AA8",
    "text": "حصل الحزب الشعبي وفوكس معاً على الأغلبية المطلقة في انتخابات التاسع والعشرين من نوفمبر، ويمكنهما تشكيل الحكومة.",
-   "visuals": [
-    {
-     "type": "photo",
-     "at": "start",
-     "src": "photos/feijoo.jpg",
-     "origin": "50% 30%"
-    }
-   ],
+   "visuals": [],
    "heads": [
     {
      "at": "start",
      "chip": "🗳️ الأغلبية المطلقة لليمين",
      "color": "#1E5AA8"
     }
-   ]
+   ],
+   "photo": "photos/feijoo.jpg"
   },
   {
    "key": "b",
    "color": "#2E7D32",
    "text": "فوكس يطالب بمنع التسويات الجماعية وإلغاء الأرايغو وتشديد شروط الجنسية، والشعبي يعد بتسريع الترحيل وإنهاء التسويات الجماعية.",
-   "visuals": [
-    {
-     "type": "photo",
-     "at": "start",
-     "src": "photos/abascal.jpg",
-     "origin": "50% 25%"
-    }
-   ],
+   "visuals": [],
    "heads": [
     {
      "at": "start",
@@ -87,7 +74,8 @@
      "chip": "🚫 إنهاء التسويات الجماعية",
      "color": "#C62828"
     }
-   ]
+   ],
+   "photo": "photos/abascal.jpg"
   },
   {
    "key": "c",
