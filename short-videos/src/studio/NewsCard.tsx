@@ -8,7 +8,7 @@ import { Logo, type Brand } from './StudioVideo';
 export type NewsCardSpec = {
   tag: string; tagColor?: string;                 // شارة فوق: «🚨 عاجل · برشلونة»
   lines: string[]; highlight?: number;            // العنوان (سطور قصار) + السطر الملوّن
-  e?: string; image?: string;                     // رمز كبير، أو صورة من public/
+  e?: string; image?: string; imagePos?: string; credit?: string;                     // رمز كبير، أو صورة من public/
   rows?: { e: string; t: string; v?: string; c?: string }[]; // لائحة المعطيات
   note?: string;                                  // جملة تحت اللائحة
   source: string;                                 // «المصدر: …»
@@ -46,7 +46,10 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
       {/* الرمز/الصورة */}
       <div style={{ position: 'absolute', left: 70, right: 70, top: 170, height: tall ? 470 : 330, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {spec.image
-          ? <Img src={staticFile(spec.image)} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 36, boxShadow: '0 24px 60px #000a' }} />
+          ? <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+              <Img src={staticFile(spec.image)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: spec.imagePos ?? '50% 18%', borderRadius: 36, boxShadow: '0 24px 60px #000a' }} />
+              {spec.credit && <div style={{ position: 'absolute', right: 18, bottom: 14, fontSize: 22, fontWeight: 700, color: '#fff', background: '#000a', padding: '4px 14px', borderRadius: 10, direction: 'ltr' }}>{spec.credit}</div>}
+            </div>
           : <div style={{ filter: `drop-shadow(0 0 60px ${acc}88)` }}><Emoji e={spec.e ?? '📰'} size={tall ? 380 : 270} /></div>}
       </div>
 
