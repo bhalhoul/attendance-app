@@ -13,7 +13,7 @@ import { RenderBlock, type Block } from './blocks';
 type Word = { w: string; start: number; end: number };
 type Phrase = { words: Word[]; start: number; end: number };
 type Head = { at: number; chip?: string; stat?: string; label?: string; color?: string; textColor?: string };
-export type SPart = { key: string; clip?: string; color: string; tag?: string; text: string; visuals: Block[]; heads: Head[]; audio: string;
+export type SPart = { key: string; clip?: string; full?: boolean; color: string; tag?: string; text: string; visuals: Block[]; heads: Head[]; audio: string;
   start: number; end: number; sceneStart: number; sceneEnd: number; words: Word[]; phrases: Phrase[] };
 export type Brand = { name: string; latin: string; handle: string; tagline: string; colors: { primary: string; accent: string };
   formats: Record<string, { label: string; icon: string; color: string }> };
@@ -98,6 +98,23 @@ const Captions: React.FC<{ parts: SPart[] }> = ({ parts }) => {
 const Scene: React.FC<{ p: SPart; last: boolean; tl: StudioTimeline }> = ({ p, last, tl }) => {
   const vis = [...p.visuals].sort((a, b) => a.at - b.at);
   const visEnd = last ? p.sceneEnd - ENDCARD : p.sceneEnd;
+  if (p.clip && p.full) {
+    // مذيع عمودي بملء الشاشة (1080×1920): الفيديو ورا كل شيء، والشارات فوقو
+    const vs: React.CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' };
+    return (
+      <>
+        <Group from={p.sceneStart} to={p.sceneEnd}>
+          <Sequence from={Math.round(p.sceneStart * FPS)} durationInFrames={Math.max(1, Math.round((p.start - p.sceneStart) * FPS))}>
+            <Freeze frame={0}><OffthreadVideo src={staticFile(p.clip)} muted style={vs} /></Freeze>
+          </Sequence>
+          <Sequence from={Math.round(p.start * FPS)}><OffthreadVideo src={staticFile(p.clip)} muted style={vs} /></Sequence>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #000000aa 0%, #00000000 18%, #00000000 55%, #000000cc 100%)' }} />
+        </Group>
+        <ZoneB until={p.sceneEnd} items={p.heads.map((h) => ({ at: h.at, node: h.stat ? <BStat value={h.stat} label={h.label ?? ''} color={h.color ?? p.color} />
+          : <BChip text={h.chip!} color={h.color ?? p.color} textColor={h.textColor} /> }))} />
+      </>
+    );
+  }
   return (
     <>
       <ZoneA color={p.color}>
