@@ -35,8 +35,9 @@ import s31 from '../studio/build/2026-11-30-short-stature-silver.timeline.json';
 import s32 from '../studio/build/2026-11-30-spain-next-steps.timeline.json';
 import s33 from '../studio/build/2026-12-01-bulletin-test.timeline.json';
 import s34 from '../studio/build/2026-12-02-ceuta-asylum.timeline.json';
-import s35 from '../studio/build/2026-12-02-regularization.timeline.json';
-import s36 from '../studio/build/2026-12-02-right-wins.timeline.json';
-import s37 from '../studio/build/intro-bilmukhtasar.timeline.json';
+import s35 from '../studio/build/2026-12-02-eid-fact.timeline.json';
+import s36 from '../studio/build/2026-12-02-regularization.timeline.json';
+import s37 from '../studio/build/2026-12-02-right-wins.timeline.json';
+import s38 from '../studio/build/intro-bilmukhtasar.timeline.json';
 
-export const STUDIO = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37] as unknown as StudioTimeline[];
+export const STUDIO = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38] as unknown as StudioTimeline[];
