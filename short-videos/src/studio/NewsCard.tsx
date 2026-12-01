@@ -23,9 +23,9 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
   const pri = brand.colors.primary, acc = brand.colors.accent, tagC = spec.tagColor ?? pri;
   const rows = spec.rows ?? [];
   const photo = !!spec.image;
-  const rowH = photo ? (tall ? 120 : 112) : (tall ? 112 : 96);
-  const headTop = photo ? (tall ? 1010 : 690) : (tall ? 700 : 530);
-  const rowsTop = photo ? (tall ? 1300 : 960) : (tall ? 1060 : 800);
+  const rowH = photo ? (tall ? 120 : 96) : (tall ? 112 : 96);
+  const headTop = photo ? (tall ? 1010 : 585) : (tall ? 700 : 530);
+  const rowsTop = photo ? (tall ? 1300 : 832) : (tall ? 1060 : 800);
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(160deg, #0b1330 0%, #1b1033 55%, #3a0f1c 100%)', fontFamily: FONT, direction: 'rtl', overflow: 'hidden' }}>
       <svg width={1080} height={height} style={{ position: 'absolute', inset: 0, opacity: 0.08 }}>
@@ -59,18 +59,18 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
       {/* العنوان */}
       <div style={{ position: 'absolute', left: 40, right: 40, top: headTop, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         {spec.lines.map((l, i) => (
-          <div key={i} style={{ fontWeight: 900, fontSize: tall ? 100 : 88, lineHeight: 1.12, color: i === (spec.highlight ?? 1) ? acc : '#fff', whiteSpace: 'nowrap', ...stroke(7) }}>{l}</div>
+          <div key={i} style={{ fontWeight: 900, fontSize: Math.min(tall ? 100 : 88, Math.floor(1000 / (Math.max(1, [...l].length) * 0.56))), lineHeight: 1.12, color: i === (spec.highlight ?? 1) ? acc : '#fff', whiteSpace: 'nowrap', ...stroke(7) }}>{l}</div>
         ))}
         <div style={{ width: 760, height: 6, borderRadius: 3, background: acc, marginTop: 10 }} />
       </div>
 
       {/* لائحة المعطيات */}
-      <div style={{ position: 'absolute', left: 60, right: 60, top: rowsTop, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: rowsTop, display: 'flex', flexDirection: 'column', gap: photo && !tall ? 12 : 14 }}>
         {rows.map((r, i) => (
           <div key={i} style={{ height: rowH, display: 'flex', alignItems: 'center', gap: 18, padding: '0 26px', borderRadius: 24,
             background: '#ffffff14', boxShadow: `inset 0 0 0 2px #ffffff22, inset -8px 0 0 ${r.c ?? acc}` }}>
             <Emoji e={r.e} size={photo ? 70 : 56} />
-            <div style={{ flex: 1, fontWeight: 800, fontSize: photo ? 48 : 40, color: '#fff' }}>{r.t}</div>
+            <div style={{ flex: 1, fontWeight: 800, fontSize: photo ? (tall ? 48 : 42) : 40, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.t}</div>
             {r.v && <div style={{ fontWeight: 900, fontSize: photo ? 60 : 48, color: acc, direction: 'ltr', whiteSpace: 'nowrap' }}>{LRI}{r.v}{PDI}</div>}
           </div>
         ))}
