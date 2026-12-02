@@ -1,0 +1,7 @@
+[
+ {"id":"ceuta-op","image":"photos/ceuta-fence.jpg","top":"سبتة الآن","big":"400 شرطي","badge":"🚨 عاجل","badgeColor":"#E53935"},
+ {"id":"eid","image":"photos/sheep-market.jpg","top":"عيد الأضحى 2027","big":"سيُلغى؟","badge":"🔎 حقيقة أم إشاعة؟","badgeColor":"#6A1B9A"},
+ {"id":"right-wins","image":"photos/feijoo.jpg","top":"مغاربة إسبانيا","big":"ماذا سيتغيّر؟","badge":"🇪🇸 بعد فوز اليمين","badgeColor":"#1E5AA8"},
+ {"id":"regularization","image":"photos/sanchez.jpg","top":"التسوية لم تنتهِ","big":"ملفك؟","badge":"📄 1.2 مليون طلب","badgeColor":"#2E7D32"},
+ {"id":"ceuta-asylum","image":"photos/tarajal-2026.jpg","top":"اللجوء الاقتصادي","big":"مرفوض!","badge":"⚖️ قرار قضائي","badgeColor":"#C62828"}
+]
