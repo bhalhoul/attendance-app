@@ -19,6 +19,7 @@ import { STUDIO } from './studio.generated';
 import { StudioVideo, type StudioProps, Logo } from './studio/StudioVideo';
 import { Cover, type CoverProps } from './studio/Cover';
 import { FbCover } from './studio/FbCover';
+import { YtBanner } from './studio/YtBanner';
 import { ArticleCover } from './studio/ArticleCover';
 import { NewsCard } from './studio/NewsCard';
 import brandJson from '../studio/brand.json';
@@ -79,6 +80,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="news-card-story" component={NewsCard as any} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ brand: brandJson as any, spec: { tag: 'عاجل', lines: ['عنوان'], source: '' } }} />
     <Composition id="article-cover" component={ArticleCover as any} width={1200} height={630} fps={30} durationInFrames={1}
       defaultProps={{ kicker: 'الهجرة · إسبانيا', lines: ['عنوان'], e: '✈️', chips: [], site: '', domain: '' }} />
+    <Composition id="yt-banner" component={YtBanner as any} width={2560} height={1440} fps={30} durationInFrames={1} defaultProps={{ brand: brandJson as any }} />
     <Composition id="fb-cover" component={FbCover as any} width={1640} height={624} fps={30} durationInFrames={1} defaultProps={{ brand: brandJson as any }} />
     <Composition id="brand-avatar" width={1080} height={1080} fps={30} durationInFrames={1}
       component={() => (
