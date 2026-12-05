@@ -24,3 +24,6 @@
 - 2026-12-05 ~17:05 — **melilla-video** (117s, «تدخل مغربي» فانتخابات مليلية؟ — framed as unproven allegations) — FB+IG+TikTok+YouTube, published immediately — post 0797fb25
   - FB: https://www.facebook.com/reel/1472466927652809 · IG: https://www.instagram.com/reel/DgkqcW6SKJb/ · TikTok: https://www.tiktok.com/@lhmizat.best/video/7715851330073431316 · YT: https://www.youtube.com/watch?v=VlKftFkdk54
 - 2026-12-05 ~17:10 — new "trio" YouTube thumbnails (out/thumbs) set on VlKftFkdk54 (Melilla) and 3eYcPqK95SA (prioridad). Title updates failed: vidIQ credits exhausted.
+- 2026-12-05 ~19:00 — moving-anchor hooks (ElevenLabs omnihuman-v1.5, ~23.7k credits) for prioridad + melilla.
+  - melilla-video-v2 — FB+IG+TikTok+YouTube (with trio thumbnail) — post 0d758772
+  - prioridad-video-v2 — FB+IG+TikTok (replaced cancelled 20:00 schedule of static version) — post 2696876f; YouTube keeps static version 3eYcPqK95SA
