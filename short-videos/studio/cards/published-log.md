@@ -22,3 +22,5 @@
   - Note: Murcia-specific CERA figures (Todo Radio, labelled "AI content") conflicted across sources, so they were not used.
 
 - 2026-12-05 ~17:05 — **melilla-video** (117s, «تدخل مغربي» فانتخابات مليلية؟ — framed as unproven allegations) — FB+IG+TikTok+YouTube, published immediately — post 0797fb25
+  - FB: https://www.facebook.com/reel/1472466927652809 · IG: https://www.instagram.com/reel/DgkqcW6SKJb/ · TikTok: https://www.tiktok.com/@lhmizat.best/video/7715851330073431316 · YT: https://www.youtube.com/watch?v=VlKftFkdk54
+- 2026-12-05 ~17:10 — new "trio" YouTube thumbnails (out/thumbs) set on VlKftFkdk54 (Melilla) and 3eYcPqK95SA (prioridad). Title updates failed: vidIQ credits exhausted.
