@@ -1,0 +1,43 @@
+[
+ {
+  "id": "2026-12-05-prioridad-thumb",
+  "layout": "trio",
+  "left": {
+   "image": "photos/abascal.jpg",
+   "pos": "50% 22%",
+   "label": "أباسكال"
+  },
+  "center": {
+   "image": "studio-assets/anchor/anchor-vertical-a.png",
+   "pos": "50% 18%"
+  },
+  "right": {
+   "image": "photos/feijoo.jpg",
+   "pos": "50% 22%",
+   "label": "فيخو"
+  },
+  "line1": "«الأولوية للإسبان»",
+  "line2": "والمهاجرين؟!"
+ },
+ {
+  "id": "2026-12-05-melilla-thumb",
+  "layout": "trio",
+  "left": {
+   "image": "photos/melilla-vieja.jpg",
+   "pos": "35% 50%",
+   "label": "مليلية"
+  },
+  "center": {
+   "image": "studio-assets/anchor/anchor-vertical-a.png",
+   "pos": "50% 18%"
+  },
+  "right": {
+   "image": "photos/melilla-vieja.jpg",
+   "pos": "85% 40%",
+   "label": "لأول مرة",
+   "zoom": 1.4
+  },
+  "line1": "«تدخل مغربي»",
+  "line2": "فالانتخابات؟!"
+ }
+]
