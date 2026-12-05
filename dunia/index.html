@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hamburguesería Dunia</title>
 <meta name="description" content="Hamburguesería Dunia — bocadillos, camperos, chawarmas, tacos, pizzas y más. Servicio a domicilio. Pide por teléfono o WhatsApp.">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#2b0b12">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +13,10 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0e0e0e; --bg2:#171717; --card:#1c1c1c; --line:#2c2c2c;
-  --ink:#f4f1ea; --muted:#a9a59c; --brand:#f5b800; --brand-ink:#141100;
-  --olive:#3a3d1f; --ok:#25d366;
+  /* Carta Dunia: madera granate oscura + rótulos amarillos */
+  --bg:#2b0b12; --bg2:#3a0f19; --card:#3f111d; --line:#62202e;
+  --ink:#fff4e2; --muted:#dcbcaf; --brand:#f7c600; --brand-ink:#2a0508;
+  --wine:#5a1424; --rule:#6e2b39; --chipbg:#521725; --chipline:#813646; --ok:#25d366;
   --r:16px;
 }
 *{box-sizing:border-box}
@@ -29,7 +30,7 @@ button{font:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* top bar */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(14,14,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(43,11,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;height:60px}
 .brand{font-family:Anton,sans-serif;font-size:22px;letter-spacing:.5px;text-decoration:none;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .brand b{color:var(--brand);font-weight:400}
@@ -41,8 +42,8 @@ button{font:inherit;cursor:pointer}
 .hide-sm{display:inline-flex}
 
 /* hero */
-.hero{position:relative;background:radial-gradient(120% 90% at 85% 40%,#2a2410 0,#141208 38%,var(--bg) 70%);border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(245,184,0,.035) 0 2px,transparent 2px 22px);pointer-events:none}
+.hero{position:relative;background:radial-gradient(120% 90% at 85% 40%,#7a1e30 0,#4a111e 40%,var(--bg) 75%);border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(97deg,rgba(0,0,0,.12) 0 2px,transparent 2px 38px),repeating-linear-gradient(97deg,rgba(255,220,200,.03) 0 1px,transparent 1px 11px);pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding-block:56px 64px}
 .hero-txt{min-width:0}
 .logo{display:flex;width:max-content;flex-direction:column;align-items:flex-start;line-height:1;margin-bottom:22px}
@@ -54,7 +55,7 @@ button{font:inherit;cursor:pointer}
 [dir=rtl] .hero h1{font-family:Cairo,sans-serif;font-weight:800;text-transform:none;line-height:1.15;font-size:clamp(38px,6vw,76px)}
 .hero h1 span{color:var(--brand);display:block}
 .hero h1 em{font-style:normal;-webkit-text-stroke:2px var(--brand);color:transparent}
-.hero p{margin:18px 0 26px;color:#cfcabd;max-width:520px;font-size:clamp(15px,1.4vw,17px)}
+.hero p{margin:18px 0 26px;color:#f0dccf;max-width:520px;font-size:clamp(15px,1.4vw,17px)}
 .stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .stats div{display:flex;flex-direction:column}
 .stats b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:var(--ink);line-height:1}
@@ -63,9 +64,9 @@ button{font:inherit;cursor:pointer}
 .disc{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd24d,var(--brand) 45%,#c48f00);box-shadow:0 0 0 14px rgba(245,184,0,.08),0 0 0 30px rgba(245,184,0,.04),0 40px 120px rgba(245,184,0,.25)}
 .disc::after{content:"";position:absolute;inset:-9%;border-radius:50%;border:2px dashed rgba(245,184,0,.35);animation:spin 40s linear infinite}
 .art img{position:absolute;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
-.art .i1{width:92%;left:4%;top:18%;transform:rotate(-12deg);animation:float 6s ease-in-out infinite}
-.art .i2{width:62%;right:-6%;bottom:2%;animation:float 7s ease-in-out infinite reverse}
-.art .i3{width:46%;left:-4%;bottom:6%;transform:rotate(8deg);animation:float 8s ease-in-out infinite}
+.art .i1{width:80%;left:10%;top:16%;transform:rotate(-6deg);animation:float 6s ease-in-out infinite}
+.art .i2{width:78%;right:-8%;bottom:2%;animation:float 7s ease-in-out infinite reverse}
+.art .i3{width:52%;left:-6%;bottom:12%;transform:rotate(-4deg);animation:float 8s ease-in-out infinite}
 .badge{position:absolute;top:2%;right:4%;width:112px;height:112px;border-radius:50%;background:var(--bg);border:2px solid var(--brand);display:grid;place-items:center;text-align:center;transform:rotate(10deg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 [dir=rtl] .badge{right:auto;left:4%}
 .badge b{direction:ltr;unicode-bidi:isolate;display:block;font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:var(--brand);line-height:1}
@@ -79,14 +80,14 @@ button{font:inherit;cursor:pointer}
 [dir=rtl] .ticker div{animation-name:tickr}
 @keyframes tickr{to{transform:translateX(50%)}}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 26px}
-.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;min-width:0;padding:14px;border-radius:var(--r);background:linear-gradient(160deg,#232312,#151515);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:.2s}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;min-width:0;padding:14px;border-radius:var(--r);background:linear-gradient(160deg,#5e1828,#3a0f19);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:.2s}
 .tile:hover{border-color:var(--brand);transform:translateY(-3px)}
 .tile img{position:absolute;top:8px;right:-10px;width:72%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6));transition:.3s}
 [dir=rtl] .tile img{right:auto;left:-10px}
 .tile.sm img{width:42%;right:10px;top:12px}
 [dir=rtl] .tile.sm img{left:10px}
 .tile:hover img{transform:scale(1.06) rotate(-3deg)}
-.tile::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(12,12,8,.92));pointer-events:none}
+.tile::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(38,8,15,.94));pointer-events:none}
 .tile b,.tile small{z-index:1;text-shadow:0 2px 8px #000}
 .tile b{position:relative;font-family:Anton,sans-serif;font-weight:400;font-size:19px;letter-spacing:.3px}
 [dir=rtl] .tile b{font-family:Cairo,sans-serif;font-weight:800}
@@ -105,13 +106,13 @@ button{font:inherit;cursor:pointer}
 .btn.y{background:var(--brand);color:var(--brand-ink);box-shadow:0 8px 24px rgba(245,184,0,.25)}
 .btn:hover{transform:translateY(-2px)}
 .btn.g{background:var(--ok);color:#062b14}
-.btn.o{background:rgba(0,0,0,.5);color:var(--ink);border:1px solid #555}
+.btn.o{background:rgba(0,0,0,.5);color:var(--ink);border:1px solid var(--chipline)}
 .btn svg{width:18px;height:18px}
 
 /* info strip */
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto}
 .info div{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:center}
-.info .ic{width:40px;height:40px;border-radius:10px;background:var(--olive);display:grid;place-items:center;color:var(--brand);flex:none}
+.info .ic{width:40px;height:40px;border-radius:10px;background:var(--wine);display:grid;place-items:center;color:var(--brand);flex:none}
 .info small{display:block;color:var(--muted);font-size:12px}
 .info strong{font-size:15px}
 
@@ -131,11 +132,12 @@ button{font:inherit;cursor:pointer}
 
 /* sections */
 .sec{margin:28px 0 36px}
-.sec-h{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,var(--olive),#23250f 70%,transparent);border-radius:var(--r) var(--r) 0 0;padding:0 18px;min-height:76px;position:relative;overflow:visible;border:1px solid #4b4d22;border-bottom:0}
-[dir=rtl] .sec-h{background:linear-gradient(270deg,var(--olive),#23250f 70%,transparent)}
+.sec-h{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,var(--wine),#45101c 70%,transparent);border-radius:var(--r) var(--r) 0 0;padding:0 18px;min-height:76px;position:relative;overflow:visible;border:1px solid var(--line);border-bottom:0}
+[dir=rtl] .sec-h{background:linear-gradient(270deg,var(--wine),#45101c 70%,transparent)}
+.sec-h h2{background:var(--brand);color:var(--brand-ink);padding:6px 20px 4px;clip-path:polygon(1.5% 4%,100% 0,98% 100%,0 94%);box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .sec-h h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.2vw,32px);letter-spacing:.5px;margin:0;line-height:1.1}
 [dir=rtl] .sec-h h2{font-family:Cairo,sans-serif;font-weight:800}
-.sec-h .note{font-size:13px;color:#d9d3a8}
+.sec-h .note{font-size:13px;color:var(--muted)}
 .sec-h img{position:absolute;right:8px;bottom:-14px;height:118px;width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));pointer-events:none}
 [dir=rtl] .sec-h img{right:auto;left:8px}
 .sec-b{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--brand);border-radius:0 0 var(--r) var(--r);padding:8px 18px 14px}
@@ -144,14 +146,14 @@ button{font:inherit;cursor:pointer}
 .sub small{font-family:Inter,sans-serif;color:var(--muted);font-size:12px;margin-inline-start:8px;letter-spacing:0}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
-.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #333}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--rule)}
 .row:last-child{border-bottom:0}
 .row .nm{flex:1;min-width:0}
 .row .nm span{display:block}
-.row .lead{flex:1;border-bottom:1px dotted #444;margin:0 4px;transform:translateY(-4px);min-width:10px}
+.row .lead{flex:1;border-bottom:1px dotted var(--rule);margin:0 4px;transform:translateY(-4px);min-width:10px}
 .price,.chip,#tSub,#tDel,#tTot,.deliv .p{direction:ltr;unicode-bidi:isolate}
 .price{font-weight:700;color:var(--brand);white-space:nowrap;font-variant-numeric:tabular-nums}
-.add{flex:none;width:32px;height:32px;border-radius:9px;border:1px solid #4a4a4a;background:#232323;color:var(--brand);display:grid;place-items:center;font-size:20px;line-height:1;transition:.15s}
+.add{flex:none;width:32px;height:32px;border-radius:9px;border:1px solid var(--chipline);background:var(--chipbg);color:var(--brand);display:grid;place-items:center;font-size:20px;line-height:1;transition:.15s}
 .add:hover{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .add:active{transform:scale(.92)}
 
@@ -159,19 +161,19 @@ button{font:inherit;cursor:pointer}
 .mt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .mt th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;text-align:center;padding:10px 4px;border-bottom:1px solid var(--line)}
 .mt th:first-child{text-align:start}
-.mt td{padding:7px 4px;border-bottom:1px dashed #333;text-align:center}
+.mt td{padding:7px 4px;border-bottom:1px dashed var(--rule);text-align:center}
 .mt td:first-child{text-align:start}
 .mt tr:last-child td{border-bottom:0}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #4a4a4a;background:#232323;color:var(--brand);font-weight:700;border-radius:9px;padding:6px 10px;transition:.15s;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--chipline);background:var(--chipbg);color:var(--brand);font-weight:700;border-radius:9px;padding:6px 10px;transition:.15s;font-variant-numeric:tabular-nums}
 .chip:hover{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .chip i{font-style:normal;opacity:.7;font-weight:400}
-.na{color:#555}
+.na{color:var(--chipline)}
 
 .layout{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
 .layout .full{grid-column:1/-1}
 
 /* delivery band */
-.deliv{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:10px 0 40px;padding:22px;border-radius:var(--r);background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#161616 14px 28px);border:1px solid var(--line);text-align:center}
+.deliv{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:10px 0 40px;padding:22px;border-radius:var(--r);background:repeating-linear-gradient(135deg,#3a0f19 0 14px,#330d16 14px 28px);border:1px solid var(--line);text-align:center}
 .deliv svg{width:54px;height:54px;color:var(--brand)}
 .deliv strong{font-family:Anton,sans-serif;font-weight:400;font-size:26px;letter-spacing:.5px}
 [dir=rtl] .deliv strong{font-family:Cairo,sans-serif;font-weight:800}
@@ -198,7 +200,7 @@ footer a{color:var(--brand);text-decoration:none}
 .ci .t{flex:1;min-width:0}
 .ci .t small{display:block;color:var(--muted)}
 .q{display:flex;align-items:center;gap:6px}
-.q button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#222;color:var(--ink)}
+.q button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--chipbg);color:var(--ink)}
 .q span{min-width:18px;text-align:center;font-weight:700}
 .df{padding:16px;border-top:1px solid var(--line);display:grid;gap:10px}
 .df label{display:flex;gap:8px;align-items:center;font-size:14px}
@@ -252,9 +254,9 @@ footer a{color:var(--brand);text-decoration:none}
   <div class="wrap">
     <div class="hero-txt">
       <div class="logo" aria-label="Hamburguesería Dunia"><span class="a">HAMBURGUESERÍA</span><span class="b">DUNIA</span></div>
-      <div class="eyebrow" data-i="eyebrow">Para llevar · A domicilio</div>
+      <div class="eyebrow" data-i="eyebrow">Comida casera · Para todos los gustos</div>
       <h1 data-i="heroT">Hecho al<br>momento.<span>Directo a tu puerta.</span></h1>
-      <p data-i="heroP">Chawarma al corte, tacos gratinados, pizzas en tres tamaños y bocadillos recién hechos. Pide por teléfono o por WhatsApp.</p>
+      <p data-i="heroP">Tacos gratinados, patatas asadas, pizzas en tres tamaños y bocadillos recién hechos. Pide por teléfono o por WhatsApp.</p>
       <div class="cta">
         <a class="btn y" href="#carta" data-i="seeMenu">Ver la carta</a>
         <a class="btn g" href="https://wa.me/34657580340" target="_blank" rel="noopener">
@@ -269,10 +271,10 @@ footer a{color:var(--brand);text-decoration:none}
     </div>
     <div class="art" aria-hidden="true">
       <div class="disc"></div>
-      <img class="i3" src="img/platos.webp" alt="">
-      <img class="i1" src="img/chawarma.webp" alt="">
+      <img class="i3" src="img/patatas.webp" alt="">
+      <img class="i1" src="img/tacos.webp" alt="">
       <img class="i2" src="img/pizza.webp" alt="">
-      <div class="badge"><div><b>7 €</b><small data-i="badge">Menú kebab<br>con bebida</small></div></div>
+      <div class="badge"><div><b>7 €</b><small data-i="badge">Menú taco<br>con bebida</small></div></div>
     </div>
   </div>
 </section>
@@ -359,7 +361,7 @@ const MENU = [
    {es:"Menús de tacos",ar:"وجبات التاكوس",note:{es:"Incluye bebida y patatas fritas",ar:"تشمل مشروب وبطاطس مقلية"},
     items:[["Menú súper taco empanado",11.5],["Menú súper taco",11.5],["Menú súper taco chawarma",12],["Menú taco marinero",7.5],["Menú taco",7],["Menú taco chawarma",7],["Menú taco empanado",7]]}
   ]},
- {id:"platos", es:"Platos y Raciones", ar:"أطباق وحصص", img:"platos",
+ {id:"platos", es:"Platos y Raciones", ar:"أطباق وحصص", img:"raciones",
   subs:[
    {es:"Platos",ar:"أطباق",items:[["Alasquito",.8],["Especial carne picada",8],["Nuggets",2.5],["Colita",2.5],["Delicia",6],["Plato combinado",8],["Plato empanado",8],["Plato empanado con gambas",9]]},
    {es:"Raciones",ar:"حصص",items:[["Ración de alasquitos",8],["Ración de corazones",7],["Ración de carne picada",8],["Ración de filete de pollo",7],["Ración de nuggets",8],["Ración de patatas",2.5],["Ración de pinchito de ternera",9],["Ración de empanado con gambas",9]]},
@@ -377,8 +379,8 @@ const MENU = [
 const DELIVERY = 2, WA = "34657580340";
 
 const T = {
- es:{heroT:'Hecho al<br>momento.<span>Directo a tu puerta.</span>',heroP:"Chawarma al corte, tacos gratinados, pizzas en tres tamaños y bocadillos recién hechos. Pide por teléfono o por WhatsApp.",eyebrow:"Para llevar · A domicilio",stDishes:"platos en carta",stPizzas:"pizzas, 3 tamaños",stDel:"envío a domicilio",badge:"Menú kebab<br>con bebida",explore:'Explora la <span>carta</span>',from:"desde",seeMenu:"Ver la carta",callUs:"Llámanos",delivery:"Servicio a domicilio",deliveryU:"SERVICIO A DOMICILIO",combos:"Menús",combosT:"Incluyen bebida y patatas",search:"Buscar en la carta… (pollo, gambas, pizza)",noRes:"No hay resultados.",pricesNote:"Precios en euros, IVA incluido.",yourOrder:"Tu pedido",homeDel:"Entrega a domicilio (+2,00 €)",name:"Nombre",addr:"Dirección y notas",subtotal:"Subtotal",sendWa:"Enviar pedido por WhatsApp",orCall:"o llama al 956 508 548",lang:"العربية",empty:"Tu pedido está vacío.<br>Pulsa <b>+</b> junto a un plato para añadirlo.",added:"Añadido",viewOrder:"Ver pedido",variety:"Variedad",items:"art.",pickup:"Recoger en el local",waHi:"Hola, quiero hacer un pedido:"},
- ar:{heroT:'طازج<br>في لحظته.<span>حتى باب بيتك.</span>',heroP:"شاورما على السيخ، تاكوس، بيتزا بثلاثة أحجام وساندويتشات طازجة. اطلب بالهاتف أو عبر واتساب.",eyebrow:"سفري · توصيل للمنازل",stDishes:"طبق في القائمة",stPizzas:"بيتزا، 3 أحجام",stDel:"رسوم التوصيل",badge:"وجبة كباب<br>مع مشروب",explore:'تصفّح <span>القائمة</span>',from:"ابتداءً من",seeMenu:"عرض القائمة",callUs:"اتصل بنا",delivery:"خدمة التوصيل",deliveryU:"خدمة التوصيل للمنازل",combos:"الوجبات",combosT:"تشمل مشروب وبطاطس",search:"ابحث في القائمة… (pollo، pizza)",noRes:"لا توجد نتائج.",pricesNote:"الأسعار باليورو شاملة الضريبة.",yourOrder:"طلبك",homeDel:"توصيل للمنزل (+2,00 €)",name:"الاسم",addr:"العنوان والملاحظات",subtotal:"المجموع الفرعي",sendWa:"أرسل الطلب عبر واتساب",orCall:"أو اتصل على 956 508 548",lang:"Español",empty:"طلبك فارغ.<br>اضغط <b>+</b> بجانب أي طبق لإضافته.",added:"تمت الإضافة",viewOrder:"عرض الطلب",variety:"الصنف",items:"عنصر",pickup:"استلام من المحل",waHi:"مرحبا، أريد أن أطلب:"}
+ es:{heroT:'Hecho al<br>momento.<span>Directo a tu puerta.</span>',heroP:"Tacos gratinados, patatas asadas, pizzas en tres tamaños y bocadillos recién hechos. Pide por teléfono o por WhatsApp.",eyebrow:"Comida casera · Para todos los gustos",stDishes:"platos en carta",stPizzas:"pizzas, 3 tamaños",stDel:"envío a domicilio",badge:"Menú taco<br>con bebida",explore:'Explora la <span>carta</span>',from:"desde",seeMenu:"Ver la carta",callUs:"Llámanos",delivery:"Servicio a domicilio",deliveryU:"SERVICIO A DOMICILIO",combos:"Menús",combosT:"Incluyen bebida y patatas",search:"Buscar en la carta… (pollo, gambas, pizza)",noRes:"No hay resultados.",pricesNote:"Precios en euros, IVA incluido.",yourOrder:"Tu pedido",homeDel:"Entrega a domicilio (+2,00 €)",name:"Nombre",addr:"Dirección y notas",subtotal:"Subtotal",sendWa:"Enviar pedido por WhatsApp",orCall:"o llama al 956 508 548",lang:"العربية",empty:"Tu pedido está vacío.<br>Pulsa <b>+</b> junto a un plato para añadirlo.",added:"Añadido",viewOrder:"Ver pedido",variety:"Variedad",items:"art.",pickup:"Recoger en el local",waHi:"Hola, quiero hacer un pedido:"},
+ ar:{heroT:'طازج<br>في لحظته.<span>حتى باب بيتك.</span>',heroP:"تاكوس، بطاطس مشوية محشوة، بيتزا بثلاثة أحجام وساندويتشات طازجة. اطلب بالهاتف أو عبر واتساب.",eyebrow:"أكل بيتي · لكل الأذواق",stDishes:"طبق في القائمة",stPizzas:"بيتزا، 3 أحجام",stDel:"رسوم التوصيل",badge:"وجبة تاكو<br>مع مشروب",explore:'تصفّح <span>القائمة</span>',from:"ابتداءً من",seeMenu:"عرض القائمة",callUs:"اتصل بنا",delivery:"خدمة التوصيل",deliveryU:"خدمة التوصيل للمنازل",combos:"الوجبات",combosT:"تشمل مشروب وبطاطس",search:"ابحث في القائمة… (pollo، pizza)",noRes:"لا توجد نتائج.",pricesNote:"الأسعار باليورو شاملة الضريبة.",yourOrder:"طلبك",homeDel:"توصيل للمنزل (+2,00 €)",name:"الاسم",addr:"العنوان والملاحظات",subtotal:"المجموع الفرعي",sendWa:"أرسل الطلب عبر واتساب",orCall:"أو اتصل على 956 508 548",lang:"Español",empty:"طلبك فارغ.<br>اضغط <b>+</b> بجانب أي طبق لإضافته.",added:"تمت الإضافة",viewOrder:"عرض الطلب",variety:"الصنف",items:"عنصر",pickup:"استلام من المحل",waHi:"مرحبا، أريد أن أطلب:"}
 };
 
 let L = "es";
@@ -414,8 +416,8 @@ function render(){
     let body = "";
     if(c.cols){
       const cols = c.cols[L];
-      body += `<table class="mt"><thead><tr><th>${T[L].variety}</th>${cols.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>`+
-        c.items.map(([n,...ps])=>`<tr data-s="${esc(norm(n))}"><td>${esc(n)}</td>${ps.map((p,i)=>`<td>${p==null?'<span class="na">—</span>':`<button class="chip" type="button" data-n="${esc(n)}" data-p="${p}" data-v="${esc(c.cols.es[i])}">${eur(p)} <i>+</i></button>`}</td>`).join("")}</tr>`).join("")+
+      body += `<table class="mt"><thead><tr><th>${T[L].variety}</th>${cols.map(x=>`<th>${x} (€)</th>`).join("")}</tr></thead><tbody>`+
+        c.items.map(([n,...ps])=>`<tr data-s="${esc(norm(n))}"><td>${esc(n)}</td>${ps.map((p,i)=>`<td>${p==null?'<span class="na">—</span>':`<button class="chip" type="button" data-n="${esc(n)}" data-p="${p}" data-v="${esc(c.cols.es[i])}">${p.toFixed(2).replace(".",",")} <i>+</i></button>`}</td>`).join("")}</tr>`).join("")+
         `</tbody></table>`;
     } else if(c.items){
       body += c.two ? (()=>{const h=Math.ceil(c.items.length/2);return `<div class="grid2"><div>${rowsHTML(c.items.slice(0,h))}</div><div>${rowsHTML(c.items.slice(h))}</div></div>`})() : rowsHTML(c.items);
