@@ -20,3 +20,5 @@
   - FB: https://www.facebook.com/1515724341625625_122109569265560534
   - IG: https://www.instagram.com/p/Dgkph4XlExN/
   - Note: Murcia-specific CERA figures (Todo Radio, labelled "AI content") conflicted across sources, so they were not used.
+
+- 2026-12-05 ~17:05 — **melilla-video** (117s, «تدخل مغربي» فانتخابات مليلية؟ — framed as unproven allegations) — FB+IG+TikTok+YouTube, published immediately — post 0797fb25
