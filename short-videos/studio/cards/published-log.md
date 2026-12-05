@@ -13,3 +13,5 @@
   - 16:30 «مليلية: الاشتراكي ربح» — 8edcf021
   - 18:30 «قرعة الحج 2028» — 90881d9a
   - 21:00 «قانون المالية 2027» — bbcbd62a
+- 2026-12-05 12:15 Madrid (scheduled) — FB+IG+TikTok video «الدعم المباشر 600 درهم» (87.6s) — 1ed6dc8a
+- 2026-12-05 20:00 Madrid (scheduled) — FB+IG+TikTok video «الأولوية للإسبان» (102.5s), YouTube 19:00 public — 2696876f
