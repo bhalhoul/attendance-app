@@ -15,3 +15,8 @@
   - 21:00 «قانون المالية 2027» — bbcbd62a
 - 2026-12-05 12:15 Madrid (scheduled) — FB+IG+TikTok video «الدعم المباشر 600 درهم» (87.6s) — 1ed6dc8a
 - 2026-12-05 20:00 Madrid (scheduled) — FB+IG+TikTok video «الأولوية للإسبان» (102.5s), YouTube 19:00 public — 2696876f
+
+- 2026-12-05 ~16:55 — **cera-vote** card (أصوات الإسبان فالخارج: الاشتراكي فالمقدمة) — FB+IG — post 4a693cac
+  - FB: https://www.facebook.com/1515724341625625_122109569265560534
+  - IG: https://www.instagram.com/p/Dgkph4XlExN/
+  - Note: Murcia-specific CERA figures (Todo Radio, labelled "AI content") conflicted across sources, so they were not used.
