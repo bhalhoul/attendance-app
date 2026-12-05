@@ -27,3 +27,4 @@
 - 2026-12-05 ~19:00 — moving-anchor hooks (ElevenLabs omnihuman-v1.5, ~23.7k credits) for prioridad + melilla.
   - melilla-video-v2 — FB+IG+TikTok+YouTube (with trio thumbnail) — post 0d758772
   - prioridad-video-v2 — FB+IG+TikTok (replaced cancelled 20:00 schedule of static version) — post 2696876f; YouTube keeps static version 3eYcPqK95SA
+- 2026-12-05 ~23:05 — barca-celta card (FB+IG, post 29744c11; Raphinha photo in Brazil kit — user disliked) and **barca-celta-video** 58.6s analysis, moving anchor, Barça-kit photos — FB+IG+TikTok+YouTube (trio thumbnail) — post dfe8bc38. Used last YouTube upload of the day.
