@@ -1,0 +1,10 @@
+[{"id":"2026-12-06-long-sport-thumb","layout":"trio",
+  "left":{"image":"photos/hakimi.jpg","pos":"50% 12%","label":"حكيمي 🏆"},
+  "center":{"image":"studio-assets/anchor/anchor-vertical-a.png","pos":"50% 18%"},
+  "right":{"image":"photos/raphinha-2023.jpg","pos":"50% 15%","label":"رافينيا"},
+  "line1":"حكيمي يدخل التاريخ","line2":"والبارصا تهرب!","frame":"#C1272D"},
+ {"id":"2026-12-06-long-politics-thumb","layout":"trio",
+  "left":{"image":"photos/feijoo.jpg","pos":"50% 15%","label":"فيخو"},
+  "center":{"image":"studio-assets/anchor/anchor-vertical-a.png","pos":"50% 18%"},
+  "right":{"image":"photos/abascal.jpg","pos":"50% 15%","label":"أباسكال"},
+  "line1":"اليمين يحكم إسبانيا","line2":"والمهاجرين؟!","frame":"#E53935"}]
