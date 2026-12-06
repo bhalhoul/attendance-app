@@ -91,8 +91,8 @@ for (const f of files) {
   // 4) الصورة
   const rawVideo = path.join(tmp, 'video.mp4');
   let last = -1;
-  await renderMedia({ composition, serveUrl, codec: 'h264', outputLocation: rawVideo, inputProps, browserExecutable, crf: 17, muted: true,
-    pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 95,
+  await renderMedia({ composition, serveUrl, codec: 'h264', outputLocation: rawVideo, inputProps, browserExecutable, crf: tl.landscape ? 12 : 17, muted: true, ...(tl.landscape ? { x264Preset: 'slow' } : {}),
+    pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: tl.landscape ? 100 : 95,
     onProgress: ({ progress }) => { const q = Math.floor(progress * 4); if (q !== last) { last = q; console.log(`${tl.id}: ${q * 25}%`); } } });
 
   // 5) الدمج: الموسيقى كتنقص تحت الصوت + −14 LUFS
@@ -100,7 +100,7 @@ for (const f of files) {
   execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', rawVideo, '-i', musicWav, '-i', voiceWav, '-filter_complex',
     '[1:a]aresample=48000,volume=0.55[m];[2:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[duck];' +
     '[duck][v2]amix=inputs=2:normalize=0:weights=1 1.6,loudnorm=I=-14:TP=-2:LRA=9,aresample=48000,alimiter=limit=0.7:level=false[a]',
-    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart',
+    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', tl.landscape ? '320k' : '192k', '-ar', '48000', '-movflags', '+faststart',
     '-metadata', `title=${tl.brand.name} — ${tl.brand.formats[tl.format].label} — ${tl.dateLabel}`, '-metadata', `artist=${tl.brand.name} ${tl.brand.handle}`, final]);
   if (ep.covers?.length && !tl.landscape) {
     for (const [ci, spec] of ep.covers.entries()) {
