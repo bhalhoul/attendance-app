@@ -42,3 +42,4 @@
 - ~16:20 مدريد — Reel جديد (شكل بطاقات، بلا مذيع): «سانشيز خسر… واستقال!» + رد ترامب (43s) — post 20c20e95
   - FB https://www.facebook.com/reel/1168292332227397 · IG https://www.instagram.com/reel/DgnJ4sDNEGw/ · TikTok https://www.tiktok.com/@lhmizat.best/video/7716210106110659860
 - Reel «شنو مصير المهاجرين بعد استقالة سانشيز؟» (52s) — post 401f18a6: FB 19:00 · IG 19:05 · TikTok 19:10 مدريد (مجدولة)
+- Explainer «ملفات التسوية الاستثنائية: شنو غادي يوقع ليها؟» (45s، نمط البطاقات الملونة + علامة مائية متحركة) — post a15d3ce6: FB 20:30 · IG 20:35 · TikTok 20:40 مدريد (مجدولة)
