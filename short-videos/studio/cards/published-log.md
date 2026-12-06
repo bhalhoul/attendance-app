@@ -39,3 +39,6 @@
 - ~15:50 مدريد — YouTube: حصة الصباح فاتت مواعيدها فأُعيدت الجدولة. الطويل السياسي https://www.youtube.com/watch?v=kJSW9ef9YwE (عرض 16:15) · الطويل الرياضي https://www.youtube.com/watch?v=SnvL7C0Cm5k (17:30) · Short التحويلات https://www.youtube.com/watch?v=mOlSsl1S63w (19:30)
   - FB سياسة طويل: https://www.facebook.com/reel/1155511953881816 · FB رياضة طويل: https://www.facebook.com/reel/1935081934139870
   - Short التحويلات: FB https://www.facebook.com/reel/1161406360078234 · IG https://www.instagram.com/reel/Dgm0GUvq9o3/ · TikTok https://www.tiktok.com/@lhmizat.best/video/7716162175613652242
+- ~16:20 مدريد — Reel جديد (شكل بطاقات، بلا مذيع): «سانشيز خسر… واستقال!» + رد ترامب (43s) — post 20c20e95
+  - FB https://www.facebook.com/reel/1168292332227397 · IG https://www.instagram.com/reel/DgnJ4sDNEGw/ · TikTok https://www.tiktok.com/@lhmizat.best/video/7716210106110659860
+- Reel «شنو مصير المهاجرين بعد استقالة سانشيز؟» (52s) — post 401f18a6: FB 19:00 · IG 19:05 · TikTok 19:10 مدريد (مجدولة)
