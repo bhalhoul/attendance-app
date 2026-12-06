@@ -45,6 +45,6 @@
 - Explainer «ملفات التسوية الاستثنائية: شنو غادي يوقع ليها؟» (45s، نمط البطاقات الملونة + علامة مائية متحركة) — post a15d3ce6: FB 20:30 · IG 20:35 · TikTok 20:40 مدريد (مجدولة)
 
 ## 2026-12-06 — حرب الطاكسيات والتطبيقات (explainer 87s + 4 بطاقات)
-- فيديو: FB https://www.facebook.com/reel/1187594510868750 · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716259288297065736 · IG (قيد المعالجة، post 76c5b059-5eed-45a6-b1e8-4987b156c13c)
+- فيديو: FB https://www.facebook.com/reel/1187594510868750 · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716259288297065736 · IG https://www.instagram.com/reel/DgnfxB8qW13/
 - بطاقات FB+IG مبرمجة: 1) 20:30 · 2) 21:30 · 3) 22:30 · 4) 23:30 (مدريد)
 - ملاحظة: «توقيف» ما تأكدش — المصادر: تم الاستماع لسائق واحد (A.R.) والبحث على جوج.
