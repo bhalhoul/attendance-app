@@ -22,6 +22,7 @@ import { FbCover } from './studio/FbCover';
 import { YtBanner } from './studio/YtBanner';
 import { YtThumb } from './studio/YtThumb';
 import { YtThumbTrio } from './studio/YtThumbTrio';
+import { LongVideo, LW, LH } from './studio/LongVideo';
 import { ArticleCover } from './studio/ArticleCover';
 import { NewsCard } from './studio/NewsCard';
 import brandJson from '../studio/brand.json';
@@ -100,11 +101,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition<any, StudioProps>
         key={tl.id}
         id={`studio-${tl.id}`}
-        component={StudioVideo}
+        component={((tl as any).landscape ? LongVideo : StudioVideo) as any}
         durationInFrames={Math.round(tl.durationSec * FPS)}
         fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
+        width={(tl as any).landscape ? LW : WIDTH}
+        height={(tl as any).landscape ? LH : HEIGHT}
         defaultProps={{ tl, withAudio: true, showSafeZones: false }}
       />
     ))}

@@ -102,7 +102,7 @@ for (const f of files) {
     '[duck][v2]amix=inputs=2:normalize=0:weights=1 1.6,loudnorm=I=-14:TP=-2:LRA=9,aresample=48000,alimiter=limit=0.7:level=false[a]',
     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart',
     '-metadata', `title=${tl.brand.name} — ${tl.brand.formats[tl.format].label} — ${tl.dateLabel}`, '-metadata', `artist=${tl.brand.name} ${tl.brand.handle}`, final]);
-  if (ep.covers?.length) {
+  if (ep.covers?.length && !tl.landscape) {
     for (const [ci, spec] of ep.covers.entries()) {
       const cp = { spec, brand: tl.brand };
       const cc = await selectComposition({ serveUrl, id: 'studio-cover', inputProps: cp, browserExecutable });
@@ -116,7 +116,7 @@ for (const f of files) {
       '[1:v]scale=1080:1920,format=yuv420p,setsar=1,fps=30[c];[0:v]setsar=1[m];[m][0:a][c][2:a]concat=n=2:v=1:a=1[v][a]',
       '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
       '-movflags', '+faststart', final.replace('.mp4', '-ig.mp4')]);
-  } else execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', '2', '-i', final, '-frames:v', '1', '-q:v', '2', final.replace('.mp4', '-cover.jpg')]);
+  } else execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', tl.landscape ? '1' : '2', '-i', final, '-frames:v', '1', '-q:v', '2', final.replace('.mp4', '-cover.jpg')]);
   // وصف المنشور مع المصادر
   const desc = [`${tl.brand.formats[tl.format].icon} ${tl.brand.formats[tl.format].label} | ${tl.dateLabel}`, '',
     ...tl.parts.filter((p) => p.tag).map((p) => `• ${p.heads.find((h) => h.chip)?.chip ?? p.text.split(/[.،]/)[0]}`), '',
