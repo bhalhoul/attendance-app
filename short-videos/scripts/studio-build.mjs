@@ -151,7 +151,7 @@ ep.parts.forEach((p, i) => {
 });
 parts.forEach((p, i) => { p.sceneEnd = i + 1 < parts.length ? parts[i + 1].sceneStart : +(t - GAP + TAIL).toFixed(3); });
 const durationSec = Math.ceil((t - GAP + TAIL) * 30) / 30;
-const out = { id: ep.id, format: ep.format, dateLabel: ep.dateLabel, lang: ep.lang, landscape: !!ep.landscape, brand, durationSec, parts };
+const out = { id: ep.id, format: ep.format, dateLabel: ep.dateLabel, lang: ep.lang, landscape: !!ep.landscape, style: ep.style, brand, durationSec, parts };
 fs.mkdirSync(OUTDIR, { recursive: true });
 fs.writeFileSync(path.join(OUTDIR, `${ep.id}.timeline.json`), JSON.stringify(out));
 console.log(`✔ ${OUTDIR}/${ep.id}.timeline.json — ${durationSec.toFixed(1)}s`);

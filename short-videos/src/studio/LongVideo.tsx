@@ -1,5 +1,6 @@
 // فيديو طويل أفقي (16:9 · 1920×1080) لليوتيوب — نفس الخط الزمني ديال الاستوديو (studio-build)
 // الهوك: مذيع متحرك بملء الشاشة. الأخبار: صورة حقيقية (Ken Burns) + عنوان الفصل + شارات/أرقام + ترجمة تحت.
+import { MovingMark } from './MovingMark';
 import React from 'react';
 import { AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, interpolate, staticFile } from 'remotion';
 import { FONT } from '../theme';
@@ -211,6 +212,7 @@ export const LongVideo: React.FC<Props> = ({ tl, withAudio }) => {
       {parts.slice(1).filter((p) => p.chapter).map((p) => <LightSweep key={p.key} at={p.sceneStart} />)}
       {!(cur === parts[parts.length - 1] && t >= cur.sceneEnd - ENDCARD) && <TopBar tl={tl} p={cur} />}
       {!inHook || t > cur.start + HOOK_SECS ? <Subs parts={parts} /> : null}
+      <MovingMark name={tl.brand.name} handle={tl.brand.handle} seed={tl.id.length} />
     </AbsoluteFill>
   );
 };

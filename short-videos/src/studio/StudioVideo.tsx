@@ -9,6 +9,7 @@ import { clampX, Emoji, FPS, useTime } from '../weeklypro/kit';
 import { BChip, BStat, fitSize, Group, ZC, ZoneA, ZoneB } from '../weeklypro/layout';
 import { Cinematic, LightSweep, SceneWrap } from '../weeklypro/WeeklyPro';
 import { RenderBlock, type Block } from './blocks';
+import { MovingMark } from './MovingMark';
 
 type Word = { w: string; start: number; end: number };
 type Phrase = { words: Word[]; start: number; end: number };
@@ -209,6 +210,7 @@ export const StudioVideo: React.FC<StudioProps> = ({ tl, withAudio, showSafeZone
       {tl.parts.slice(1).map((p) => <LightSweep key={p.key} at={p.sceneStart} />)}
       <Kicker tl={tl} p={cur} />
       <Captions parts={tl.parts} />
+      <MovingMark name={tl.brand.name} handle={tl.brand.handle} seed={tl.id.length} />
       {showSafeZones && <SafeZoneOverlay />}
     </AbsoluteFill>
   );

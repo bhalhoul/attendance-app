@@ -16,6 +16,7 @@ import { WeeklyVideo, type WeeklyProps } from './weekly/WeeklyVideo';
 import { WeeklyPro, type WeeklyProProps } from './weeklypro/WeeklyPro';
 import w47Timeline from '../weekly/2026-W47.timeline.json';
 import { STUDIO } from './studio.generated';
+import { ExplainerVideo } from './studio/ExplainerVideo';
 import { StudioVideo, type StudioProps, Logo } from './studio/StudioVideo';
 import { Cover, type CoverProps } from './studio/Cover';
 import { FbCover } from './studio/FbCover';
@@ -101,7 +102,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition<any, StudioProps>
         key={tl.id}
         id={`studio-${tl.id}`}
-        component={((tl as any).landscape ? LongVideo : StudioVideo) as any}
+        component={((tl as any).landscape ? LongVideo : (tl as any).style === 'explainer' ? ExplainerVideo : StudioVideo) as any}
         durationInFrames={Math.round(tl.durationSec * FPS)}
         fps={FPS}
         width={(tl as any).landscape ? LW : WIDTH}
