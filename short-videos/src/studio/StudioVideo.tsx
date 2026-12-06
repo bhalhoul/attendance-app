@@ -134,7 +134,8 @@ const Scene: React.FC<{ p: SPart; last: boolean; tl: StudioTimeline }> = ({ p, l
           </div>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #000000cc 0%, #00000000 17%, #00000000 48%, #000000b0 70%, #000000dd 100%)' }} />
         </Group>
-        <ZoneB until={last ? p.sceneEnd + 1 : p.sceneEnd} items={p.heads.map((h) => ({ at: h.at, node: h.stat ? <BStat value={h.stat} label={h.label ?? ''} color={h.color ?? p.color} />
+        {p.hookTitle && <HookTitle p={p} />}
+        <ZoneB until={last ? p.sceneEnd + 1 : p.sceneEnd} items={p.heads.filter((h) => !p.hookTitle || h.at > p.start + HOOK_SECS).map((h) => ({ at: h.at, node: h.stat ? <BStat value={h.stat} label={h.label ?? ''} color={h.color ?? p.color} />
           : <BChip text={h.chip!} color={h.color ?? p.color} textColor={h.textColor} /> }))} />
       </>
     );
