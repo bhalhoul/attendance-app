@@ -53,3 +53,6 @@
 - فيديو FB/IG/TikTok: post a7a8c8ce-a1d8-4d31-b47c-05e060c49568 (نشر 21:57 مدريد)
 - بطاقة FB+IG: post bbc73e28-28b7-46ca-a4f2-eba1fe6dd5b4 مبرمجة 7 دجنبر 09:40 مدريد
 - تصحيح: صور «Todo Radio» (AI) قالت 21 دائرة؛ الصحيح 34 من 41 (El Español, El Debate).
+- روابط CERA: FB https://www.facebook.com/reel/1720923456261374 · IG https://www.instagram.com/reel/DgnzHfQBWiS/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716302948552248596
+- بطاقة طاكسي 1: IG https://www.instagram.com/p/DgnnE2BI1J1/ · FB https://www.facebook.com/1515724341625625_122110347849560534
+- بطاقة طاكسي 2: IG https://www.instagram.com/p/Dgnt0pPD4HS/ · FB https://www.facebook.com/1515724341625625_122110394613560534
