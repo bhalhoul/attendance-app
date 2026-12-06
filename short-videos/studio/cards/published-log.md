@@ -28,3 +28,9 @@
   - melilla-video-v2 — FB+IG+TikTok+YouTube (with trio thumbnail) — post 0d758772
   - prioridad-video-v2 — FB+IG+TikTok (replaced cancelled 20:00 schedule of static version) — post 2696876f; YouTube keeps static version 3eYcPqK95SA
 - 2026-12-05 ~23:05 — barca-celta card (FB+IG, post 29744c11; Raphinha photo in Brazil kit — user disliked) and **barca-celta-video** 58.6s analysis, moving anchor, Barça-kit photos — FB+IG+TikTok+YouTube (trio thumbnail) — post dfe8bc38. Used last YouTube upload of the day.
+
+## 2026-12-06 — فيديوهات طويلة 16:9 (يوتيوب)
+- الأسبوع السياسي (4:41) — post 5161ad48: FB مجدول 09:35 مدريد · YouTube (publication 882cd30a) يُنشر بعد تجدد الحصة 09:05 مدريد (موعد العرض 09:30) · thumbnail f028c0d4
+- الأسبوع الرياضي (3:39) — post 5c9a95d5: FB مجدول 11:35 مدريد · YouTube (publication ee2e71c8) يُنشر بعد تجدد الحصة (موعد العرض 11:30) · thumbnail 197d44af
+- مذيع متحرك أفقي (omnihuman 1080p) · قالب LongVideo 1920×1080
+- Barça-Celta 60s (post dfe8bc38): YT pIiZz-69CTA · FB reel 4834137200155269 · IG Dglfhxgu4lt · TikTok 7715970572689198357
