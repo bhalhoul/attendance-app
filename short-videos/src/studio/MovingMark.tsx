@@ -1,37 +1,43 @@
-// علامة مائية متحركة ضد السرقة (بحال كود القنوات الرياضية): اسم الصفحة كيدور ببطء على جوانب الفيديو
-// ما كتبقاش ف بلاصة وحدة باش ما يتقصّش ولا يتغطّاش، وكتنقز لبلاصة جديدة كل شوية
+// علامة مائية متحركة ضد السرقة (بحال كود القنوات الرياضية): اسم الصفحة كيتنقل بين وسط الفيديو والجوانب
+// كل 6 ثواني كتنقز لبلاصة جديدة (وسط / فوق / تحت / يمين / يسار) وكتزحف بشوية، باش ما يمكنش تتقص ولا تتغطى
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { FONT } from '../theme';
 
 type Props = { name: string; handle: string; seed?: number; opacity?: number };
 
-export const MovingMark: React.FC<Props> = ({ name, handle, seed = 0, opacity = 0.62 }) => {
+const HOP = 6; // ثواني ف كل بلاصة
+
+export const MovingMark: React.FC<Props> = ({ name, handle, seed = 0, opacity = 0.6 }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const land = W > H;
-  // مستطيل المسار (داخل الإطار، بعيد شوية على حواشي الشاشة)
-  const x0 = land ? 230 : 210, x1 = W - x0;
-  const y0 = land ? 64 : 150, y1 = H - (land ? 64 : 150);
-  const w = x1 - x0, h = y1 - y0, L = 2 * (w + h);
+  // نقط الارتكاز (نسبة من العرض/الطول): وسط الفيديو + الجوانب الأربعة + الزوايا
+  const anchors: [number, number, boolean][] = [
+    [0.5, 0.5, true], [0.5, 0.36, true], [0.5, 0.64, true],      // وسط
+    [0.5, land ? 0.07 : 0.085], [0.5, land ? 0.93 : 0.9],         // فوق / تحت
+    [land ? 0.14 : 0.22, 0.5], [land ? 0.86 : 0.78, 0.5],         // يسار / يمين
+    [land ? 0.16 : 0.24, 0.22], [land ? 0.84 : 0.76, 0.78],       // زوايا
+    [land ? 0.84 : 0.76, 0.24], [land ? 0.16 : 0.24, 0.76],
+  ].map((a) => [a[0], a[1], !!a[2]]) as [number, number, boolean][];
   const t = frame / fps;
-  // كل 9 ثواني كنقزو لنقطة جديدة ف المسار، وبينهم كنزحفو بشوية
-  const hop = Math.floor(t / 9);
+  const hop = Math.floor(t / HOP);
   const rnd = (n: number) => { const s = Math.sin((n + 1) * 12.9898 + seed * 78.233) * 43758.5453; return s - Math.floor(s); };
-  let s = (rnd(hop) * L + (t - hop * 9) * 55) % L;
-  let x: number, y: number;
-  if (s < w) { x = x1 - s; y = y0; }
-  else if ((s -= w) < h) { x = x0; y = y0 + s; }
-  else if ((s -= h) < w) { x = x0 + s; y = y1; }
-  else { s -= w; x = x1; y = y1 - s; }
-  // تلاشي خفيف عند كل قفزة
-  const k = t - hop * 9;
-  const fade = Math.min(1, k / 0.4, (9 - k) / 0.4);
+  // كنبدلو بين الوسط والجوانب بالتناوب باش يبان ف الجوج
+  const pool = anchors.filter((a) => a[2] === (hop % 2 === 0));
+  const [ax, ay, center] = pool[Math.floor(rnd(hop) * pool.length) % pool.length];
+  const ang = rnd(hop + 99) * Math.PI * 2;
+  const k = t - hop * HOP;
+  const x = ax * W + Math.cos(ang) * k * 9;
+  const y = ay * H + Math.sin(ang) * k * 9;
+  const fade = Math.max(0, Math.min(1, k / 0.35, (HOP - k) / 0.35));
+  // ف الوسط شفافة كثر باش ما تغطيش الصورة، وف الجوانب واضحة كثر
+  const op = (center ? opacity * 0.6 : opacity) * fade;
   return (
-    <div style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%, -50%)', opacity: opacity * Math.max(0, fade), pointerEvents: 'none',
+    <div style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%, -50%)', opacity: op, pointerEvents: 'none',
       display: 'flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap', direction: 'rtl', zIndex: 50 }}>
-      <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: land ? 30 : 34, color: '#fff', WebkitTextStroke: '1.5px #0008', textShadow: '0 2px 8px #000a' }}>{name}</span>
-      <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: land ? 24 : 27, color: '#fff', direction: 'ltr', WebkitTextStroke: '1px #0008', textShadow: '0 2px 8px #000a' }}>{handle}</span>
+      <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: land ? 32 : 36, color: '#fff', WebkitTextStroke: '1.5px #0008', textShadow: '0 2px 8px #000a' }}>{name}</span>
+      <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: land ? 26 : 28, color: '#fff', direction: 'ltr', WebkitTextStroke: '1px #0008', textShadow: '0 2px 8px #000a' }}>{handle}</span>
     </div>
   );
 };
