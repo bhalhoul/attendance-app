@@ -36,3 +36,6 @@
 - Barça-Celta 60s (post dfe8bc38): YT pIiZz-69CTA · FB reel 4834137200155269 · IG Dglfhxgu4lt · TikTok 7715970572689198357
 - Short سياسة (58s، ضريبة التحويلات) — post ed3b7d09: FB 13:00 · IG 13:05 · TikTok 13:10 مدريد (مجدولة) · YouTube (3b716113) بعد تجدد الحصة 6 دجنبر
 - Short رياضة (58s، حكيمي) — post 53d10494: FB 18:00 · IG 18:05 · TikTok 18:10 مدريد (مجدولة) · YouTube (8b97c86d) يوم 7 دجنبر 13:00
+- ~15:50 مدريد — YouTube: حصة الصباح فاتت مواعيدها فأُعيدت الجدولة. الطويل السياسي https://www.youtube.com/watch?v=kJSW9ef9YwE (عرض 16:15) · الطويل الرياضي https://www.youtube.com/watch?v=SnvL7C0Cm5k (17:30) · Short التحويلات https://www.youtube.com/watch?v=mOlSsl1S63w (19:30)
+  - FB سياسة طويل: https://www.facebook.com/reel/1155511953881816 · FB رياضة طويل: https://www.facebook.com/reel/1935081934139870
+  - Short التحويلات: FB https://www.facebook.com/reel/1161406360078234 · IG https://www.instagram.com/reel/Dgm0GUvq9o3/ · TikTok https://www.tiktok.com/@lhmizat.best/video/7716162175613652242
