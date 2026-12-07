@@ -23,7 +23,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
   const pri = brand.colors.primary, acc = brand.colors.accent, tagC = spec.tagColor ?? pri;
   const rows = spec.rows ?? [];
   const photo = !!spec.image;
-  const rowH = photo ? (tall ? 120 : 88) : (tall ? 112 : 96);
+  const rowH = photo ? (tall ? 120 : (spec.note ? 78 : 88)) : (tall ? 112 : 96);
   const headTop = photo ? (tall ? 1000 : 584) : (tall ? 700 : 530);
   const rowsTop = photo ? (tall ? 1300 : 838) : (tall ? 1060 : 800);
   return (
