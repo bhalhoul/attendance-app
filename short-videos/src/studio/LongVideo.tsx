@@ -191,7 +191,9 @@ const Scene: React.FC<{ p: LPart; i: number; last: boolean; tl: StudioTimeline; 
           <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: fit(p.hero.label, 76, 20, 40), color: '#fff', direction: 'rtl', textAlign: 'center', padding: '0 40px', lineHeight: 1.25 }}>{p.hero.label}</div>
         </div>
       )}
-      <Heads p={p} />
+      {p.hookTitle && <AbsoluteFill style={{ background: 'linear-gradient(270deg, #000000cc 0%, #00000055 45%, #00000000 70%)' }} />}
+      {p.hookTitle && <HookTitle p={p} />}
+      <Heads p={p} skipUntil={p.hookTitle ? p.start + HOOK_SECS : -1} />
       {p.chapter && <ChapterCard p={p} n={chapterNo} />}
     </>
   );
