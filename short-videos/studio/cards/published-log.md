@@ -125,3 +125,8 @@
 ## 2026-12-07 — اللجوء ف سبتة (بطاقة + فيديو)
 - بطاقة: FB https://www.facebook.com/1515724341625625_122111188305560534 · IG https://www.instagram.com/p/Dgql2XbFko9/
 - فيديو (9:16، 1:58، القالب الجديد: صورة كاملة ف إطار، ترجمة top 1235، هوك + جواب ف الآخر، CTA تابع + شارك): postId a4261415-cd8a-42d3-9be9-9f91c000fcd5 (FB/IG/TikTok)
+- فيديو اللجوء: FB https://www.facebook.com/reel/1126008723578489 · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716706571090201864 · IG (مازال كيتعالج)
+
+## 2026-12-07 — روابط فيديوهات العفو والترحيل
+- العفو (f8a8a791): FB https://www.facebook.com/reel/1203909228652457 · IG https://www.instagram.com/reel/DgqkxEpPMY_/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716702966400470290
+- الترحيل (ed2938c2): FB https://www.facebook.com/reel/2190185991579898 · IG https://www.instagram.com/reel/DgqjKPxRSyO/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716699354697911572
