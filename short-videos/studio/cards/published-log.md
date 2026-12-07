@@ -100,3 +100,7 @@
 - n1: FB https://www.facebook.com/reel/1817081012678654 · IG https://www.instagram.com/reel/DgpyUqVBR9X/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716585103937375494
 - n2: FB https://www.facebook.com/reel/2148604639115301 · IG https://www.instagram.com/reel/Dgp7FqGuboa/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716609133113265415
 - n3 مليلية: FB https://www.facebook.com/reel/1639995133867830 · IG https://www.instagram.com/reel/DgqSnrvhPlK/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716662120242285844
+
+### الفيديو الطويل العمودي (التسوية) — 7 دجنبر 21:36Z
+- النسخة الأفقية ف FB كانت غلط (خاص تتحذف يدويًا: reel/1460321999580840). تصاوبات نسخة explainer عمودية 1080x1920، 6:09، 83MB.
+- postId 9b78ef0c-4023-4c47-a373-3b41a00ca75a (FB/IG/TikTok)، uploadId bb0caffa-bd7d-4a17-992e-9634fa11dbc2. الروابط ف التذكير ديال 23:25Z.
