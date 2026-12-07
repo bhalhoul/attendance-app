@@ -90,3 +90,5 @@
 - المستخدم طلب ينشرو كاملين اليوم فـFB رغم تنبيه pacing.
 - فيديو «فيخو: أول سفر ليا للمغرب» (explainer 50s) — post 39cff079: FB/IG/TikTok 20:00Z (7 دجنبر). يوتيوب لا (الحصة).
 - تصحيح: حقوق صورة feijoo.jpg هي European People's Party (CC BY 2.0) وماشي Pool Moncloa؛ تصححات فالبطاقات قبل النشر.
+- روابط 7 دجنبر: الطويل (التسوية) FB https://www.facebook.com/reel/1460321999580840
+- ريل «واش يتحيدو الوراق؟»: FB https://www.facebook.com/reel/29606468089019846 · IG https://www.instagram.com/reel/DgqL1M9Ar4k/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716646634137898241
