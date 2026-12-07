@@ -48,7 +48,10 @@ const Framed: React.FC<{ src: string; at: number; tilt: number; credit?: string;
       transform: `translateY(${(1 - k) * 260}px) rotate(${tilt * (0.4 + 0.6 * k)}deg)`, opacity: Math.min(1, k * 1.6) }}>
       <div style={{ width: 900, height: 560, background: '#fff', padding: 16, borderRadius: 10, boxShadow: '0 30px 70px #000000aa' }}>
         <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: 4, background: '#111' }}>
-          <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 25%', transform: `scale(${zoom})` }} />
+          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <Img src={staticFile(src)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(22px) brightness(0.55)', transform: 'scale(1.2)' }} />
+            <Img src={staticFile(src)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', transform: `scale(${zoom})` }} />
+          </div>
         </div>
       </div>
       {credit && <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 22, color: '#ffffffcc', direction: 'rtl', textShadow: '0 2px 6px #000' }}>{credit}</div>}
@@ -78,7 +81,7 @@ const Subs: React.FC<{ p: SPart }> = ({ p }) => {
   const ph = p.phrases.find((x) => t >= x.start - 0.05 && t <= x.end + 0.15);
   if (!ph) return null;
   return (
-    <div style={{ position: 'absolute', left: 70, right: 70, top: 1215, display: 'flex', justifyContent: 'center', direction: 'rtl' }}>
+    <div style={{ position: 'absolute', left: 70, right: 70, top: 1235, display: 'flex', justifyContent: 'center', direction: 'rtl' }}>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 42, color: '#fff', background: '#000000b8', padding: '8px 24px', borderRadius: 14, textAlign: 'center', lineHeight: 1.35 }}>
         {ph.words.map((w, i) => <span key={i} style={{ color: t >= w.start ? '#FFD23F' : '#fff' }}>{w.w} </span>)}
       </div>
@@ -97,13 +100,13 @@ const Scene: React.FC<{ p: XPart; i: number; last: boolean; tl: StudioTimeline }
       <Rays color={bg} />
       {endcard ? (
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26 }}>
-          <Label text="تابعنا باش يوصلك الجديد" at={p.sceneEnd - 2.4} bg="#fff" fg="#111" size={56} />
+          <Label text="🔔 تابع الصفحة باش يوصلك الجديد" at={p.sceneEnd - 2.4} bg="#fff" fg="#111" size={54} />
           <div style={{ background: '#fff', borderRadius: 40, padding: 40, boxShadow: '0 20px 60px #0008', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
             <Logo brand={tl.brand} size={200} />
             <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: '#111' }}>{tl.brand.name}</div>
             <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: '#E53935', direction: 'ltr' }}>{tl.brand.handle}</div>
           </div>
-          <Label text="🔔 تابعنا" at={p.sceneEnd - 2.0} bg="#FFD23F" fg="#111" size={64} />
+          <Label text="📤 شارك الفيديو مع صحابك" at={p.sceneEnd - 2.0} bg="#FFD23F" fg="#111" size={60} />
         </div>
       ) : (
         <>
