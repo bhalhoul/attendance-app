@@ -111,3 +111,8 @@
 - postId 0664e60e-c5a3-4ec1-acd0-4cba3a1142d7 · FB https://www.facebook.com/1515724341625625_122111137953560534 · IG كتسالي (فالتذكير ديال 23:25Z).
 - IG بطاقة التحقق: https://www.instagram.com/p/DgqeZosCYmH/
 - تحقق إضافي (طلب المستخدم): نص الخطاب الرسمي ديال الحزب الشعبي «26.08.19-Intervencion-Feijoo-en-Ceuta» (pp.es) فيه «regreso voluntario o expulsión de todos -y digo, de todos- los que han entrado ilegalmente»، وCOPE 20/08/2026. المواقع اللي نشرات الكلام هاد الأيام (Zócalo، X) عاودو نشرو تصريح غشت. الموقف ديال فيخو ف نونبر (InfoMigrante 10/11، The Objective 23/11) هو نفسو: لا تسوية لللي دخل بلا وراق.
+
+### فيخو والترحيل (طلب المستخدم، 7 دجنبر ~22:50Z)
+- بطاقة e6950899-21b7-42ba-8e53-2b4b107ef900: FB https://www.facebook.com/1515724341625625_122111175423560534 · IG https://www.instagram.com/p/DgqjA6CCSUt/
+- فيديو explainer (1:35، 9:16) ed2938c2-5a92-4860-8055-f929b2f61752 FB/IG/TikTok — الروابط ف تذكير 23:25Z.
+- ملاحظة دقة: الوعد ماشي «كل المهاجرين» بل اللي دخلو بلا وراق + القاصرين بلا عائلة (برنامج PP 29N)؛ اللي عندهم الوراق ماشي معنيين إلا ف الجرائم الخطيرة.
