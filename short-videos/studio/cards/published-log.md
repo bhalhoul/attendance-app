@@ -58,3 +58,7 @@
 - بطاقة طاكسي 2: IG https://www.instagram.com/p/Dgnt0pPD4HS/ · FB https://www.facebook.com/1515724341625625_122110394613560534
 - بطاقة طاكسي 3: FB https://www.facebook.com/1515724341625625_122110415211560534 · IG https://www.instagram.com/p/Dgn0r5OFqF6/
 - بطاقة طاكسي 4: FB https://www.facebook.com/1515724341625625_122110434963560534 · IG https://www.instagram.com/p/Dgn7jdAjSkU/
+
+## 2026-12-07 — التسوية الاستثنائية (فيديو طويل بموضوع واحد + ريل)
+- الطويل (6:16): FB مبرمج 2026-12-07 18:00Z (postId ed70135a-dd5e-409f-9904-17a7742f2846). يوتيوب: 2026-12-08 بعد 08:20Z.
+- الريل «واش يتحيدو الوراق؟»: FB/IG/TikTok مبرمج 2026-12-07 19:30Z (postId 1844956e-b51c-4804-9304-2fde67acdcaf).
