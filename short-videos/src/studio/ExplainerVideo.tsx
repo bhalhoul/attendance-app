@@ -44,9 +44,9 @@ const Framed: React.FC<{ src: string; at: number; tilt: number; credit?: string;
   const k = at <= 0.01 ? 1 : sp(at, 12, 170);
   const zoom = interpolate(t, [at, end], [1.0, 1.08], clampX);
   return (
-    <div style={{ position: 'absolute', left: 90, right: 90, top: 590, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
+    <div style={{ position: 'absolute', left: 90, right: 90, top: 560, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
       transform: `translateY(${(1 - k) * 260}px) rotate(${tilt * (0.4 + 0.6 * k)}deg)`, opacity: Math.min(1, k * 1.6) }}>
-      <div style={{ width: 900, height: 560, background: '#fff', padding: 16, borderRadius: 10, boxShadow: '0 30px 70px #000000aa' }}>
+      <div style={{ width: 900, height: 540, background: '#fff', padding: 16, borderRadius: 10, boxShadow: '0 30px 70px #000000aa' }}>
         <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: 4, background: '#111' }}>
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
             <Img src={staticFile(src)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(22px) brightness(0.55)', transform: 'scale(1.2)' }} />
@@ -66,11 +66,12 @@ const Stat: React.FC<{ value?: string; label?: string; icon?: string; at: number
   const pulse = 1 + 0.03 * Math.sin((t - at) * 5);
   const ltr = !!value && /^[\d+~×.,\s%€$-]+$/.test(value);
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 620, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26 }}>
-      {icon && <div style={{ fontSize: value ? 140 : 230, transform: `scale(${k})` }}>{icon}</div>}
-      {value && <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: fitSize(value, 170, 7, 90), color: '#111', background: '#FFD23F', padding: '6px 54px', borderRadius: 26,
+    // المنطقة ديال الرقم محصورة بين 540 و1180 — الترجمة كتبدا من 1215 وما كتلقاش شي حاجة تحتها
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 540, height: 640, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20 }}>
+      {icon && <div style={{ fontSize: value ? 120 : 220, lineHeight: 1, transform: `scale(${k})` }}>{icon}</div>}
+      {value && <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: fitSize(value, 150, 7, 90), lineHeight: 1.2, color: '#111', background: '#FFD23F', padding: '4px 54px', borderRadius: 26,
         boxShadow: '0 14px 0 #00000055, 0 0 60px #ffd23f88', direction: ltr ? 'ltr' : 'rtl', whiteSpace: 'nowrap', transform: `scale(${(0.3 + 0.7 * k) * pulse})` }}>{value}</div>}
-      {label && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, color: '#fff', direction: 'rtl', textShadow: '0 3px 10px #000', opacity: k }}>{label}</div>}
+      {label && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, lineHeight: 1.2, color: '#fff', direction: 'rtl', textShadow: '0 3px 10px #000', opacity: k }}>{label}</div>}
     </div>
   );
 };
