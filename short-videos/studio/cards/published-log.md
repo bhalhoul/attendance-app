@@ -121,3 +121,7 @@
 - بطاقة c74cc857-72fe-4b40-9032-4057a8b6ab4a: FB https://www.facebook.com/1515724341625625_122111183727560534 · IG https://www.instagram.com/p/DgqksqziYF3/
 - فيديو explainer (1:16، 9:16، الترجمة طلعات لـ top 1215) f8a8a791-5abb-4086-9981-4fccf27c8653 FB/IG/TikTok.
 - إصلاح: الترجمة ف ExplainerVideo طلعات من 1600 لـ1215px باش ما تختلطش مع الوصف ف FB/IG (شكاية المستخدم).
+
+## 2026-12-07 — اللجوء ف سبتة (بطاقة + فيديو)
+- بطاقة: FB https://www.facebook.com/1515724341625625_122111188305560534 · IG https://www.instagram.com/p/Dgql2XbFko9/
+- فيديو (9:16، 1:58، القالب الجديد: صورة كاملة ف إطار، ترجمة top 1235، هوك + جواب ف الآخر، CTA تابع + شارك): postId a4261415-cd8a-42d3-9be9-9f91c000fcd5 (FB/IG/TikTok)
