@@ -92,3 +92,5 @@
 - تصحيح: حقوق صورة feijoo.jpg هي European People's Party (CC BY 2.0) وماشي Pool Moncloa؛ تصححات فالبطاقات قبل النشر.
 - روابط 7 دجنبر: الطويل (التسوية) FB https://www.facebook.com/reel/1460321999580840
 - ريل «واش يتحيدو الوراق؟»: FB https://www.facebook.com/reel/29606468089019846 · IG https://www.instagram.com/reel/DgqL1M9Ar4k/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716646634137898241
+- بطاقة «فوكس غادي يدخل للحكومة؟» — post 9e62de82: FB+IG 21:00Z (7 دجنبر)
+- بطاقة «سانشيز لفيخو: نتشافو شي نهار» — post ae3d5855: FB+IG 23:15Z (7 دجنبر)
