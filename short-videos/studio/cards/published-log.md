@@ -130,3 +130,12 @@
 ## 2026-12-07 — روابط فيديوهات العفو والترحيل
 - العفو (f8a8a791): FB https://www.facebook.com/reel/1203909228652457 · IG https://www.instagram.com/reel/DgqkxEpPMY_/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716702966400470290
 - الترحيل (ed2938c2): FB https://www.facebook.com/reel/2190185991579898 · IG https://www.instagram.com/reel/DgqjKPxRSyO/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716699354697911572
+- فيديو اللجوء IG: https://www.instagram.com/reel/DgqmcTVh6pM/
+
+## 2026-12-07 — روابط المنشورات الإضافية
+- بطاقة فيخو والمغرب: FB https://www.facebook.com/1515724341625625_122111127471560534 · IG https://www.instagram.com/p/DgqCDbrlqjt/
+- بطاقة التنصيب بعد 6 يناير: FB https://www.facebook.com/1515724341625625_122111025537560534 · IG https://www.instagram.com/p/DgqgWRcjSit/
+- بطاقة الريميغراسيون: FB https://www.facebook.com/1515724341625625_122111150121560534 · IG https://www.instagram.com/p/DgqZeuIiQqb/
+- فيديو فيخو والمغرب: FB https://www.facebook.com/reel/2441251663310176 · IG https://www.instagram.com/reel/DgqPhrVxHX1/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716654965728627989
+- بطاقة فوكس فالحكومة: FB https://www.facebook.com/1515724341625625_122111118267560534 · IG https://www.instagram.com/p/DgqWR3tD8E6/
+- بطاقة سانشيز لفيخو: FB https://www.facebook.com/1515724341625625_122111186769560534 · IG https://www.instagram.com/p/Dgqlfe6jWs6/
