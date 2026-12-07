@@ -62,3 +62,11 @@
 ## 2026-12-07 — التسوية الاستثنائية (فيديو طويل بموضوع واحد + ريل)
 - الطويل (6:16): FB مبرمج 2026-12-07 18:00Z (postId ed70135a-dd5e-409f-9904-17a7742f2846). يوتيوب: 2026-12-08 بعد 08:20Z.
 - الريل «واش يتحيدو الوراق؟»: FB/IG/TikTok مبرمج 2026-12-07 19:30Z (postId 1844956e-b51c-4804-9304-2fde67acdcaf).
+
+## 2026-12-07 — يوتيوب (الحصة 3/3)
+- رياضة (حكيمي + البارصا): https://www.youtube.com/watch?v=6zbl7ZO6e3I
+- الطاكسيات والتطبيقات: https://www.youtube.com/watch?v=UiZ8dR39imY
+- CERA (سبتة +409%): https://www.youtube.com/watch?v=Fg1wDX3k5U4
+- بطاقة الطاكسي 4: IG https://www.instagram.com/p/Dgn7jdAjSkU/ · FB https://www.facebook.com/1515724341625625_122110434963560534
+- بطاقة CERA: IG https://www.instagram.com/p/DgpBW4KIWeV/ · FB https://www.facebook.com/1515724341625625_122110772637560534
+- النتائج الرسمية النهائية لـ29N: مازال ما تنشراتش (الفرز العام كيسالي 7 دجنبر، إعلان المنتخبين 7-16 دجنبر).
