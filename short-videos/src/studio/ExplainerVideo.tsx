@@ -44,9 +44,9 @@ const Framed: React.FC<{ src: string; at: number; tilt: number; credit?: string;
   const k = at <= 0.01 ? 1 : sp(at, 12, 170);
   const zoom = interpolate(t, [at, end], [1.0, 1.08], clampX);
   return (
-    <div style={{ position: 'absolute', left: 90, right: 90, top: 640, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10,
+    <div style={{ position: 'absolute', left: 90, right: 90, top: 590, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
       transform: `translateY(${(1 - k) * 260}px) rotate(${tilt * (0.4 + 0.6 * k)}deg)`, opacity: Math.min(1, k * 1.6) }}>
-      <div style={{ width: 900, height: 700, background: '#fff', padding: 16, borderRadius: 10, boxShadow: '0 30px 70px #000000aa' }}>
+      <div style={{ width: 900, height: 560, background: '#fff', padding: 16, borderRadius: 10, boxShadow: '0 30px 70px #000000aa' }}>
         <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: 4, background: '#111' }}>
           <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 25%', transform: `scale(${zoom})` }} />
         </div>
@@ -63,8 +63,8 @@ const Stat: React.FC<{ value?: string; label?: string; icon?: string; at: number
   const pulse = 1 + 0.03 * Math.sin((t - at) * 5);
   const ltr = !!value && /^[\d+~×.,\s%€$-]+$/.test(value);
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 700, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 30 }}>
-      {icon && <div style={{ fontSize: value ? 150 : 260, transform: `scale(${k})` }}>{icon}</div>}
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 620, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26 }}>
+      {icon && <div style={{ fontSize: value ? 140 : 230, transform: `scale(${k})` }}>{icon}</div>}
       {value && <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: fitSize(value, 170, 7, 90), color: '#111', background: '#FFD23F', padding: '6px 54px', borderRadius: 26,
         boxShadow: '0 14px 0 #00000055, 0 0 60px #ffd23f88', direction: ltr ? 'ltr' : 'rtl', whiteSpace: 'nowrap', transform: `scale(${(0.3 + 0.7 * k) * pulse})` }}>{value}</div>}
       {label && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, color: '#fff', direction: 'rtl', textShadow: '0 3px 10px #000', opacity: k }}>{label}</div>}
@@ -72,13 +72,13 @@ const Stat: React.FC<{ value?: string; label?: string; icon?: string; at: number
   );
 };
 
-// ترجمة صغيرة ف التحت (للي كيتفرج بلا صوت)
+// ترجمة صغيرة (للي كيتفرج بلا صوت) — فوق منطقة الوصف ديال FB/IG/TikTok (ما تنزلش تحت ~1300px)
 const Subs: React.FC<{ p: SPart }> = ({ p }) => {
   const { t } = useTime();
   const ph = p.phrases.find((x) => t >= x.start - 0.05 && t <= x.end + 0.15);
   if (!ph) return null;
   return (
-    <div style={{ position: 'absolute', left: 70, right: 70, top: 1600, display: 'flex', justifyContent: 'center', direction: 'rtl' }}>
+    <div style={{ position: 'absolute', left: 70, right: 70, top: 1215, display: 'flex', justifyContent: 'center', direction: 'rtl' }}>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 42, color: '#fff', background: '#000000b8', padding: '8px 24px', borderRadius: 14, textAlign: 'center', lineHeight: 1.35 }}>
         {ph.words.map((w, i) => <span key={i} style={{ color: t >= w.start ? '#FFD23F' : '#fff' }}>{w.w} </span>)}
       </div>
@@ -114,7 +114,7 @@ const Scene: React.FC<{ p: XPart; i: number; last: boolean; tl: StudioTimeline }
           </div>
           {p.photo && <Framed src={p.photo} at={s0 ? (p.photoAt ?? s0 + 0.25) : 0} tilt={i % 2 ? 2.5 : -2.5} credit={p.credit} end={p.sceneEnd} />}
           {!p.photo && (p.stat || p.icon) && <Stat value={p.stat} label={p.statLabel} icon={p.icon} at={s0 ? s0 + 0.3 : 0} />}
-          {p.tag2 && <div style={{ position: 'absolute', left: 0, right: 0, top: 1420, display: 'flex', justifyContent: 'center' }}>
+          {p.tag2 && <div style={{ position: 'absolute', left: 0, right: 0, top: 1020, display: 'flex', justifyContent: 'center' }}>
             <Label text={p.tag2} at={p.tag2At ?? s0 + 0.8} bg="#E53935" fg="#fff" size={54} rot={1.5} /></div>}
           <Subs p={p} />
         </>
