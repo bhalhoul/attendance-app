@@ -109,3 +109,5 @@
 ### بطاقة تحقق: فيديو فيخو «يرجعو لبلادهم» (7 دجنبر ~22:10Z)
 - الفيديو اللي كيدور (msl_taoufique) مكتوب عليه «آخر مؤتمر لرئيس الحكومة الجديدة» ولكن التصريح من غشت 2026 ف سبتة على القاصرين (Ara · Diario de León)، وفيخو مازال ما تنصّبش.
 - postId 0664e60e-c5a3-4ec1-acd0-4cba3a1142d7 · FB https://www.facebook.com/1515724341625625_122111137953560534 · IG كتسالي (فالتذكير ديال 23:25Z).
+- IG بطاقة التحقق: https://www.instagram.com/p/DgqeZosCYmH/
+- تحقق إضافي (طلب المستخدم): نص الخطاب الرسمي ديال الحزب الشعبي «26.08.19-Intervencion-Feijoo-en-Ceuta» (pp.es) فيه «regreso voluntario o expulsión de todos -y digo, de todos- los que han entrado ilegalmente»، وCOPE 20/08/2026. المواقع اللي نشرات الكلام هاد الأيام (Zócalo، X) عاودو نشرو تصريح غشت. الموقف ديال فيخو ف نونبر (InfoMigrante 10/11، The Objective 23/11) هو نفسو: لا تسوية لللي دخل بلا وراق.
