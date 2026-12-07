@@ -118,7 +118,7 @@ for (const f of files) {
       '-movflags', '+faststart', final.replace('.mp4', '-ig.mp4')]);
   } else execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', tl.landscape ? '1' : '2', '-i', final, '-frames:v', '1', '-q:v', '2', final.replace('.mp4', '-cover.jpg')]);
   // وصف المنشور مع المصادر
-  const desc = [`${tl.brand.formats[tl.format].icon} ${(tl.brand.formats?.[tl.format]?.label ?? tl.brand.name)} | ${tl.dateLabel}`, '',
+  const desc = [`${tl.brand.formats?.[tl.format]?.icon ?? "📺"} ${(tl.brand.formats?.[tl.format]?.label ?? tl.brand.name)} | ${tl.dateLabel}`, '',
     ...tl.parts.filter((p) => p.tag).map((p) => `• ${p.heads.find((h) => h.chip)?.chip ?? p.text.split(/[.،]/)[0]}`), '',
     '👇 شاركنا رأيك في التعليقات', `تابع ${tl.brand.name} ${tl.brand.handle}`, '',
     `📰 المصادر: ${(ep.sources ?? []).join('، ')}`, ...(tl.brand.captionAiLine ? ['🎙️ تعليق صوتي مولّد بالذكاء الاصطناعي'] : []), '',
