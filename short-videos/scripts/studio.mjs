@@ -101,7 +101,7 @@ for (const f of files) {
     '[1:a]aresample=48000,volume=0.55[m];[2:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[duck];' +
     '[duck][v2]amix=inputs=2:normalize=0:weights=1 1.6,loudnorm=I=-14:TP=-2:LRA=9,aresample=48000,alimiter=limit=0.7:level=false[a]',
     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', tl.landscape ? '320k' : '192k', '-ar', '48000', '-movflags', '+faststart',
-    '-metadata', `title=${tl.brand.name} — ${tl.brand.formats[tl.format].label} — ${tl.dateLabel}`, '-metadata', `artist=${tl.brand.name} ${tl.brand.handle}`, final]);
+    '-metadata', `title=${tl.brand.name} — ${(tl.brand.formats?.[tl.format]?.label ?? tl.brand.name)} — ${tl.dateLabel}`, '-metadata', `artist=${tl.brand.name} ${tl.brand.handle}`, final]);
   if (ep.covers?.length && !tl.landscape) {
     for (const [ci, spec] of ep.covers.entries()) {
       const cp = { spec, brand: tl.brand };
@@ -118,7 +118,7 @@ for (const f of files) {
       '-movflags', '+faststart', final.replace('.mp4', '-ig.mp4')]);
   } else execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', tl.landscape ? '1' : '2', '-i', final, '-frames:v', '1', '-q:v', '2', final.replace('.mp4', '-cover.jpg')]);
   // وصف المنشور مع المصادر
-  const desc = [`${tl.brand.formats[tl.format].icon} ${tl.brand.formats[tl.format].label} | ${tl.dateLabel}`, '',
+  const desc = [`${tl.brand.formats[tl.format].icon} ${(tl.brand.formats?.[tl.format]?.label ?? tl.brand.name)} | ${tl.dateLabel}`, '',
     ...tl.parts.filter((p) => p.tag).map((p) => `• ${p.heads.find((h) => h.chip)?.chip ?? p.text.split(/[.،]/)[0]}`), '',
     '👇 شاركنا رأيك في التعليقات', `تابع ${tl.brand.name} ${tl.brand.handle}`, '',
     `📰 المصادر: ${(ep.sources ?? []).join('، ')}`, ...(tl.brand.captionAiLine ? ['🎙️ تعليق صوتي مولّد بالذكاء الاصطناعي'] : []), '',
