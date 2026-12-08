@@ -170,3 +170,8 @@
 
 ## 2026-12-08 — فيديو «مطالب فوكس» (vox-exige)
 - post 39927478-d7cc-41bc-acb8-2beda1b69292 · مجدول 19:45 مدريد · FB + IG + TikTok
+
+## 2026-12-09 — «كيفاش تجدد إقامة التسوية»
+- بطاقة: post f3f512d5-6485-4b38-a637-4891ee1aea4b · 10:30 مدريد · FB + IG
+- فيديو: post 706da185-aeff-4634-9fda-7560585ef4b3 · 13:15 مدريد · FB + IG + TikTok
+- ستوري: out/stories/2026-12-09-renovar-regularizacion-story.jpg (نشر يدوي)
