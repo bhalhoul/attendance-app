@@ -147,3 +147,8 @@
 ## 2026-12-08 — يوم العطلة (8 دجنبر): 25 بطاقة مجدولة FB+IG كل نص ساعة 09:00→22:30 (مدريد)
 - الفيديوهات n1 (13:00) n2 (18:00) n3 (21:00) FB/IG/TikTok/YouTube — كيتصاوبو
 - postIds البطاقات: 2fdc8792 2106a905 fd77f9ed 5e36ceae 7e0b2879 8285959f 86a882ab 212f701d a696a781 aa9e8fdd e666a53a 58362f2d 21d22576 4b88aa5a cd42de1a 82e30d3e c1b9539a 87dc0b3d a736064a 111cd7d4 9695ff50 9cabdfc7 f1378942 69400931 94502088
+
+## 2026-12-08 holiday videos (scheduled)
+- n1 (13:00 Madrid) postId 2bf97b9e-43b4-4877-8e85-cd117289f2b1 — FB/IG/TikTok scheduled; YouTube b95407ee pending (vidIQ daily limit, publish after 08:00Z)
+- n2 (18:00) postId e1980b9e-15a7-4210-948b-417a6a69ac24 — FB/IG/TikTok scheduled; YouTube a972d12e pending
+- n3 (21:00) postId 2e3b83d1-40eb-49d2-a14a-0151f1f7eb9e — FB/IG/TikTok scheduled; YouTube 1b3c2725 pending
