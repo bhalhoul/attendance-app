@@ -152,3 +152,7 @@
 - n1 (13:00 Madrid) postId 2bf97b9e-43b4-4877-8e85-cd117289f2b1 — FB/IG/TikTok scheduled; YouTube b95407ee pending (vidIQ daily limit, publish after 08:00Z)
 - n2 (18:00) postId e1980b9e-15a7-4210-948b-417a6a69ac24 — FB/IG/TikTok scheduled; YouTube a972d12e pending
 - n3 (21:00) postId 2e3b83d1-40eb-49d2-a14a-0151f1f7eb9e — FB/IG/TikTok scheduled; YouTube 1b3c2725 pending
+
+## 2026-12-08 — بروكسل وفوكس (الأولوية الوطنية)
+- بطاقة v1 (فيها «خيانة» غامضة + الكريدي فوق الصورة) — خاصها تتمسح يدويا: FB https://www.facebook.com/1515724341625625_122111223801560534 · IG https://www.instagram.com/p/DgqvloRDTAq/
+- بطاقة v2 (مصلحة) e741236c: FB https://www.facebook.com/1515724341625625_122111225955560534 · IG https://www.instagram.com/p/DgqwTXijZVQ/
