@@ -213,3 +213,93 @@
 | 11 دجنبر 09:15 | التسوية دازت... واش غادي تبقى؟ | 67f9e483 | 8b302acf-3f7c-400c-b383-88c51a79feab |
 | 11 دجنبر 17:15 | الأرايغو: تشديد ولا إلغاء؟ | fdc58fb3 | 978470df-5040-4f1c-af29-05a08f283fe8 |
 تصحيحات: الحكومة الجديدة لم تتشكل بعد (التنصيب منتصف يناير)؛ إلغاء الأرايغو يحتاج قانوناً تنظيمياً (176 صوتاً) لا مرسوماً؛ تصريح كاريتاس من يوليو فاستُبدل بأرقام حديثة.
+
+## روابط 8 دجنبر الحية (جُمعت 20:45 UTC)
+| الوقت UTC | المنصة | الرابط | العنوان |
+|---|---|---|---|
+| 00:15 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111215875560534 | 🔎 إشاعة كتدور بزاف: «سانشيز غادي يدخل الحبس»… |
+| 00:15 | INSTAGRAM | https://www.instagram.com/p/Dgqsa2mFnpV/ | 🔎 إشاعة كتدور بزاف: «سانشيز غادي يدخل الحبس»… |
+| 00:17 | FACEBOOK_PAGES | https://www.facebook.com/reel/1951533592895814 | 🔎 إشاعة كتدور بزاف: «سانشيز غادي يدخل الحبس»… |
+| 00:17 | TIKTOK | https://www.tiktok.com/@bilmukhtasar/video/7716720412511522068 | 🔎 إشاعة كتدور بزاف: «سانشيز غادي يدخل الحبس»… |
+| 00:18 | INSTAGRAM | https://www.instagram.com/reel/DgqsiqvhuWY/ | 🔎 إشاعة كتدور بزاف: «سانشيز غادي يدخل الحبس»… |
+| 00:43 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111223801560534 | 🇪🇺 صفعة من بروكسل لفوكس وأباسكال! |
+| 00:43 | INSTAGRAM | https://www.instagram.com/p/DgqvloRDTAq/ | 🇪🇺 صفعة من بروكسل لفوكس وأباسكال! |
+| 00:49 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111225955560534 | 🇪🇺 صفعة من بروكسل لفوكس وأباسكال! |
+| 00:49 | INSTAGRAM | https://www.instagram.com/p/DgqwTXijZVQ/ | 🇪🇺 صفعة من بروكسل لفوكس وأباسكال! |
+| 01:22 | FACEBOOK_PAGES | https://www.facebook.com/reel/1663285375489518 | 🇪🇺 صفعة من بروكسل لفوكس وأباسكال! |
+| 01:22 | TIKTOK | https://www.tiktok.com/@bilmukhtasar/video/7716737231456587016 | 🇪🇺 صفعة من بروكسل لفوكس وأباسكال! |
+| 01:23 | INSTAGRAM | https://www.instagram.com/reel/Dgqz_G8BiX6/ | 🇪🇺 صفعة من بروكسل لفوكس وأباسكال! |
+| 08:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111390295560534 | 🇪🇸 اليوم 8 دجنبر عطلة ف إسبانيا كاملة: عيد ال |
+| 08:00 | INSTAGRAM | https://www.instagram.com/p/Dgrhq4qljda/ | 🇪🇸 اليوم 8 دجنبر عطلة ف إسبانيا كاملة: عيد ال |
+| 08:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111408499560534 | 🛒 واش ميركادونا محلول اليوم؟ |
+| 08:30 | INSTAGRAM | https://www.instagram.com/p/DgrlArJlraR/ | 🛒 واش ميركادونا محلول اليوم؟ |
+| 09:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111421519560534 | 🏖️ شكون عندو 4 أيام عطلة ف هاد البونتي؟ |
+| 09:00 | INSTAGRAM | https://www.instagram.com/p/DgrodN_IczD/ | 🏖️ شكون عندو 4 أيام عطلة ف هاد البونتي؟ |
+| 09:15 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111426763560534 | 🚌 مهاجر تخبّى ف حافلة فريق ألباسيتي ووصل للجز |
+| 09:15 | INSTAGRAM | https://www.instagram.com/p/DgrqKBfIZbC/ | 🚌 مهاجر تخبّى ف حافلة فريق ألباسيتي ووصل للجز |
+| 09:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111471463560534 | 💼 وهادو خدمو نهار الاثنين 7 دجنبر! |
+| 09:30 | INSTAGRAM | https://www.instagram.com/p/Dgrr4Lqlu0h/ | 💼 وهادو خدمو نهار الاثنين 7 دجنبر! |
+| 10:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111491797560534 | 👷 خدام اليوم ف نهار العطلة؟ هادو حقوقك: |
+| 10:00 | INSTAGRAM | https://www.instagram.com/p/DgrvbRUlkPh/ | 👷 خدام اليوم ف نهار العطلة؟ هادو حقوقك: |
+| 10:15 | FACEBOOK_PAGES | https://www.facebook.com/reel/1175022908248345 | واش الأوراق ديالك فإسبانيا فخطر؟ 🇪🇸📄 |
+| 10:15 | INSTAGRAM | https://www.instagram.com/reel/DgrxCAShyYq/ | واش الأوراق ديالك فإسبانيا فخطر؟ 🇪🇸📄 |
+| 10:15 | TIKTOK | https://www.tiktok.com/@bilmukhtasar/video/7716874729579121941 | واش الأوراق ديالك فإسبانيا فخطر؟ 🇪🇸📄 |
+| 10:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111501457560534 | 🗓️ شحال من عطلة عندك ف العام ف إسبانيا؟ |
+| 10:30 | INSTAGRAM | https://www.instagram.com/p/Dgryv03m5b5/ | 🗓️ شحال من عطلة عندك ف العام ف إسبانيا؟ |
+| 11:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111512887560534 | 🚗 7.5 مليون رحلة ف هاد البونتي حسب الـDGT، يع |
+| 11:00 | INSTAGRAM | https://www.instagram.com/p/Dgr2gNMFpn_/ | 🚗 7.5 مليون رحلة ف هاد البونتي حسب الـDGT، يع |
+| 11:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111522253560534 | 🛣️ راجع اليوم ف الطوموبيل؟ |
+| 11:30 | INSTAGRAM | https://www.instagram.com/p/Dgr5u8ylLs5/ | 🛣️ راجع اليوم ف الطوموبيل؟ |
+| 12:00 | FACEBOOK_PAGES | https://www.facebook.com/reel/41567966576127442 | 🇪🇸 اليوم 8 دجنبر عطلة ف إسبانيا… شنو محلول وش |
+| 12:00 | INSTAGRAM | https://www.instagram.com/reel/Dgr9apVIGGG/ | 🇪🇸 اليوم 8 دجنبر عطلة ف إسبانيا… شنو محلول وش |
+| 12:00 | TIKTOK | https://www.tiktok.com/@bilmukhtasar/video/7716902592378342664 | 🇪🇸 اليوم 8 دجنبر عطلة ف إسبانيا… شنو محلول وش |
+| 12:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111542869560534 | 📂 عندك أجل ف الإدارة؟ اليوم ما كيتحسبش! |
+| 12:30 | INSTAGRAM | https://www.instagram.com/p/DgsAl_WFNnp/ | 📂 عندك أجل ف الإدارة؟ اليوم ما كيتحسبش! |
+| 12:40 | YOUTUBE | https://www.youtube.com/watch?v=UqhaKRJQV0M | 👷 خدام اليوم ف نهار العطلة؟ عرف حقوقك! |
+| 12:40 | YOUTUBE | https://www.youtube.com/watch?v=WVqiBifemRU | 🎄 شنو هما العطل الجاية ف إسبانيا؟ وإلا ربحتي  |
+| 13:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111561439560534 | 🏢 مكاتب الأجانب (الإكستراخيريا) والشرطة مسدود |
+| 13:00 | INSTAGRAM | https://www.instagram.com/p/DgsEMsMEQD8/ | 🏢 مكاتب الأجانب (الإكستراخيريا) والشرطة مسدود |
+| 13:15 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111567925560534 | 🗳️ جدل تصويت المغاربة: شنو وقع ف مليلية؟ |
+| 13:15 | INSTAGRAM | https://www.instagram.com/p/DgsFn5ylgU1/ | 🗳️ جدل تصويت المغاربة: شنو وقع ف مليلية؟ |
+| 13:24 | YOUTUBE | https://www.youtube.com/watch?v=MsuBOYk8Qg0 | التسوية الاستثنائية: سانشيز مشى وفيخو جا… شنو |
+| 13:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111572395560534 | ⛪ علاش 8 دجنبر عطلة ف إسبانيا؟ |
+| 13:30 | INSTAGRAM | https://www.instagram.com/p/DgsHWOrlnRO/ | ⛪ علاش 8 دجنبر عطلة ف إسبانيا؟ |
+| 14:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111581353560534 | 🎄 العطلة الجاية: 25 دجنبر نهار الجمعة، يعني و |
+| 14:00 | INSTAGRAM | https://www.instagram.com/p/DgsLGWXFkMv/ | 🎄 العطلة الجاية: 25 دجنبر نهار الجمعة، يعني و |
+| 14:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111588517560534 | 🎆 1 يناير 2027 حتى هو نهار الجمعة: ويكاند طوي |
+| 14:30 | INSTAGRAM | https://www.instagram.com/p/DgsOR6TlF1q/ | 🎆 1 يناير 2027 حتى هو نهار الجمعة: ويكاند طوي |
+| 14:45 | FACEBOOK_PAGES | https://www.facebook.com/reel/4978822372345239 | 14 ألف مهاجر باقين فسبتة… شنو مصيرهم؟ 🇪🇦⚠️ |
+| 14:45 | INSTAGRAM | https://www.instagram.com/reel/DgsP9tUhY_Z/ | 14 ألف مهاجر باقين فسبتة… شنو مصيرهم؟ 🇪🇦⚠️ |
+| 14:45 | TIKTOK | https://www.tiktok.com/@bilmukhtasar/video/7716944325522754837 | 14 ألف مهاجر باقين فسبتة… شنو مصيرهم؟ 🇪🇦⚠️ |
+| 15:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111598891560534 | 👑 عيد الملوك (Reyes): الأربعاء 6 يناير 2027،  |
+| 15:00 | INSTAGRAM | https://www.instagram.com/p/DgsSHUfEVFA/ | 👑 عيد الملوك (Reyes): الأربعاء 6 يناير 2027،  |
+| 15:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111606169560534 | 🎟️ لوطو الكريسماس (Lotería de Navidad): |
+| 15:30 | INSTAGRAM | https://www.instagram.com/p/DgsVFMyFpd0/ | 🎟️ لوطو الكريسماس (Lotería de Navidad): |
+| 16:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111616117560534 | 💰 ربحتي ف اللوطو؟ شحال ياخذ الضريبة؟ |
+| 16:00 | INSTAGRAM | https://www.instagram.com/p/DgsY38TCcgY/ | 💰 ربحتي ف اللوطو؟ شحال ياخذ الضريبة؟ |
+| 16:15 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111620137560534 | 📊 49% من الإسبان كيشوفو المغرب أكبر تهديد لإس |
+| 16:15 | INSTAGRAM | https://www.instagram.com/p/DgsaORNlHJf/ | 📊 49% من الإسبان كيشوفو المغرب أكبر تهديد لإس |
+| 16:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111628387560534 | 📰 عطل 2027 تنشرو ف الجريدة الرسمية (BOE) نهار |
+| 16:30 | INSTAGRAM | https://www.instagram.com/p/Dgsb8rnlv3R/ | 📰 عطل 2027 تنشرو ف الجريدة الرسمية (BOE) نهار |
+| 17:00 | FACEBOOK_PAGES | https://www.facebook.com/reel/1381809773974011 | 👷 خدام اليوم ف نهار العطلة؟ عرف حقوقك! |
+| 17:00 | INSTAGRAM | https://www.instagram.com/reel/DgsgF9kSW1w/ | 👷 خدام اليوم ف نهار العطلة؟ عرف حقوقك! |
+| 17:00 | TIKTOK | https://www.tiktok.com/@bilmukhtasar/video/7716980504062364949 | 👷 خدام اليوم ف نهار العطلة؟ عرف حقوقك! |
+| 17:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111649381560534 | 📜 6 دجنبر هو عيد الدستور الإسباني: الدستور ال |
+| 17:30 | INSTAGRAM | https://www.instagram.com/p/Dgsi53rFJNV/ | 📜 6 دجنبر هو عيد الدستور الإسباني: الدستور ال |
+| 18:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111659137560534 | 🔀 سبتة ومليلية ماشي بحال بحال! |
+| 18:00 | INSTAGRAM | https://www.instagram.com/p/Dgsmrm-FNaf/ | 🔀 سبتة ومليلية ماشي بحال بحال! |
+| 18:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111666001560534 | 🇲🇦 ف المغرب، 8 دجنبر نهار خدمة عادي. |
+| 18:30 | INSTAGRAM | https://www.instagram.com/p/DgspxsmlEOa/ | 🇲🇦 ف المغرب، 8 دجنبر نهار خدمة عادي. |
+| 18:45 | FACEBOOK_PAGES | https://www.facebook.com/reel/1201492642446228 | فوكس حطّات شروطها باش تدعم الحكومة… واش المغا |
+| 18:45 | INSTAGRAM | https://www.instagram.com/reel/DgsrZRmz46_/ | فوكس حطّات شروطها باش تدعم الحكومة… واش المغا |
+| 18:45 | TIKTOK | https://www.tiktok.com/@bilmukhtasar/video/7717006143930895668 | فوكس حطّات شروطها باش تدعم الحكومة… واش المغا |
+| 19:00 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111676651560534 | ❗ انتبه: 24 و31 دجنبر ماشي عطلة رسمية ف إسبان |
+| 19:00 | INSTAGRAM | https://www.instagram.com/p/DgstZ-MFvOm/ | ❗ انتبه: 24 و31 دجنبر ماشي عطلة رسمية ف إسبان |
+| 19:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111684763560534 | ⚖️ خدمتي ف نهار العطلة وما خلصوكش؟ |
+| 19:30 | INSTAGRAM | https://www.instagram.com/p/Dgswi3bibgQ/ | ⚖️ خدمتي ف نهار العطلة وما خلصوكش؟ |
+| 20:00 | FACEBOOK_PAGES | https://www.facebook.com/reel/1472799177607291 | 🎄 شنو هما العطل الجاية ف إسبانيا؟ وإلا ربحتي  |
+| 20:00 | INSTAGRAM | https://www.instagram.com/reel/Dgs0TUDKxB-/ | 🎄 شنو هما العطل الجاية ف إسبانيا؟ وإلا ربحتي  |
+| 20:00 | TIKTOK | https://www.tiktok.com/@bilmukhtasar/video/7717025939472862472 | 🎄 شنو هما العطل الجاية ف إسبانيا؟ وإلا ربحتي  |
+| 20:30 | FACEBOOK_PAGES | https://www.facebook.com/1515724341625625_122111701401560534 | 🚌 الطوبيس والميترو اليوم خدامين بتوقيت العطلة |
+| 20:30 | INSTAGRAM | https://www.instagram.com/p/Dgs3aP2CeKH/ | 🚌 الطوبيس والميترو اليوم خدامين بتوقيت العطلة |
+مازال مجدول: 21:00 و21:30 UTC (بطاقتا الخلاصة والسؤال). ملغى: 2 (فيخو 6 يناير، الريميغراسيون).
