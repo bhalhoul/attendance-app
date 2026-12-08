@@ -156,3 +156,8 @@
 ## 2026-12-08 — بروكسل وفوكس (الأولوية الوطنية)
 - بطاقة v1 (فيها «خيانة» غامضة + الكريدي فوق الصورة) — خاصها تتمسح يدويا: FB https://www.facebook.com/1515724341625625_122111223801560534 · IG https://www.instagram.com/p/DgqvloRDTAq/
 - بطاقة v2 (مصلحة) e741236c: FB https://www.facebook.com/1515724341625625_122111225955560534 · IG https://www.instagram.com/p/DgqwTXijZVQ/
+- فيديو بروكسل/فوكس b6774692: FB https://www.facebook.com/reel/1663285375489518 · IG https://www.instagram.com/reel/Dgqz_G8BiX6/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716737231456587016
+
+## 2026-12-08 — مواضيع إضافية (طلب المستخدم)
+- بطاقات مجدولة FB+IG: حافلة ألباسيتي 969dcbed (10:15) · جدل تصويت مليلية 391461a2 (14:15) · استطلاع Elcano 6d84939a (17:15)
+- فيديوهات: الأوراق (papeles) · سبتة 14 ألف · شروط فوكس — كيتصاوبو
