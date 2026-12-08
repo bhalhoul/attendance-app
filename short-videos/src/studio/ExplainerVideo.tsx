@@ -111,9 +111,9 @@ const Scene: React.FC<{ p: XPart; i: number; last: boolean; tl: StudioTimeline }
         </div>
       ) : (
         <>
-          <div style={{ position: 'absolute', left: 60, right: 60, top: 300, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
+          <div style={{ position: 'absolute', left: 60, right: 60, top: 250, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
             {p.title && <Label text={p.title} at={s0} bg="#fff" fg="#111" size={fitSize(p.title, 78, 16, 48)} />}
-            {p.hi && <Label text={p.hi} at={s0 ? s0 + 0.15 : 0} bg="#FFD23F" fg="#111" size={fitSize(p.hi, 96, 12, 56)} rot={-1.5} />}
+            {p.hi && <Label text={p.hi} at={s0 ? s0 + 0.15 : 0} bg="#FFD23F" fg="#111" size={fitSize(p.hi, 84, 12, 56)} rot={-1.5} />}
             {p.sub && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 40, color: '#fff', textShadow: '0 3px 10px #000', direction: 'rtl' }}>{p.sub}</div>}
           </div>
           {p.photo && <Framed src={p.photo} at={s0 ? (p.photoAt ?? s0 + 0.25) : 0} tilt={i % 2 ? 2.5 : -2.5} credit={p.credit} end={p.sceneEnd} />}
