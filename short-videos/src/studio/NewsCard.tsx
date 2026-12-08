@@ -23,9 +23,9 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
   const pri = brand.colors.primary, acc = brand.colors.accent, tagC = spec.tagColor ?? pri;
   const rows = spec.rows ?? [];
   const photo = !!spec.image;
-  const rowH = photo ? (tall ? 120 : (spec.note ? 78 : 88)) : (tall ? 112 : (spec.note ? 84 : 96));
-  const headTop = photo ? (tall ? 1010 : 594) : (tall ? 700 : 530);
-  const rowsTop = photo ? (tall ? 1300 : 838) : (tall ? 1060 : 800);
+  const rowH = photo ? (tall ? 108 : (spec.note ? 78 : 88)) : (tall ? 112 : (spec.note ? 84 : 96));
+  const headTop = photo ? (tall ? 930 : 594) : (tall ? 700 : 530);
+  const rowsTop = photo ? (tall ? 1210 : 838) : (tall ? 1060 : 800);
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(160deg, #0b1330 0%, #1b1033 55%, #3a0f1c 100%)', fontFamily: FONT, direction: 'rtl', overflow: 'hidden' }}>
       <svg width={1080} height={height} style={{ position: 'absolute', inset: 0, opacity: 0.08 }}>
@@ -35,12 +35,12 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
       <div style={{ position: 'absolute', left: -120, top: tall ? 160 : 90, width: 620, height: 620, borderRadius: '50%', background: `radial-gradient(circle, ${pri}55 0%, transparent 68%)` }} />
 
       {/* الصورة كاملة ف إطار (contain فوق نسخة مضبّبة) — الكتابة ما كتغطيهاش */}
-      {photo && <div style={{ position: 'absolute', left: 40, right: 40, top: tall ? 180 : 158, height: tall ? 760 : 384, borderRadius: 26, overflow: 'hidden', boxShadow: '0 20px 50px #000a', border: '4px solid #ffffff22' }}>
+      {photo && <div style={{ position: 'absolute', left: 40, right: 40, top: tall ? 180 : 158, height: tall ? 680 : 384, borderRadius: 26, overflow: 'hidden', boxShadow: '0 20px 50px #000a', border: '4px solid #ffffff22' }}>
         <Img src={staticFile(spec.image!)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(26px) brightness(0.55)', transform: 'scale(1.15)' }} />
         <Img src={staticFile(spec.image!)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
       </div>}
       {/* الكريدي تحت الصورة، ماشي فوقها */}
-      {photo && spec.credit && <div style={{ position: 'absolute', left: 50, top: (tall ? 180 + 760 : 158 + 384) + 6, fontWeight: 700, fontSize: 20, color: '#ffffffaa', direction: 'ltr' }}>📷 {spec.credit}</div>}
+      {photo && spec.credit && <div style={{ position: 'absolute', left: 50, top: (tall ? 180 + 680 : 158 + 384) + 6, fontWeight: 700, fontSize: 20, color: '#ffffffaa', direction: 'ltr' }}>📷 {spec.credit}</div>}
 
       {/* الشريط العلوي */}
       <div style={{ position: 'absolute', left: 50, right: 50, top: 46, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -62,7 +62,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
       {/* العنوان */}
       <div style={{ position: 'absolute', left: 40, right: 40, top: headTop, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         {spec.lines.map((l, i) => (
-          <div key={i} style={{ fontWeight: 900, fontSize: Math.min(tall ? 100 : (photo ? 80 : 88), Math.floor(1000 / (Math.max(1, [...l].length) * 0.56))), lineHeight: 1.12, color: i === (spec.highlight ?? 1) ? acc : '#fff', whiteSpace: 'nowrap', ...stroke(7) }}>{l}</div>
+          <div key={i} style={{ fontWeight: 900, fontSize: Math.min(tall ? 100 : (photo ? 80 : 88), Math.floor(1000 / (Math.max(1, [...l].length) * 0.62))), lineHeight: 1.12, color: i === (spec.highlight ?? 1) ? acc : '#fff', whiteSpace: 'nowrap', ...stroke(7) }}>{l}</div>
         ))}
         <div style={{ width: 760, height: 6, borderRadius: 3, background: acc, marginTop: 10 }} />
       </div>
