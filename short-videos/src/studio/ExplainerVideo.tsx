@@ -44,9 +44,9 @@ const Framed: React.FC<{ src: string; at: number; tilt: number; credit?: string;
   const k = at <= 0.01 ? 1 : sp(at, 12, 170);
   const zoom = interpolate(t, [at, end], [1.0, 1.08], clampX);
   return (
-    <div style={{ position: 'absolute', left: 90, right: 90, top: 560, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
+    <div style={{ position: 'absolute', left: 90, right: 90, top: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
       transform: `translateY(${(1 - k) * 260}px) rotate(${tilt * (0.4 + 0.6 * k)}deg)`, opacity: Math.min(1, k * 1.6) }}>
-      <div style={{ width: 900, height: 540, background: '#fff', padding: 16, borderRadius: 10, boxShadow: '0 30px 70px #000000aa' }}>
+      <div style={{ width: 860, height: 500, background: '#fff', padding: 16, borderRadius: 10, boxShadow: '0 30px 70px #000000aa' }}>
         <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: 4, background: '#111' }}>
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
             <Img src={staticFile(src)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(22px) brightness(0.55)', transform: 'scale(1.2)' }} />
@@ -136,6 +136,7 @@ export const ExplainerVideo: React.FC<{ tl: StudioTimeline; withAudio: boolean }
       <Logo brand={tl.brand} size={62} />
       <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, color: '#111' }}>{tl.brand.name}</div>
     </div>
-    <MovingMark name={tl.brand.name} handle={tl.brand.handle} seed={tl.id.length} />
+    <MovingMark name={tl.brand.name} handle={tl.brand.handle} seed={tl.id.length}
+      avoid={tl.parts.filter((p) => (p as XPart).photo).map((p) => [p.sceneStart, p.sceneEnd] as [number, number])} />
   </AbsoluteFill>
 );

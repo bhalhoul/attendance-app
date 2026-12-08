@@ -4,11 +4,12 @@ import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { FONT } from '../theme';
 
-type Props = { name: string; handle: string; seed?: number; opacity?: number };
+// avoid: فترات (بالثواني) فيها صورة ف الوسط — العلامة كتمشي لبلاصة فوق/تحت الصورة باش ما تركبش عليها
+type Props = { name: string; handle: string; seed?: number; opacity?: number; avoid?: [number, number][] };
 
 const HOP = 6; // ثواني ف كل بلاصة
 
-export const MovingMark: React.FC<Props> = ({ name, handle, seed = 0, opacity = 0.6 }) => {
+export const MovingMark: React.FC<Props> = ({ name, handle, seed = 0, opacity = 0.6, avoid = [] }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const land = W > H;
@@ -24,7 +25,11 @@ export const MovingMark: React.FC<Props> = ({ name, handle, seed = 0, opacity = 
   const hop = Math.floor(t / HOP);
   const rnd = (n: number) => { const s = Math.sin((n + 1) * 12.9898 + seed * 78.233) * 43758.5453; return s - Math.floor(s); };
   // كنبدلو بين الوسط والجوانب بالتناوب باش يبان ف الجوج
-  const pool = anchors.filter((a) => a[2] === (hop % 2 === 0));
+  const h0 = hop * HOP, h1 = h0 + HOP;
+  const busy = avoid.some(([a, b]) => a < h1 && b > h0);
+  const pool = busy
+    ? anchors.filter((a) => !a[2] && (a[1] * H < 230 || a[1] * H > 1420))
+    : anchors.filter((a) => a[2] === (hop % 2 === 0));
   const [ax, ay, center] = pool[Math.floor(rnd(hop) * pool.length) % pool.length];
   const ang = rnd(hop + 99) * Math.PI * 2;
   const k = t - hop * HOP;

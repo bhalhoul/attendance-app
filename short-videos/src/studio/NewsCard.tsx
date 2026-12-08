@@ -24,7 +24,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
   const rows = spec.rows ?? [];
   const photo = !!spec.image;
   const rowH = photo ? (tall ? 120 : (spec.note ? 78 : 88)) : (tall ? 112 : (spec.note ? 84 : 96));
-  const headTop = photo ? (tall ? 1000 : 584) : (tall ? 700 : 530);
+  const headTop = photo ? (tall ? 1010 : 594) : (tall ? 700 : 530);
   const rowsTop = photo ? (tall ? 1300 : 838) : (tall ? 1060 : 800);
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(160deg, #0b1330 0%, #1b1033 55%, #3a0f1c 100%)', fontFamily: FONT, direction: 'rtl', overflow: 'hidden' }}>
@@ -35,11 +35,12 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
       <div style={{ position: 'absolute', left: -120, top: tall ? 160 : 90, width: 620, height: 620, borderRadius: '50%', background: `radial-gradient(circle, ${pri}55 0%, transparent 68%)` }} />
 
       {/* الصورة كاملة ف إطار (contain فوق نسخة مضبّبة) — الكتابة ما كتغطيهاش */}
-      {photo && <div style={{ position: 'absolute', left: 40, right: 40, top: tall ? 180 : 158, height: tall ? 780 : 410, borderRadius: 26, overflow: 'hidden', boxShadow: '0 20px 50px #000a', border: '4px solid #ffffff22' }}>
+      {photo && <div style={{ position: 'absolute', left: 40, right: 40, top: tall ? 180 : 158, height: tall ? 760 : 384, borderRadius: 26, overflow: 'hidden', boxShadow: '0 20px 50px #000a', border: '4px solid #ffffff22' }}>
         <Img src={staticFile(spec.image!)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(26px) brightness(0.55)', transform: 'scale(1.15)' }} />
         <Img src={staticFile(spec.image!)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
-        {spec.credit && <div style={{ position: 'absolute', left: 12, bottom: 10, fontWeight: 700, fontSize: 20, color: '#fff', background: '#0008', padding: '2px 10px', borderRadius: 8, direction: 'ltr' }}>{spec.credit}</div>}
       </div>}
+      {/* الكريدي تحت الصورة، ماشي فوقها */}
+      {photo && spec.credit && <div style={{ position: 'absolute', left: 50, top: (tall ? 180 + 760 : 158 + 384) + 6, fontWeight: 700, fontSize: 20, color: '#ffffffaa', direction: 'ltr' }}>📷 {spec.credit}</div>}
 
       {/* الشريط العلوي */}
       <div style={{ position: 'absolute', left: 50, right: 50, top: 46, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
