@@ -175,3 +175,9 @@
 - بطاقة: post f3f512d5-6485-4b38-a637-4891ee1aea4b · 10:30 مدريد · FB + IG
 - فيديو: post 706da185-aeff-4634-9fda-7560585ef4b3 · 13:15 مدريد · FB + IG + TikTok
 - ستوري: out/stories/2026-12-09-renovar-regularizacion-story.jpg (نشر يدوي)
+
+## 2026-12-08 — يوتيوب
+- حقوقك إذا خدمت نهار العطلة: https://www.youtube.com/watch?v=UqhaKRJQV0M
+- العطل الجاية ولوطو الكريسماس: https://www.youtube.com/watch?v=WVqiBifemRU
+- (طويل) التسوية الاستثنائية: سانشيز مشى وفيخو جا: https://www.youtube.com/watch?v=MsuBOYk8Qg0
+- لم يُرفع على يوتيوب (الحصة 3/يوم): قصير «اليوم عطلة»، قصير تجديد التسوية
