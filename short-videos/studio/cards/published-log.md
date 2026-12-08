@@ -311,3 +311,4 @@
 - فيسبوك: https://www.facebook.com/reel/3047107435656781
 - تيك توك: https://www.tiktok.com/@bilmukhtasar/video/7717076000563072276
 - إنستغرام: رُفض («could not process the media»)، أعيد الترميز (main profile, GOP 60) → uploadId 7e9e5b71-0b1f-427d-9d30-105a17dca4cb، publicationId dc60d946-d361-4347-85c2-b9cb03e65819 قيد النشر.
+- إنستغرام (المحاولة الثانية بترميز جديد): رُفض مرة أخرى «could not process the media». الأرجح أن السبب طول الفيديو (8:53).
