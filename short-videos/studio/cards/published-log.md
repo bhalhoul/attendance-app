@@ -139,3 +139,11 @@
 - فيديو فيخو والمغرب: FB https://www.facebook.com/reel/2441251663310176 · IG https://www.instagram.com/reel/DgqPhrVxHX1/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716654965728627989
 - بطاقة فوكس فالحكومة: FB https://www.facebook.com/1515724341625625_122111118267560534 · IG https://www.instagram.com/p/DgqWR3tD8E6/
 - بطاقة سانشيز لفيخو: FB https://www.facebook.com/1515724341625625_122111186769560534 · IG https://www.instagram.com/p/Dgqlfe6jWs6/
+
+## 2026-12-08 — سانشيز (إشاعة)
+- بطاقة: FB https://www.facebook.com/1515724341625625_122111215875560534 · IG https://www.instagram.com/p/Dgqsa2mFnpV/
+- فيديو: FB https://www.facebook.com/reel/1951533592895814 · IG https://www.instagram.com/reel/DgqsiqvhuWY/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7716720412511522068
+
+## 2026-12-08 — يوم العطلة (8 دجنبر): 25 بطاقة مجدولة FB+IG كل نص ساعة 09:00→22:30 (مدريد)
+- الفيديوهات n1 (13:00) n2 (18:00) n3 (21:00) FB/IG/TikTok/YouTube — كيتصاوبو
+- postIds البطاقات: 2fdc8792 2106a905 fd77f9ed 5e36ceae 7e0b2879 8285959f 86a882ab 212f701d a696a781 aa9e8fdd e666a53a 58362f2d 21d22576 4b88aa5a cd42de1a 82e30d3e c1b9539a 87dc0b3d a736064a 111cd7d4 9695ff50 9cabdfc7 f1378942 69400931 94502088
