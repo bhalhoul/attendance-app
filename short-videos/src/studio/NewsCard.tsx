@@ -23,7 +23,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
   const pri = brand.colors.primary, acc = brand.colors.accent, tagC = spec.tagColor ?? pri;
   const rows = spec.rows ?? [];
   const photo = !!spec.image;
-  const rowH = photo ? (tall ? 120 : (spec.note ? 78 : 88)) : (tall ? 112 : 96);
+  const rowH = photo ? (tall ? 120 : (spec.note ? 78 : 88)) : (tall ? 112 : (spec.note ? 84 : 96));
   const headTop = photo ? (tall ? 1000 : 584) : (tall ? 700 : 530);
   const rowsTop = photo ? (tall ? 1300 : 838) : (tall ? 1060 : 800);
   return (
@@ -73,7 +73,9 @@ export const NewsCard: React.FC<NewsCardProps> = ({ spec, brand }) => {
             background: '#ffffff14', boxShadow: `inset 0 0 0 2px #ffffff22, inset -8px 0 0 ${r.c ?? acc}` }}>
             <Emoji e={r.e} size={photo ? 70 : 56} />
             <div style={{ flex: 1, fontWeight: 800, fontSize: photo ? (tall ? 48 : 42) : 40, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.t}</div>
-            {r.v && <div style={{ fontWeight: 900, fontSize: photo ? 60 : 48, color: acc, direction: 'ltr', whiteSpace: 'nowrap' }}>{LRI}{r.v}{PDI}</div>}
+            {r.v && (/[\u0600-\u06FF]/.test(r.v)
+              ? <div style={{ fontWeight: 900, fontSize: photo ? 60 : 48, color: acc, direction: 'rtl', whiteSpace: 'nowrap' }}>{r.v}</div>
+              : <div style={{ fontWeight: 900, fontSize: photo ? 60 : 48, color: acc, direction: 'ltr', whiteSpace: 'nowrap' }}>{LRI}{r.v}{PDI}</div>)}
           </div>
         ))}
         {spec.note && <div style={{ fontWeight: 800, fontSize: 36, color: '#ffffffcc', textAlign: 'center', marginTop: 6 }}>{spec.note}</div>}
