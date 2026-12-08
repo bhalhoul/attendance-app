@@ -1,0 +1,115 @@
+{
+ "format": "bulletin",
+ "style": "explainer",
+ "lang": "en",
+ "tempo": 1.05,
+ "gap": 0.15,
+ "lead": 0.05,
+ "tail": 2.6,
+ "id": "2026-12-08-en-f16-hormuz",
+ "edition": "In Short",
+ "dateLabel": "In Short",
+ "brand": {
+  "name": "In Short",
+  "tagline": "The news that matters. In short.",
+  "followText": "🔔 Follow for more",
+  "shareText": "📤 Share with a friend",
+  "voice": {
+   "id": "nPczCjzI2devNBz1zQrb",
+   "name": "Brian",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.2,
+    "use_speaker_boost": true
+   },
+   "tempo": 1.05
+  }
+ },
+ "sources": [
+  "CENTCOM",
+  "BBC",
+  "The New York Times",
+  "Reuters",
+  "CNN"
+ ],
+ "parts": [
+  {
+   "key": "h",
+   "color": "#B71C1C",
+   "title": "✈️ U.S. F-16 shot down",
+   "hi": "Not by Iran",
+   "text": "An American F-16 went down over the Strait of Hormuz. But it was not Iran that hit it. It was another American aircraft. And then the Pentagon did something even stranger. Stay to the end.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#B71C1C",
+   "photo": "photos/f16.jpg",
+   "credit": "Photo: U.S. Air Force / SSgt Christopher Boitz · Public domain · File photo"
+  },
+  {
+   "key": "k1",
+   "color": "#1565C0",
+   "title": "December 4",
+   "hi": "Pilot ejects",
+   "text": "On December fourth, the pilot ejected over the strait. A drone boat reached him first. He was rescued, and the military says he is in good condition.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#1565C0",
+   "icon": "🛟",
+   "stat": "Rescued",
+   "statLabel": "by a drone boat"
+  },
+  {
+   "key": "k2",
+   "color": "#6A1B9A",
+   "title": "The cause",
+   "hi": "Another U.S. jet",
+   "text": "On Sunday, Central Command said its first assessment points to incorrect targeting by another U.S. aircraft. It happened during Iranian drone and missile threats near the strait. A full investigation is still open.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#6A1B9A",
+   "icon": "🎯",
+   "stat": "Friendly fire",
+   "statLabel": "preliminary finding"
+  },
+  {
+   "key": "k3",
+   "color": "#EF6C00",
+   "title": "Not the first time",
+   "hi": "80+ aircraft",
+   "text": "This is the second known friendly fire loss of U.S. combat jets in this war. In March, three F-15Es were shot down by a Kuwaiti fighter. More than eighty U.S. aircraft have been lost or damaged since February.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#EF6C00",
+   "icon": "📊",
+   "stat": "80+",
+   "statLabel": "U.S. aircraft lost or damaged"
+  },
+  {
+   "key": "s",
+   "color": "#2E7D32",
+   "title": "The twist",
+   "hi": "New name",
+   "text": "And here is the twist. The Pentagon says it will stop using the term friendly fire. Spokesman Sean Parnell wrote: there is nothing friendly about so-called friendly fire. From now on, it is called incorrect targeting.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#2E7D32",
+   "icon": "🏷️",
+   "stat": "Incorrect targeting",
+   "statLabel": "the new official term"
+  },
+  {
+   "key": "q",
+   "color": "#C62828",
+   "title": "Your take?",
+   "hi": "Honest or spin?",
+   "text": "So, is the new name more honest, or is it just spin? Tell us in the comments. Share this with a friend, and follow In Short for the news that matters.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#C62828",
+   "icon": "📤",
+   "tag2": "🔔 Follow"
+  }
+ ]
+}

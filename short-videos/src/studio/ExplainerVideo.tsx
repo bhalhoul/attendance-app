@@ -15,6 +15,8 @@ export type XPart = SPart & {
 
 const PALETTE = ['#D32F2F', '#6A1B9A', '#1565C0', '#EF6C00', '#2E7D32', '#AD1457', '#00838F', '#F9A825'];
 const W = 1080, H = 1920;
+// اتجاه الكتابة: rtl للعربية، ltr للإنجليزية (tl.lang === 'en')
+let DIR: 'rtl' | 'ltr' = 'rtl';
 
 const Rays: React.FC<{ color: string }> = ({ color }) => {
   const { t } = useTime();
@@ -33,7 +35,7 @@ const Label: React.FC<{ text: string; at: number; bg: string; fg: string; size: 
   const k = at <= 0.01 ? 1 : sp(at, 11, 210);
   return (
     <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, color: fg, background: bg, padding: `${size * 0.16}px ${size * 0.45}px`, borderRadius: size * 0.22,
-      boxShadow: '0 10px 0 #00000055, 0 18px 40px #00000066', whiteSpace: 'nowrap', direction: 'rtl', lineHeight: 1.25,
+      boxShadow: '0 10px 0 #00000055, 0 18px 40px #00000066', whiteSpace: 'nowrap', direction: DIR, lineHeight: 1.25,
       transform: `scale(${0.4 + 0.6 * k}) rotate(${rot}deg)`, opacity: Math.min(1, k * 1.8) }}>{text}</div>
   );
 };
@@ -54,7 +56,7 @@ const Framed: React.FC<{ src: string; at: number; tilt: number; credit?: string;
           </div>
         </div>
       </div>
-      {credit && <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 22, color: '#ffffffcc', direction: 'rtl', textShadow: '0 2px 6px #000' }}>{credit}</div>}
+      {credit && <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 22, color: '#ffffffcc', direction: DIR, textShadow: '0 2px 6px #000' }}>{credit}</div>}
     </div>
   );
 };
@@ -70,8 +72,8 @@ const Stat: React.FC<{ value?: string; label?: string; icon?: string; at: number
     <div style={{ position: 'absolute', left: 0, right: 0, top: 540, height: 640, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20 }}>
       {icon && <div style={{ fontSize: value ? 120 : 220, lineHeight: 1, transform: `scale(${k})` }}>{icon}</div>}
       {value && <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: fitSize(value, 150, 7, 90), lineHeight: 1.2, color: '#111', background: '#FFD23F', padding: '4px 54px', borderRadius: 26,
-        boxShadow: '0 14px 0 #00000055, 0 0 60px #ffd23f88', direction: ltr ? 'ltr' : 'rtl', whiteSpace: 'nowrap', transform: `scale(${(0.3 + 0.7 * k) * pulse})` }}>{value}</div>}
-      {label && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, lineHeight: 1.2, color: '#fff', direction: 'rtl', textShadow: '0 3px 10px #000', opacity: k }}>{label}</div>}
+        boxShadow: '0 14px 0 #00000055, 0 0 60px #ffd23f88', direction: ltr ? 'ltr' : DIR, whiteSpace: 'nowrap', transform: `scale(${(0.3 + 0.7 * k) * pulse})` }}>{value}</div>}
+      {label && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, lineHeight: 1.2, color: '#fff', direction: DIR, textShadow: '0 3px 10px #000', opacity: k }}>{label}</div>}
     </div>
   );
 };
@@ -82,7 +84,7 @@ const Subs: React.FC<{ p: SPart }> = ({ p }) => {
   const ph = p.phrases.find((x) => t >= x.start - 0.05 && t <= x.end + 0.15);
   if (!ph) return null;
   return (
-    <div style={{ position: 'absolute', left: 70, right: 70, top: 1235, display: 'flex', justifyContent: 'center', direction: 'rtl' }}>
+    <div style={{ position: 'absolute', left: 70, right: 70, top: 1235, display: 'flex', justifyContent: 'center', direction: DIR }}>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 42, color: '#fff', background: '#000000b8', padding: '8px 24px', borderRadius: 14, textAlign: 'center', lineHeight: 1.35 }}>
         {ph.words.map((w, i) => <span key={i} style={{ color: t >= w.start ? '#FFD23F' : '#fff' }}>{w.w} </span>)}
       </div>
@@ -101,20 +103,20 @@ const Scene: React.FC<{ p: XPart; i: number; last: boolean; tl: StudioTimeline }
       <Rays color={bg} />
       {endcard ? (
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26 }}>
-          <Label text="🔔 تابع الصفحة باش يوصلك الجديد" at={p.sceneEnd - 2.4} bg="#fff" fg="#111" size={54} />
+          <Label text={(tl.brand as any).followText ?? "🔔 تابع الصفحة باش يوصلك الجديد"} at={p.sceneEnd - 2.4} bg="#fff" fg="#111" size={54} />
           <div style={{ background: '#fff', borderRadius: 40, padding: 40, boxShadow: '0 20px 60px #0008', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
             <Logo brand={tl.brand} size={200} />
             <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: '#111' }}>{tl.brand.name}</div>
             <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: '#E53935', direction: 'ltr' }}>{tl.brand.handle}</div>
           </div>
-          <Label text="📤 شارك الفيديو مع صحابك" at={p.sceneEnd - 2.0} bg="#FFD23F" fg="#111" size={60} />
+          <Label text={(tl.brand as any).shareText ?? "📤 شارك الفيديو مع صحابك"} at={p.sceneEnd - 2.0} bg="#FFD23F" fg="#111" size={60} />
         </div>
       ) : (
         <>
           <div style={{ position: 'absolute', left: 60, right: 60, top: 250, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
             {p.title && <Label text={p.title} at={s0} bg="#fff" fg="#111" size={fitSize(p.title, 78, 16, 48)} />}
             {p.hi && <Label text={p.hi} at={s0 ? s0 + 0.15 : 0} bg="#FFD23F" fg="#111" size={fitSize(p.hi, 84, 12, 56)} rot={-1.5} />}
-            {p.sub && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 40, color: '#fff', textShadow: '0 3px 10px #000', direction: 'rtl' }}>{p.sub}</div>}
+            {p.sub && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 40, color: '#fff', textShadow: '0 3px 10px #000', direction: DIR }}>{p.sub}</div>}
           </div>
           {p.photo && <Framed src={p.photo} at={s0 ? (p.photoAt ?? s0 + 0.25) : 0} tilt={i % 2 ? 2.5 : -2.5} credit={p.credit} end={p.sceneEnd} />}
           {!p.photo && (p.stat || p.icon) && <Stat value={p.stat} label={p.statLabel} icon={p.icon} at={s0 ? s0 + 0.3 : 0} />}
@@ -127,16 +129,16 @@ const Scene: React.FC<{ p: XPart; i: number; last: boolean; tl: StudioTimeline }
   );
 };
 
-export const ExplainerVideo: React.FC<{ tl: StudioTimeline; withAudio: boolean }> = ({ tl, withAudio }) => (
+export const ExplainerVideo: React.FC<{ tl: StudioTimeline; withAudio: boolean }> = ({ tl, withAudio }) => { DIR = tl.lang === 'en' ? 'ltr' : 'rtl'; return (
   <AbsoluteFill style={{ fontFamily: FONT, background: '#111' }}>
     {withAudio && tl.parts.map((p) => <Sequence key={p.key} from={Math.round(p.start * FPS)}><Audio src={staticFile(p.audio)} /></Sequence>)}
     {tl.parts.map((p, i) => <Scene key={p.key} p={p as XPart} i={i} last={i === tl.parts.length - 1} tl={tl} />)}
     {/* لوغو ثابت صغير فوق */}
-    <div style={{ position: 'absolute', top: 150, right: 60, display: 'flex', alignItems: 'center', gap: 12, direction: 'rtl', background: '#ffffffee', padding: '8px 18px 8px 22px', borderRadius: 60, boxShadow: '0 8px 24px #0006' }}>
+    <div style={{ position: 'absolute', top: 150, right: 60, display: 'flex', alignItems: 'center', gap: 12, direction: DIR, background: '#ffffffee', padding: '8px 18px 8px 22px', borderRadius: 60, boxShadow: '0 8px 24px #0006' }}>
       <Logo brand={tl.brand} size={62} />
       <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, color: '#111' }}>{tl.brand.name}</div>
     </div>
     <MovingMark name={tl.brand.name} handle={tl.brand.handle} seed={tl.id.length}
       avoid={tl.parts.filter((p) => (p as XPart).photo).map((p) => [p.sceneStart, p.sceneEnd] as [number, number])} />
   </AbsoluteFill>
-);
+); };

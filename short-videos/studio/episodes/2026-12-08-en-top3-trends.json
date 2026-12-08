@@ -1,0 +1,127 @@
+{
+ "format": "bulletin",
+ "style": "explainer",
+ "lang": "en",
+ "tempo": 1.05,
+ "gap": 0.15,
+ "lead": 0.05,
+ "tail": 2.6,
+ "edition": "In Short",
+ "dateLabel": "In Short",
+ "brand": {
+  "name": "In Short",
+  "tagline": "The news that matters. In short.",
+  "followText": "🔔 Follow for more",
+  "shareText": "📤 Share with a friend",
+  "voice": {
+   "id": "nPczCjzI2devNBz1zQrb",
+   "name": "Brian",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.2,
+    "use_speaker_boost": true
+   },
+   "tempo": 1.05
+  }
+ },
+ "id": "2026-12-08-en-top3-trends",
+ "sources": [
+  "ABC News",
+  "USA Today",
+  "E! News",
+  "People",
+  "Billboard",
+  "Grand Ole Opry"
+ ],
+ "parts": [
+  {
+   "key": "h",
+   "color": "#B71C1C",
+   "title": "🔥 America is searching",
+   "hi": "3 names today",
+   "text": "Three names America could not stop searching today. A surprise wedding, a weight loss confession, and the goodbye of a country legend. And number three hides a story you will not believe. Stay to the end.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#B71C1C",
+   "icon": "🔍",
+   "stat": "Top 3",
+   "statLabel": "Google Trends · last 24 hours"
+  },
+  {
+   "key": "k1",
+   "color": "#AD1457",
+   "title": "#1 Surprise wedding",
+   "hi": "Kelly Ripa's son is married",
+   "text": "Number one: Michael Consuelos, the eldest son of TV hosts Kelly Ripa and Mark Consuelos, got married over the weekend. His parents revealed it live on air on Monday. The bride is his longtime partner, Anjali, and his brother Joaquin was the best man.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#AD1457",
+   "photo": "photos/kelly-ripa.jpg",
+   "credit": "Photo: Kelly Ripa, 2023 · Philip Romano · CC BY-SA 4.0"
+  },
+  {
+   "key": "k2",
+   "color": "#6A1B9A",
+   "title": "Fun fact",
+   "hi": "Like mom and dad?",
+   "text": "And a fun twist: Kelly and Mark themselves eloped in Las Vegas in 1996, after playing love interests on the soap opera All My Children.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#6A1B9A",
+   "icon": "💍",
+   "stat": "1996",
+   "statLabel": "Kelly & Mark eloped in Vegas"
+  },
+  {
+   "key": "k3",
+   "color": "#1565C0",
+   "title": "#2 Confession",
+   "hi": "Mindy Kaling & GLP-1",
+   "text": "Number two: Mindy Kaling revealed she has been taking a GLP-1 medication for weight loss for four years. She says it changed her relationship with food. She shared the news as a paid spokesperson for the telehealth company Ro.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#1565C0",
+   "photo": "photos/mindy-kaling.jpg",
+   "credit": "Photo: Mindy Kaling, 2019 · Montclair Film · CC BY 2.0"
+  },
+  {
+   "key": "k4",
+   "color": "#37474F",
+   "title": "#3 Goodbye",
+   "hi": "Jeanne Pruett, 91",
+   "text": "Number three: country legend Jeanne Pruett has died at ninety one. Her song Satin Sheets reached number one in 1973, and the Grand Ole Opry will dedicate Saturday's show to her.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#37474F",
+   "photo": "photos/jeanne-pruett.jpg",
+   "credit": "Photo: Jeanne Pruett, Grand Ole Opry, 1975 · Public domain"
+  },
+  {
+   "key": "s",
+   "color": "#2E7D32",
+   "title": "The story",
+   "hi": "Pink satin",
+   "text": "And here is the story you will not believe. To promote Satin Sheets, she cut more than fifteen hundred pieces of pink satin by hand, and mailed them to radio stations and music executives across America. It worked.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#2E7D32",
+   "icon": "🎀",
+   "stat": "1,500+",
+   "statLabel": "hand-cut satin swatches"
+  },
+  {
+   "key": "q",
+   "color": "#C62828",
+   "title": "Your take?",
+   "hi": "Which one surprised you?",
+   "text": "Which story surprised you the most? Tell us in the comments. Share this with a friend, and follow In Short for the news that matters.",
+   "visuals": [],
+   "heads": [],
+   "bg": "#C62828",
+   "icon": "📤",
+   "tag2": "🔔 Follow"
+  }
+ ]
+}
