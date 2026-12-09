@@ -130,6 +130,9 @@ button{cursor:pointer}
 .b-flag.linked{background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--ink)}
 .b-title{color:var(--ink);font-weight:600;text-decoration:none;line-height:1.5}
 .b-title:hover{text-decoration:underline}
+.b-orig{margin:0;color:var(--muted);font-size:.74rem;line-height:1.5}
+.b-orig a{color:inherit}
+.b-auto{font-size:.7rem;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:0 5px}
 .b-sum{margin:0;color:var(--muted);font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .b-acts{display:flex;gap:6px;margin-top:2px}
 .b-btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 10px;font-size:.78rem}
@@ -1109,7 +1112,7 @@ function refreshStatuses(){
 const DESK_NAMES = {morocco:"المغرب", spain_ceuta:"إسبانيا وسبتة", world:"العالم", sports:"الرياضة", economy:"الاقتصاد"};
 const DESK_COLORS = {morocco:"#c1272d", spain_ceuta:"#c69214", world:"#2e6d9e", sports:"#2f8f5b", economy:"#6a4c93"};
 const FLAG_NAMES = {stale:"قديم", no_date:"بلا تاريخ", future_date:"تاريخ مستقبلي", no_summary:"بلا ملخص"};
-const board = {run:null, news:[], decisions:{}, desk:"all", onlyCandidates:false, state:"loading", error:"", day:null};
+const board = {run:null, news:[], decisions:{}, desk:"all", onlyCandidates:false, state:"loading", error:"", day:null, auto:{}, autoTried:null};
 let db = null, unsubNews = null, boardTimer = null;
 
 function startBoard(){
@@ -1132,11 +1135,26 @@ function startBoard(){
     const m = {}; s.docs.forEach(d => { m[d.id] = d.data(); }); board.decisions = m; renderBoardIfOpen(); refreshBoardBadge();
   }, fail);
 }
+const arTitle = c => c.title_ar || (board.auto[c.id] || {}).title_ar || "";
+const arSummary = c => c.summary_ar || (board.auto[c.id] || {}).summary_ar || (c.language === "ar" ? c.summary : "");
+// Safety net: the pipeline writes Arabic titles; if a card arrives without one, translate the missing ones once with Claude (kept in memory only).
+async function translateMissing(){
+  const missing = board.news.filter(c => !c.title_ar && c.language !== "ar" && !board.auto[c.id]);
+  if(!missing.length || board.autoTried === board.day) return;
+  board.autoTried = board.day;
+  if(!await ensureCaps() || !sample) return;
+  const items = missing.slice(0, 40).map(c => ({id:c.id, title:c.title, summary:c.summary || ""}));
+  try{
+    const out = await sample.json(`ترجم عناوين وملخصات الأخبار التالية إلى العربية الفصحى المبسطة، ترجمة أمينة بلا إضافة أو حذف أو رأي، واحذف اسم الموقع من آخر العنوان إن وجد. أعد JSON فقط بالشكل {"<id>": {"title_ar": "...", "summary_ar": "..."}} ولكل id في القائمة:\n${JSON.stringify(items)}`, {modelTier:"quick"});
+    if(out && typeof out === "object") for(const k in out){ if(items.some(i => i.id === k) && out[k] && out[k].title_ar) board.auto[k] = {title_ar:String(out[k].title_ar).slice(0, 300), summary_ar:String(out[k].summary_ar || "").slice(0, 400)}; }
+    renderBoardIfOpen();
+  }catch(e){ /* keep originals; the note on each card says the Arabic title is missing */ }
+}
 function refreshBoardBadge(){
   const n = board.news.filter(c => !board.decisions[c.id]).length;
   $("boardBtn").textContent = n ? `غرفة الأخبار (${n} جديد)` : "غرفة الأخبار";
 }
-function renderBoardIfOpen(){ if(target && target.type === "board" && !$("panel").hidden) renderBoard(); }
+function renderBoardIfOpen(){ if(target && target.type === "board" && !$("panel").hidden){ renderBoard(); translateMissing(); } }
 
 async function decide(card, decision){
   if(!db) return;
@@ -1183,7 +1201,7 @@ function renderBoard(){
 
   let list = board.news.filter(c => board.desk === "all" || c.desk === board.desk);
   if(board.onlyCandidates) list = list.filter(c => (board.decisions[c.id] || {}).decision === "candidate");
-  list.sort((a, b) => String(b.published || "").localeCompare(String(a.published || "")) || a.title.localeCompare(b.title));
+  list.sort((a, b) => String(b.published || "").localeCompare(String(a.published || "")) || (arTitle(a) || a.title).localeCompare(arTitle(b) || b.title));
   if(!list.length) log.append(el("p", "b-meta", "لا توجد أخبار في هذا التصنيف."));
   for(const c of list){
     const dec = (board.decisions[c.id] || {}).decision;
@@ -1193,9 +1211,16 @@ function renderBoard(){
     top.append(el("span", "b-desk", DESK_NAMES[c.desk] || c.desk), el("span", "b-src", c.source + (c.published ? " · " + String(c.published).slice(0, 10) : "")));
     for(const f of c.flags || []) top.append(el("span", "b-flag " + f, FLAG_NAMES[f] || f));
     if((c.linked || []).length) top.append(el("span", "b-flag linked", "منقول في " + c.linked.length + " موقع آخر"));
-    const a = el("a", "b-title", c.title); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.dir = "auto";
+    const tAr = arTitle(c), sAr = arSummary(c);
+    const a = el("a", "b-title", tAr || c.title); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.dir = tAr ? "rtl" : "auto";
     card.append(top, a);
-    if(c.summary) card.append(Object.assign(el("p", "b-sum", c.summary), {dir:"auto"}));
+    if(c.language !== "ar"){
+      const o = el("p", "b-orig"); o.dir = "auto";
+      if(tAr){ o.append("العنوان الأصلي: "); const s2 = el("span", null, c.title); s2.dir = "auto"; o.append(s2); if(!c.title_ar) o.append(" ", el("span", "b-auto", "ترجمة آلية")); }
+      else o.append(el("span", "b-auto", "الترجمة العربية غير متوفرة بعد"));
+      card.append(o);
+    }
+    if(sAr || c.summary) card.append(Object.assign(el("p", "b-sum", sAr || c.summary), {dir: sAr ? "rtl" : "auto"}));
     const acts = el("div", "b-acts");
     const yes = el("button", "b-btn yes", dec === "candidate" ? "✓ مرشح للنشرة" : "مرشح للنشرة"); yes.type = "button"; yes.setAttribute("aria-pressed", String(dec === "candidate"));
     const no = el("button", "b-btn no", dec === "rejected" ? "✕ مستبعد" : "استبعاد"); no.type = "button"; no.setAttribute("aria-pressed", String(dec === "rejected"));
@@ -1210,7 +1235,7 @@ function renderBoard(){
 }
 function sendCandidatesToMajed(cand){
   if(!byId("majed")){ notice("ماجد غير موجود في الفريق."); return; }
-  const lines = cand.map((c, i) => `${i + 1}. [${DESK_NAMES[c.desk]}] ${c.title} — ${c.source}${c.published ? " (" + String(c.published).slice(0, 10) + ")" : ""}\n   ${c.url}`).join("\n");
+  const lines = cand.map((c, i) => { const t = arTitle(c); return `${i + 1}. [${DESK_NAMES[c.desk]}] ${t || c.title}${t && t !== c.title ? " (العنوان الأصلي: " + c.title + ")" : ""} — ${c.source}${c.published ? " (" + String(c.published).slice(0, 10) + ")" : ""}\n   ${c.url}`; }).join("\n");
   openEmployee("majed");
   $("input").value = `جهّز مسودة نشرة اليوم من هذه الأخبار المرشحة فقط، بالعربية الفصحى المبسطة:\n${lines}\n\nلكل خبر: تحقق منه بالبحث ومن مصدر مستقل ثانٍ إن أمكن، واذكر مستوى التحقق (مؤكد / قيد التحقق / متنازع عليه)، وفرّق بين التصريحات والوقائع، ونبّه إذا كان الخبر قديمًا. رتّبها حسب الأهمية، واكتب لكل خبر عنوانًا وملخصًا محايدًا من سطرين والمصادر بروابطها. لا تكتب السكريبت بعد؛ أريد مراجعة العناوين أولًا.`;
   autosize(); $("input").focus();

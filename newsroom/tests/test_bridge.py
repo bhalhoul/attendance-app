@@ -40,3 +40,17 @@ def test_decisions_are_read_and_unknown_values_reported(tmp_path):
     got, problems = read_decisions(tmp_path / "saved", set(ids))
     assert got == {ids[0]: {"decision": "candidate", "at": "2026-11-23T13:00:00Z"}, ids[1]: {"decision": "rejected", "at": None}}
     assert len(problems) == 2
+
+
+def test_export_adds_arabic_titles_and_lists_untranslated(tmp_path):
+    raw, _ = make_raw(tmp_path)
+    tr = tmp_path / "tr.json"
+    items = json.loads(next(raw.glob("search-*.json")).read_text())
+    es = next(i for i in items if i["language"] == "es")
+    tr.write_text(json.dumps({es["id"]: {"title_ar": "[عينة] الميناء يمدد ساعات العمل", "summary_ar": "نص تجريبي."}}, ensure_ascii=False))
+    run = export(raw, tmp_path / "board", "2026-11-23", now=NOW, translations=tr)
+    cards = {p.stem: json.loads(p.read_text()) for p in (tmp_path / "board" / "news").glob("*.json")}
+    assert cards[es["id"]]["title_ar"] == "[عينة] الميناء يمدد ساعات العمل"
+    ar = next(c for c in cards.values() if c["language"] == "ar")
+    assert ar["title_ar"] == ar["title"]                                 # Arabic items need no translation
+    assert es["id"] not in run["untranslated"] and run["untranslated"]   # fr/en fixture items are listed, not invented

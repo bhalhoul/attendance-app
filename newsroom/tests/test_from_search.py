@@ -107,4 +107,5 @@ def test_url_used_as_title_is_replaced_by_the_page_heading():
          "publish_date": "2026-12-09", "excerpts": ["no heading here"]}]}
     res = ingest_search(payload, "morocco", MOROCCO, NOW)
     assert [i["title"] for i in res.items] == ["[عينة] العنوان الحقيقي للمقال"]
+    assert not res.items[0]["summary"].startswith("#")
     assert any("missing title" in w for w in res.warnings)

@@ -14,7 +14,7 @@
 | `src/intake/run_intake.py` | تشغيل كامل: جلب، ثم تحليل، ثم إزالة تكرار، ثم كتابة `data/raw/` وسجل `data/logs/`. المصدر الفاشل يُسجَّل ويُتخطى |
 | `config/desks.yaml` + `src/intake/from_search.py` | خطة البحث لكل مكتب، وتحويل نتائج Parallel Search إلى نفس شكل الخبر |
 | `src/bridge/board.py` | تصدير بطاقات اللوحة وقراءة قرارات المدير من المكتب |
-| `tests/` | 30 اختبارًا على ملفات RSS تجريبية وعلى رد بحث تجريبي (مكتوبة يدويًا، ونطاقاتها `.test`، وليست أخبارًا حقيقية) |
+| `tests/` | 31 اختبارًا على ملفات RSS تجريبية وعلى رد بحث تجريبي (مكتوبة يدويًا، ونطاقاتها `.test`، وليست أخبارًا حقيقية) |
 
 ## جمع الأخبار عبر Parallel Search (قرار المدير 2026-11-23)
 
@@ -39,16 +39,17 @@
 
 | المجموعة | من يكتبها | المحتوى |
 |---|---|---|
-| `news/<raw id>` | خط الإنتاج (Claude) | بطاقة لكل خبر: المكتب، العنوان، المصدر، التاريخ، العلامات، والروابط مع النسخ المنقولة |
+| `news/<raw id>` | خط الإنتاج (Claude) | بطاقة لكل خبر: المكتب، العنوان العربي (`title_ar`) والأصلي، المصدر، التاريخ، العلامات، والروابط مع النسخ المنقولة |
 | `runs/latest` | خط الإنتاج | يوم آخر تحديث وعدد الأخبار في كل مكتب |
 | `decisions/<raw id>` | المدير من داخل المكتب | `candidate` (مرشح للنشرة) أو `rejected` (مستبعد) |
 
 **دورة العمل اليومية:**
 1. جمع الأخبار: `web_search` لكل مكتب، ثم `intake.from_search` (انظر أعلاه).
-2. تجهيز اللوحة: `PYTHONPATH=src .venv/bin/python -m bridge.board export --raw ../data/raw/<day> --out ../data/board/<day>`
-3. Claude يرفع ملفات `data/board/<day>/news/*.json` و`runs/latest.json` إلى قاعدة بيانات المكتب (ArtifactData batch).
-4. المدير يفتح المكتب، ثم "غرفة الأخبار"، ويختار ما يدخل النشرة. يقدر يرسل المرشحين لماجد ليكتب مسودة.
-5. Claude يقرأ القرارات (ArtifactData list `decisions` مع `out_dir`)، ثم: `python -m bridge.board decisions --in <out_dir> --board ../data/board/<day> --out ../data/decisions/<day>.json`
+2. **الترجمة إلى العربية:** كل الأخبار تُعرض للمدير بالعربية. Claude يكتب `../data/translations/<day>.json` بالشكل `{raw id: {title_ar, summary_ar}}`، وهي ترجمة أمينة بلا إضافة. الأخبار العربية لا تحتاج ترجمة.
+3. تجهيز اللوحة: `PYTHONPATH=src .venv/bin/python -m bridge.board export --raw ../data/raw/<day> --out ../data/board/<day> --translations ../data/translations/<day>.json`. حقل `untranslated` في الناتج يجب أن يكون فارغًا قبل الرفع.
+4. Claude يرفع ملفات `data/board/<day>/news/*.json` و`runs/latest.json` إلى قاعدة بيانات المكتب (ArtifactData batch).
+5. المدير يفتح المكتب، ثم "غرفة الأخبار"، ويختار ما يدخل النشرة. يقدر يرسل المرشحين لماجد ليكتب مسودة.
+6. Claude يقرأ القرارات (ArtifactData list `decisions` مع `out_dir`)، ثم: `python -m bridge.board decisions --in <out_dir> --board ../data/board/<day> --out ../data/decisions/<day>.json`
 
 ## التشغيل
 

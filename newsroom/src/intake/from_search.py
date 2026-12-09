@@ -102,7 +102,7 @@ def ingest_search(payload: dict, desk: str, desk_cfg: dict, fetched_at: datetime
             res.warnings.append(f"{desk}: result #{n} skipped (not an article page: {url})")
             continue
         excerpts = r.get("excerpts") or []
-        summary = strip_html(" … ".join(e for e in excerpts if isinstance(e, str)))[:SUMMARY_CHARS]
+        summary = strip_html(re.sub(r"(^|\s)#{1,6}\s+", " ", " … ".join(e for e in excerpts if isinstance(e, str)))).strip()[:SUMMARY_CHARS]
         raw_date = r.get("publish_date")
         flags: list[str] = []
         published_at = None
