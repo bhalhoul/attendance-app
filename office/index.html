@@ -140,6 +140,17 @@ button{cursor:pointer}
 .b-btn.no[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff}
 .b-foot{position:sticky;bottom:-16px;background:var(--panel);padding:10px 0 4px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line)}
 .b-foot .send:disabled{opacity:.5}
+.vstage{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px;text-align:center}
+.vmic{width:84px;height:84px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 40%,transparent)}
+.vmic svg{width:34px;height:34px}
+.vmic.on{background:var(--warn);color:#fff;animation:pulse 1.2s infinite}
+.vmic:disabled{opacity:.5;cursor:default}
+.vtxt b{font-family:var(--f-display);font-size:.98rem}
+.vtxt p{margin:4px 0 0;min-height:1.6em;color:var(--muted);font-size:.9rem;max-width:36ch}
+.vrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.vhint{margin:0;color:var(--muted);font-size:.74rem}
+.vstart{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--ink);border-radius:10px;padding:9px;font-weight:600;margin-bottom:8px}
+.vstart svg{width:18px;height:18px}
 .notice{background:color-mix(in srgb,var(--warn) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:10px;padding:8px 12px;font-size:.84rem;margin-bottom:8px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;width:min(500px,calc(100vw - 32px))}
 dialog::backdrop{background:rgb(0 0 0 / .55)}
@@ -199,6 +210,13 @@ dialog input,dialog textarea{border:1px solid var(--line);background:var(--bg);b
       <div class="compose" id="compose">
         <div class="notice" id="notice" hidden></div>
         <div class="attendees" id="attendees" hidden></div>
+        <div class="vstage" id="vstage" hidden>
+          <button class="vmic" id="vmMic" type="button" aria-label="تكلّم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <div class="vtxt"><b id="vmState"></b><p id="vmHeard" dir="auto"></p></div>
+          <div class="vrow"><button class="sb" id="vmEnd" type="button">أنهِ الاجتماع واكتب المحضر</button><button class="sb" id="vmCancel" type="button">إلغاء بدون محضر</button></div>
+          <p class="vhint">اذكر اسم الموظف لتوجّه الكلام له وحده · قل «أنهِ الاجتماع» للختام · زر المسافة يشغّل المايك</p>
+        </div>
+        <button class="vstart" id="vmStart" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>ابدأ اجتماعًا صوتيًا</button>
         <form id="form">
           <textarea id="input" rows="1" aria-label="رسالتك"></textarea>
           <button class="mic" id="micBtn" type="button" aria-label="تكلّم بصوتك" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -718,7 +736,7 @@ function tick(){
     c.body.position.y += ((sit ? -.32 : 0) - c.body.position.y) * Math.min(1, dt*10);
     c.body.position.z = 0;
     c.legs[0].rotation.x = sit ? -1.45 : w*.6; c.legs[1].rotation.x = sit ? -1.45 : -w*.6;
-    const talking = speakingId === id || (!speakingId && live.meet && live.meet.from === id && live.meet.text) || (!speakingId && working[id] && live[id] && live[id].text && meeting == null && false);
+    const talking = (id === "me" && vm.state === "listening") || speakingId === id || (!speakingId && live.meet && live.meet.from === id && live.meet.text) || (!speakingId && working[id] && live[id] && live[id].text && meeting == null && false);
     const typing = working[id] && sit;
     const an = !moving && d <= 2 && !(c.path && c.path.length) ? c.anim : null;
     c.arms[0].rotation.x = moving ? -w*.6 : typing ? -1.1 + Math.sin(t*18 + c.phase)*.12 : an === "fooz" ? -1.2 + Math.sin(t*14)*.25 : an === "play" ? -1.0 + Math.sin(t*9)*.08 : an === "pong" ? -.3 : sit ? -.5 : 0;
@@ -1017,7 +1035,7 @@ function introEl(){
   const box = document.createElement("div"); box.className = "intro";
   const h = document.createElement("h3"), p = document.createElement("p"), chips = document.createElement("div"); chips.className = "chips";
   let st;
-  if(target.type === "meet"){ h.textContent = "غرفة الاجتماعات"; p.textContent = "اختر الحضور واطرح الموضوع. يمشي الموظفون للطاولة، يتكلم كل واحد بصوته من تخصصه، ثم تكتب سارة محضر الاجتماع."; st = ["أبغى أطلق منتج جديد الشهر الجاي، وش الخطة؟","مبيعاتنا نزلت هالشهر، وش نسوي؟","خطة محتوى إنستغرام للشهر الجاي"]; }
+  if(target.type === "meet"){ h.textContent = "غرفة الاجتماعات"; p.textContent = "اختر الحضور، ثم اكتب الموضوع، أو اضغط «ابدأ اجتماعًا صوتيًا» لتتكلم معهم بصوتك ويردوا عليك بأصواتهم جولة بعد جولة. في النهاية تكتب سارة محضر الاجتماع."; st = ["أبغى أطلق منتج جديد الشهر الجاي، وش الخطة؟","مبيعاتنا نزلت هالشهر، وش نسوي؟","خطة محتوى إنستغرام للشهر الجاي"]; }
   else { const s = byId(target.id); h.textContent = "أهلًا، أنا " + s.name; p.textContent = s.desc; st = s.starters || []; }
   for(const x of st){ const c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = x; c.onclick = () => { $("input").value = x; send(); }; chips.append(c); }
   box.append(h,p,chips); return box;
@@ -1049,6 +1067,10 @@ function renderComposer(){
   if(!target) return;
   $("compose").hidden = target.type === "board"; $("clearBtn").hidden = target.type === "board";
   if(target.type === "board") return;
+  const voiceRun = target.type === "meet" && meeting && meeting.voice;
+  $("vstage").hidden = !voiceRun; $("form").hidden = !!voiceRun;
+  $("vmStart").hidden = !(target.type === "meet" && !meeting);
+  if(voiceRun){ $("attendees").hidden = true; drawVoiceStage(); return; }
   const b = $("sendBtn"), inp = $("input"), att = $("attendees");
   if(target.type === "meet"){
     att.hidden = false; att.innerHTML = "";
@@ -1279,15 +1301,15 @@ async function ensureCaps(){
   [sample, tts, dict, downloads, mcp, db] = await Promise.all([use("sample"), use("tts"), use("dictation"), use("downloads"), use("mcp"), use("db")]);
   startBoard();
   if(tts){
-    tts.onLine(({id}) => { speakingId = id || null; refreshStatuses(); });
-    tts.onState(({state}) => { if(state === "idle"){ speakingId = null; refreshStatuses(); } });
+    tts.onLine(({id}) => { speakingId = id || null; refreshStatuses(); drawVoiceStage(); });
+    tts.onState(({state}) => { if(state === "idle"){ speakingId = null; refreshStatuses(); } drawVoiceStage(); });
   }
   $("voiceBtn").hidden = !tts; drawVoiceBtn();
   if(dict){
     $("micBtn").hidden = false;
-    dict.onPartial(({text}) => { $("input").value = (dictBase ? dictBase + " " : "") + text; autosize(); });
-    dict.onFinal(({text}) => { dictBase = (dictBase ? dictBase + " " : "") + text; $("input").value = dictBase; autosize(); });
-    dict.onState(({state}) => $("micBtn").classList.toggle("on", state === "listening" || state === "starting"));
+    dict.onPartial(({text}) => { if(dictSink) return dictSink.partial(text); $("input").value = (dictBase ? dictBase + " " : "") + text; autosize(); });
+    dict.onFinal(({text}) => { if(dictSink) return dictSink.final(text); dictBase = (dictBase ? dictBase + " " : "") + text; $("input").value = dictBase; autosize(); });
+    dict.onState(({state}) => { $("micBtn").classList.toggle("on", !dictSink && (state === "listening" || state === "starting")); if(dictSink && state === "idle" && vm.state === "listening") vmFinish(); });
   }
   return sample;
 }
@@ -1303,8 +1325,8 @@ function speakNow(id, text){
   if(!tts) return;
   tts.speak([{text: plain(text), voice: voiceOf(id), language:"ar", id}]).catch(e => { if(e && e.code === "not_granted"){ voiceOn = false; store.set("voice", false); drawVoiceBtn(); } });
 }
-function speakQueue(id, text){
-  if(!tts || !voiceOn) return;
+function speakQueue(id, text, force){
+  if(!tts || (!voiceOn && !force)) return;
   const line = [{text: plain(text), voice: voiceOf(id), language:"ar", id}];
   (tts.active() ? tts.add(line) : tts.speak(line)).catch(e => { if(e && e.code === "not_granted"){ voiceOn = false; store.set("voice", false); drawVoiceBtn(); } });
 }
@@ -1356,53 +1378,154 @@ async function deskTask(id, text){
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function runMeeting(topic){
+// A meeting gathers the team at the table, then runs rounds: the manager speaks (typed or by voice),
+// the addressed employees (or everyone) answer in turn, then the lead writes the minutes.
+async function gatherTeam(voice){
   const team = staff().filter(s => attendees.includes(s.id) && !working[s.id]).slice(0, SEATS.length);
-  if(!team.length){ notice("اختر موظفًا واحدًا على الأقل (ومتاحًا) لحضور الاجتماع."); return; }
+  if(!team.length){ notice("اختر موظفًا واحدًا على الأقل (ومتاحًا) لحضور الاجتماع."); return false; }
   notice("");
   team.forEach(s => freeActivity(s.id));
-  meeting = {ctl:new AbortController(), team};
-  meetLog.push({from:"me", content:topic}); store.set("meet", meetLog);
+  meeting = {ctl:new AbortController(), team, voice, history:[]};
   let longest = walkTo("me", HEAD_SEAT[0], HEAD_SEAT[1], {sit:true, face:-Math.PI/2});
   team.forEach((s,i) => { const [x,y] = SEATS[i]; longest = Math.max(longest, walkTo(s.id, x, y, {sit:true, face: y < 182 ? 0 : Math.PI})); });
   focusOn(980, 190, 13);
   refreshStatuses(); renderLog(); renderComposer();
   await sleep(Math.min(longest, 6) * 1000 + 400);
-  const said = [];
-  for(const s of team){
-    if(meeting.ctl.signal.aborted) break;
-    const prompt = persona(s) + `\n\n---\nأنت الآن في اجتماع مع المدير وزملائك (${team.map(t => t.name + " - " + t.role).join("، ")}).
-موضوع المدير: ${topic}
-${said.length ? "\nما قاله الزملاء قبلك:\n" + said.map(x => "[" + x.n + "]: " + x.t).join("\n\n") : ""}
-\nتكلّم كأنك في اجتماع حقيقي: مساهمتك من زاوية تخصصك فقط، 70-130 كلمة، جمل قصيرة تُقرأ بصوت عالٍ، ونقاط عملية محددة. ابنِ على كلام الزملاء ولا تكرره.`;
-    live.meet = {from:s.id, text:""}; refreshStatuses(); updateLive("meet");
+  return !!meeting;
+}
+function transcript(){ return meeting.history.slice(-14).map(x => "[" + x.n + "]: " + x.t).join("\n\n"); }
+async function meetingRound(text){
+  if(!meeting) return;
+  const voice = meeting.voice;
+  meeting.history.push({n:"المدير", t:text});
+  meetLog.push({from:"me", content:text}); store.set("meet", meetLog); renderLog();
+  const named = meeting.team.filter(s => text.includes(s.name));
+  const responders = named.length ? named : meeting.team;
+  for(const s of responders){
+    if(!meeting || meeting.ctl.signal.aborted) break;
+    const style = voice
+      ? `هذا اجتماع صوتي: كلامك سيُقرأ بصوتك. رد في 30 إلى 80 كلمة، بجمل قصيرة منطوقة طبيعية، بدون عناوين أو قوائم أو رموز أو روابط. ${named.length ? "المدير وجّه الكلام لك مباشرة، فأجبه أنت." : "إذا لم تكن لديك إضافة مفيدة من تخصصك فقل جملة واحدة قصيرة فقط."}`
+      : "تكلّم كأنك في اجتماع حقيقي: مساهمتك من زاوية تخصصك فقط، 70-130 كلمة، جمل قصيرة تُقرأ بصوت عالٍ، ونقاط عملية محددة. ابنِ على كلام الزملاء ولا تكرره.";
+    const prompt = persona(s) + `\n\n---\nأنت الآن في اجتماع مع المدير وزملائك (${meeting.team.map(t => t.name + " - " + t.role).join("، ")}).
+ما قيل في الاجتماع حتى الآن (آخر كلام المدير في النهاية):
+${transcript()}
+
+${style}`;
+    live.meet = {from:s.id, text:""}; refreshStatuses(); updateLive("meet"); if(voice) drawVoiceStage();
     let ans = null;
     try{ const tl = toolsFor(s, "meet"); const r = await sample(prompt, {cache:false, signal:meeting.ctl.signal, tools: tl && tl.slice(0, 2), onText:({text}) => { live.meet.text = text; updateLive("meet"); }}); ans = r.text; }
     catch(e){ if(e && e.code !== "aborted") notice(errText(e)); ans = e && e.text || null; if(e && e.code === "not_granted") break; }
     delete live.meet;
-    if(ans){ said.push({n:s.name, t:ans}); meetLog.push({from:s.id, name:s.name, content:ans}); store.set("meet", meetLog); speakQueue(s.id, ans); }
+    if(ans && meeting){ meeting.history.push({n:s.name, t:ans}); meetLog.push({from:s.id, name:s.name, content:ans}); store.set("meet", meetLog); speakQueue(s.id, ans, voice); }
     refreshStatuses(); if(target && target.type === "meet") renderLog();
   }
-  const lead = team.find(s => s.id === "sara") || team[0];
-  if(meeting && !meeting.ctl.signal.aborted && said.length > 1){
-    const prompt = persona(lead) + `\n\n---\nانتهى الاجتماع حول: ${topic}\n\nالمداخلات:\n` + said.map(x => "[" + x.n + "]: " + x.t).join("\n\n") +
+}
+async function closeMeeting(){
+  if(!meeting) return;
+  const lead = meeting.team.find(s => s.id === "sara") || meeting.team[0];
+  if(!meeting.ctl.signal.aborted && meeting.history.some(x => x.n !== "المدير")){
+    const prompt = persona(lead) + `\n\n---\nانتهى الاجتماع. هذا ما قيل:\n${meeting.history.map(x => "[" + x.n + "]: " + x.t).join("\n\n")}` +
       `\n\nاكتب محضر اجتماع مختصر بهذا الشكل:\n#### القرارات\n- ...\n#### المهام\n1. المهمة — المسؤول — الموعد المقترح\n#### الخطوة الأولى اليوم\nسطر واحد.`;
-    live.meet = {from:lead.id, text:""}; refreshStatuses(); updateLive("meet");
+    live.meet = {from:lead.id, text:""}; refreshStatuses(); updateLive("meet"); if(meeting.voice) drawVoiceStage();
     try{ const r = await sample(prompt, {cache:false, signal:meeting.ctl.signal, onText:({text}) => { live.meet.text = text; updateLive("meet"); }});
       meetLog.push({from:lead.id, name:lead.name, content:"**محضر الاجتماع**\n\n" + r.text}); store.set("meet", meetLog);
-      speakQueue(lead.id, "هذا محضر الاجتماع. " + r.text.split("\n").slice(0, 12).join("\n"));
+      speakQueue(lead.id, "هذا محضر الاجتماع. " + r.text.split("\n").slice(0, 12).join("\n"), meeting && meeting.voice);
     }catch(e){ if(e && e.code !== "aborted") notice(errText(e)); }
     delete live.meet;
   }
   endMeeting(false);
 }
+async function runMeeting(topic){
+  if(!await gatherTeam(false)) return;
+  await meetingRound(topic);
+  if(meeting && !meeting.ctl.signal.aborted) await closeMeeting();
+}
 function endMeeting(stopVoice = true){
   if(!meeting) return;
   const team = meeting.team; meeting.ctl.abort(); meeting = null; delete live.meet;
+  vmReset();
   if(stopVoice && tts) tts.stop().catch(() => {});
   const back = () => { team.forEach((s,i) => setTimeout(() => goHome(s.id), i*200)); };
   if(!stopVoice && tts && tts.active()){ const wait = setInterval(() => { if(!tts.active()){ clearInterval(wait); back(); } }, 1000); } else back();
   refreshStatuses(); if(target && target.type === "meet"){ renderLog(); renderComposer(); }
+}
+
+/* ---------- voice meeting: you talk, the team answers out loud ---------- */
+const vm = {state:"idle", heard:"", partial:"", timer:null, waitSpeak:null};   // idle | listening | finishing | thinking | speaking
+let dictSink = null;    // while set, dictation goes to the voice meeting instead of the text box
+function vmReset(){ clearTimeout(vm.timer); clearInterval(vm.waitSpeak); vm.state = "idle"; vm.heard = vm.partial = ""; if(dictSink){ dictSink = null; if(dict && dict.active()) dict.stop().catch(() => {}); } }
+async function startVoiceMeeting(){
+  if(!await ensureCaps()){ notice("الاجتماع يحتاج فتح الصفحة داخل Claude والسماح لها باستخدام Claude."); return; }
+  if(!dict){ notice("الاجتماع الصوتي يحتاج المايك، وهو متاح في متصفح Chrome أو Edge وفي تطبيق Claude على الكمبيوتر. تقدر تعقد الاجتماع كتابةً من هنا."); return; }
+  if(!await gatherTeam(true)) return;
+  const lead = meeting.team.find(s => s.id === "sara") || meeting.team[0];
+  const hello = "أهلًا، الفريق كله حاضر. تفضل، وش موضوع الاجتماع؟";
+  meeting.history.push({n:lead.name, t:hello}); meetLog.push({from:lead.id, name:lead.name, content:hello}); store.set("meet", meetLog);
+  speakQueue(lead.id, hello, true); renderLog();
+  vmAfterSpeech();
+}
+function vmListen(){
+  if(!meeting || !meeting.voice || !dict) return;
+  if(vm.state === "listening"){ vmFinish(); return; }
+  if(vm.state === "thinking" || vm.state === "finishing") return;
+  if(tts && tts.active()) tts.stop().catch(() => {});       // interrupt, like in a real meeting
+  clearInterval(vm.waitSpeak);
+  vm.heard = ""; vm.partial = ""; vm.state = "listening";
+  dictSink = {
+    partial: t => { vm.partial = t; drawVoiceStage(); vmArm(); },
+    final: t => { vm.heard = (vm.heard + " " + t).trim(); vm.partial = ""; drawVoiceStage(); vmArm(); }
+  };
+  drawVoiceStage();
+  dict.start(dictNoLang ? undefined : {language:"ar"}).catch(e => {   // called straight from the click / key press
+    const c = e && e.code;
+    dictSink = null; clearTimeout(vm.timer);
+    if(vm.state === "listening") vm.state = "idle";
+    if(c === "unavailable" && !dictNoLang){ dictNoLang = true; notice("العربية غير متاحة للإملاء هنا. اضغط المايك مرة ثانية للتكلم بلغة جهازك."); }
+    else if(c === "not_granted") notice("لم يُسمح باستخدام المايك. اسمح به من أذونات الصفحة، أو اعقد الاجتماع كتابةً.");
+    else if(c && c !== "stopped" && c !== "dismissed") notice("تعذّر تشغيل المايك. اضغط مرة ثانية.");
+    drawVoiceStage();
+  });
+  vmArm();
+}
+function vmArm(){ clearTimeout(vm.timer); vm.timer = setTimeout(vmFinish, (vm.heard || vm.partial) ? 2200 : 10000); }   // a pause ends your turn
+async function vmFinish(){
+  if(vm.state !== "listening") return;
+  vm.state = "finishing"; clearTimeout(vm.timer); drawVoiceStage();
+  try{ if(dict.active()) await dict.stop(); }catch{}
+  dictSink = null;
+  const text = (vm.heard + " " + vm.partial).trim(); vm.heard = vm.partial = "";
+  if(!meeting){ vm.state = "idle"; return; }
+  if(!text){ vm.state = "idle"; drawVoiceStage(); return; }
+  if(/(أنه|انه|إنه|انهي|أنهي|اختم|اقفل|سكّر|سكر)\S*\s+(ال)?اجتماع/.test(text)){
+    meetLog.push({from:"me", content:text}); store.set("meet", meetLog);
+    vm.state = "thinking"; drawVoiceStage(); await closeMeeting(); return;
+  }
+  vm.state = "thinking"; drawVoiceStage();
+  await meetingRound(text);
+  vmAfterSpeech();
+}
+function vmAfterSpeech(){                       // stay in "speaking" until the voices finish, then hand the floor back
+  if(!meeting){ vm.state = "idle"; return; }
+  vm.state = tts && tts.active() ? "speaking" : "idle"; drawVoiceStage();
+  clearInterval(vm.waitSpeak);
+  if(vm.state === "speaking") vm.waitSpeak = setInterval(() => { if(!tts.active() && vm.state === "speaking"){ clearInterval(vm.waitSpeak); vm.state = "idle"; drawVoiceStage(); } }, 500);
+}
+function drawVoiceStage(){
+  const st = $("vstage"); if(!st || st.hidden) return;
+  const who = live.meet && byId(live.meet.from);
+  const sp = speakingId && byId(speakingId);
+  const label = {
+    idle: "دورك. اضغط المايك وتكلّم",
+    listening: "أسمعك… توقف لحظة لينتهي دورك",
+    finishing: "لحظة…",
+    thinking: who ? who.name + " يفكّر في الرد…" : "الفريق يفكّر…",
+    speaking: sp ? sp.name + " يتكلم… اضغط المايك للمقاطعة" : "الفريق يتكلم… اضغط المايك للمقاطعة"
+  }[vm.state];
+  $("vmState").textContent = label;
+  $("vmHeard").textContent = vm.state === "listening" ? ((vm.heard + " " + vm.partial).trim() || "…") : "";
+  $("vmMic").classList.toggle("on", vm.state === "listening");
+  $("vmMic").disabled = vm.state === "thinking" || vm.state === "finishing";
+  $("vmMic").setAttribute("aria-label", vm.state === "listening" ? "أنهِ كلامك" : "تكلّم");
 }
 
 async function send(){
@@ -1423,11 +1546,16 @@ $("input").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKe
 $("form").addEventListener("submit", e => { e.preventDefault(); send(); });
 $("closeBtn").onclick = closePanel;
 $("meetBtn").onclick = openMeeting;
+$("vmStart").onclick = startVoiceMeeting;
+$("vmMic").onclick = vmListen;
+$("vmEnd").onclick = async () => { if(!meeting) return; vmReset(); vm.state = "thinking"; drawVoiceStage(); if(tts) tts.stop().catch(() => {}); await closeMeeting(); };
+$("vmCancel").onclick = () => endMeeting();
 $("boardBtn").onclick = openBoard;
 $("goBoard").onclick = openBoard;
 document.addEventListener("keydown", e => {
   if(e.target.closest && e.target.closest("textarea,input,dialog")) return;
   if(e.key === "Escape" && !$("panel").hidden){ closePanel(); return; }
+  if(e.code === "Space" && target && target.type === "meet" && meeting && meeting.voice && !$("panel").hidden){ e.preventDefault(); vmListen(); return; }
   const k = {ArrowUp:1, ArrowDown:-1}[e.key], s = {ArrowLeft:-1, ArrowRight:1}[e.key];
   if(!k && !s) return; e.preventDefault();
   const me = chars.me; if(!me) return;
