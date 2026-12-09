@@ -339,3 +339,6 @@
 - بطاقة فيخو «غادي يحكم مع فوكس… شنو مصير الأرايغو؟» — 16:30 مدريد FB+IG — post 61aff988 (pacing اقترح بعد منتصف الليل، احتفظنا بالتوقيت لطلب المستخدم «اليوم»)
 - بطاقة أباسكال «نائب رئيس الحكومة؟» — 20:00 مدريد FB+IG — post de13a5a6
 - بطاقة «العبرة لكل واحد بلا وراق» (post a7597619): فات موعد 18:30 بسبب إعادة تشغيل النظام → FB 10 دجنبر 10:15 مدريد · IG 12:15 مدريد (حسب pacing)
+- منشور ✅ بطاقة فيخو (16:30): FB https://www.facebook.com/1515724341625625_122112076713560534 · IG https://www.instagram.com/p/Dgu5-fmFs1K/
+- منشور ✅ ريل فوكس (19:00): FB https://www.facebook.com/reel/1853326549121668 · IG https://www.instagram.com/reel/DgvL1-czOev/ · TikTok https://www.tiktok.com/@bilmukhtasar/video/7717367035541425416
+- منشور ✅ بطاقة أباسكال (20:00): FB https://www.facebook.com/1515724341625625_122112158307560534 · IG https://www.instagram.com/p/DgvSSt4Cble/
