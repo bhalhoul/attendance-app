@@ -8,9 +8,9 @@ desks:
     max_age_hours: 36
     objective: "أهم أخبار المغرب خلال آخر 24 ساعة: السياسة والاقتصاد والمجتمع، من مصادر إخبارية مغربية ودولية"
     queries:
-      - "أخبار المغرب اليوم"
-      - "Maroc actualité aujourd'hui"
-      - "Morocco news today"
+      - "الحكومة المغربية تعلن اليوم"
+      - "Maroc gouvernement annonce décision"
+      - "Morocco government announces"
   spain_ceuta:
     country: [ES]
     max_age_hours: 36
@@ -31,9 +31,9 @@ desks:
     max_age_hours: 36
     objective: "نتائج ومواعيد كرة القدم المغربية والإسبانية والدولية خلال آخر 24 ساعة من مصادر رياضية معتمدة"
     queries:
-      - "نتائج البطولة المغربية اليوم"
-      - "LaLiga resultados jornada hoy"
-      - "football results today"
+      - "البطولة الاحترافية المغربية نتيجة مباراة"
+      - "Botola Pro match résultat"
+      - "LaLiga crónica partido resultado"
   economy:
     country: []
     max_age_hours: 36

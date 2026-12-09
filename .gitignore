@@ -4,3 +4,5 @@ __pycache__/
 # Intake output stays local until the storage step is approved.
 data/raw/
 data/logs/
+data/board/
+data/inbox/

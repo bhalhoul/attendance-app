@@ -64,6 +64,15 @@ def is_article_url(url: str) -> bool:
     return bool(dated or re.search(r"\d", last)) or len(last) >= 25 or last.count("-") >= 3 or "%" in last
 
 
+def heading_from_excerpts(excerpts: list) -> str:
+    """Some sites expose no title, so the tool returns the URL. Use the first markdown heading of the page instead."""
+    for e in excerpts:
+        m = re.search(r"^#{1,3}\s+(.+)$", e or "", re.M)
+        if m:
+            return strip_html(m.group(1)).strip()
+    return ""
+
+
 def source_of(url: str) -> str:
     host = (urlsplit(url).hostname or "").lower()
     return host[4:] if host.startswith("www.") else host
@@ -84,6 +93,8 @@ def ingest_search(payload: dict, desk: str, desk_cfg: dict, fetched_at: datetime
 
     for n, r in enumerate(results):
         url, title = (r.get("url") or "").strip(), strip_html(r.get("title"))
+        if title.startswith(("http://", "https://")):
+            title = heading_from_excerpts(r.get("excerpts") or [])
         if not url or not title:
             res.warnings.append(f"{desk}: result #{n} skipped (missing {'url' if not url else 'title'})")
             continue

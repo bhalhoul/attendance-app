@@ -97,3 +97,14 @@ def test_run_end_to_end_dedupes_and_links_copies(tmp_path):
 def test_unknown_desk_is_an_error(tmp_path):
     summary = run("weather", FIX / "search_sample.json", tmp_path, DESKS, now=NOW)
     assert summary["errors"] == 1 and summary["items_file"] is None
+
+
+def test_url_used_as_title_is_replaced_by_the_page_heading():
+    payload = {"search_id": "s", "results": [
+        {"url": "https://x.test/maghreb/2026/12/09/some-article", "title": "https://x.test/maghreb/2026/12/09/some-article",
+         "publish_date": "2026-12-09", "excerpts": ["# [عينة] العنوان الحقيقي للمقال\n\nنص"]},
+        {"url": "https://x.test/maghreb/2026/12/09/other-article", "title": "https://x.test/maghreb/2026/12/09/other-article",
+         "publish_date": "2026-12-09", "excerpts": ["no heading here"]}]}
+    res = ingest_search(payload, "morocco", MOROCCO, NOW)
+    assert [i["title"] for i in res.items] == ["[عينة] العنوان الحقيقي للمقال"]
+    assert any("missing title" in w for w in res.warnings)

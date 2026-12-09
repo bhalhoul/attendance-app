@@ -110,6 +110,33 @@ button{cursor:pointer}
 .att{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;background:var(--bg)}
 .att input{margin:0;accent-color:var(--accent)}
 .att .dot{width:10px;height:10px;border-radius:50%}
+.b-head{display:flex;flex-direction:column;gap:8px}
+.b-meta{margin:0;color:var(--muted);font-size:.8rem}
+.b-stats{display:flex;gap:6px;flex-wrap:wrap}
+.b-stat{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.78rem;background:var(--bg)}
+.b-stat.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.b-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.b-tab{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:.8rem;border-inline-start:4px solid var(--dc,var(--line))}
+.b-tab[aria-pressed="true"]{background:var(--deep);color:var(--deep-ink);border-color:var(--deep)}
+.b-only{font-size:.8rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.b-card{border:1px solid var(--line);border-inline-start:4px solid var(--dc);border-radius:10px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;gap:4px}
+.b-card.candidate{background:color-mix(in srgb,var(--ok) 8%,var(--panel));border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.b-card.rejected{opacity:.55}
+.b-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.74rem}
+.b-desk{color:var(--dc);font-weight:700}
+.b-src{color:var(--muted)}
+.b-flag{border-radius:6px;padding:0 6px;background:var(--soft);color:var(--muted)}
+.b-flag.stale,.b-flag.future_date{background:color-mix(in srgb,var(--warn) 15%,var(--panel));color:var(--warn)}
+.b-flag.linked{background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--ink)}
+.b-title{color:var(--ink);font-weight:600;text-decoration:none;line-height:1.5}
+.b-title:hover{text-decoration:underline}
+.b-sum{margin:0;color:var(--muted);font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b-acts{display:flex;gap:6px;margin-top:2px}
+.b-btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 10px;font-size:.78rem}
+.b-btn.yes[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.b-btn.no[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.b-foot{position:sticky;bottom:-16px;background:var(--panel);padding:10px 0 4px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line)}
+.b-foot .send:disabled{opacity:.5}
 .notice{background:color-mix(in srgb,var(--warn) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:10px;padding:8px 12px;font-size:.84rem;margin-bottom:8px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;width:min(500px,calc(100vw - 32px))}
 dialog::backdrop{background:rgb(0 0 0 / .55)}
@@ -134,7 +161,8 @@ dialog input,dialog textarea{border:1px solid var(--line);background:var(--bg);b
   <header class="top">
     <h1>مكتبي الذكي</h1>
     <div class="now" id="now"></div>
-    <button class="tb primary" id="meetBtn">عقد اجتماع</button>
+    <button class="tb primary" id="boardBtn">غرفة الأخبار</button>
+    <button class="tb" id="meetBtn">عقد اجتماع</button>
     <button class="tb" id="voiceBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="voiceLbl">الصوت يعمل</span></button>
     <button class="tb" id="companyBtn">بيانات شركتي</button>
     <button class="tb" id="hireBtn">توظيف</button>
@@ -144,6 +172,7 @@ dialog input,dialog textarea{border:1px solid var(--line);background:var(--bg);b
       <canvas id="gl" tabindex="0" aria-label="المكتب ثلاثي الأبعاد: اضغط على أي موظف للتحدث معه، اسحب للف الكاميرا"></canvas>
       <div class="nav" aria-label="تنقّل سريع">
         <button id="goMine">مكتبي</button>
+        <button id="goBoard">لوحة الأخبار</button>
         <button id="goTeam">الموظفون</button>
         <button id="goMeet">الاجتماعات</button>
         <button id="goBreak">المطعم والألعاب</button>
@@ -164,7 +193,7 @@ dialog input,dialog textarea{border:1px solid var(--line);background:var(--bg);b
         <button class="sb" id="closeBtn" aria-label="إغلاق">✕</button>
       </div>
       <div class="log" id="log"></div>
-      <div class="compose">
+      <div class="compose" id="compose">
         <div class="notice" id="notice" hidden></div>
         <div class="attendees" id="attendees" hidden></div>
         <form id="form">
@@ -991,7 +1020,8 @@ function introEl(){
   box.append(h,p,chips); return box;
 }
 function renderLog(){
-  const log = $("log"); log.innerHTML = "";
+  if(target.type === "board"){ renderBoard(); return; }
+  const log = $("log"); log.innerHTML = ""; log.dataset.view = "chat";
   if(target.type === "meet"){
     if(!meetLog.length && !live.meet) log.append(introEl());
     for(const e of meetLog){ const s = e.from === "me" ? null : (byId(e.from) || {id:e.from, name:e.name || "موظف سابق", role:"", color:"#777"}); log.append(msgEl(s, e.content, e.from === "me")); }
@@ -1014,6 +1044,8 @@ function updateLive(key){
 }
 function renderComposer(){
   if(!target) return;
+  $("compose").hidden = target.type === "board"; $("clearBtn").hidden = target.type === "board";
+  if(target.type === "board") return;
   const b = $("sendBtn"), inp = $("input"), att = $("attendees");
   if(target.type === "meet"){
     att.hidden = false; att.innerHTML = "";
@@ -1035,11 +1067,12 @@ function renderComposer(){
 }
 function openPanel(){
   $("panel").hidden = false; const hav = $("pAv");
-  if(target.type === "meet"){ hav.style.background = "var(--accent)"; hav.textContent = "ج"; $("pName").textContent = "غرفة الاجتماعات"; $("pRole").textContent = "نقاش جماعي مع الفريق"; $("editBtn").hidden = true; }
+  if(target.type === "board"){ hav.style.background = "var(--deep)"; hav.textContent = "خ"; $("pName").textContent = "غرفة الأخبار"; $("pRole").textContent = "أخبار اليوم من نظام غرفة الأخبار · اختر ما يدخل النشرة"; $("editBtn").hidden = true; }
+  else if(target.type === "meet"){ hav.style.background = "var(--accent)"; hav.textContent = "ج"; $("pName").textContent = "غرفة الاجتماعات"; $("pRole").textContent = "نقاش جماعي مع الفريق"; $("editBtn").hidden = true; }
   else { const s = byId(target.id); hav.style.background = s.color; hav.textContent = s.name[0]; $("pName").textContent = s.name; $("pRole").textContent = s.role; $("editBtn").hidden = false; }
   renderLog(); renderComposer(); refreshStatuses();
   requestAnimationFrame(() => renderer && resize());
-  if(!matchMedia("(max-width:860px)").matches) $("input").focus({preventScroll:true});
+  if(target.type !== "board" && !matchMedia("(max-width:860px)").matches) $("input").focus({preventScroll:true});
 }
 function openEmployee(id){
   const s = byId(id); if(!s) return;
@@ -1068,6 +1101,124 @@ function refreshStatuses(){
   if(meeting) n.append("اجتماع جارٍ في غرفة الاجتماعات");
   else if(names.length){ const b = document.createElement("b"); b.textContent = names.join("، "); n.append("يشتغل الآن: ", b); }
   else n.append(staff().length + " موظفين في المكتب · الكل متاح");
+}
+
+/* ======================= newsroom board (shared database) ======================= */
+// Filled by the newsroom pipeline in the project repo (newsroom/src/bridge/board.py) and read here.
+// news/<id>: one card · runs/latest: last fill · decisions/<id>: the editor's choice, read back by the pipeline.
+const DESK_NAMES = {morocco:"المغرب", spain_ceuta:"إسبانيا وسبتة", world:"العالم", sports:"الرياضة", economy:"الاقتصاد"};
+const DESK_COLORS = {morocco:"#c1272d", spain_ceuta:"#c69214", world:"#2e6d9e", sports:"#2f8f5b", economy:"#6a4c93"};
+const FLAG_NAMES = {stale:"قديم", no_date:"بلا تاريخ", future_date:"تاريخ مستقبلي", no_summary:"بلا ملخص"};
+const board = {run:null, news:[], decisions:{}, desk:"all", onlyCandidates:false, state:"loading", error:"", day:null};
+let db = null, unsubNews = null, boardTimer = null;
+
+function startBoard(){
+  if(!db){ board.state = "unavailable"; renderBoardIfOpen(); return; }
+  boardTimer = setTimeout(() => { if(board.state === "loading"){ board.state = "error"; board.error = "لم تصل البيانات خلال 10 ثوانٍ."; renderBoardIfOpen(); } }, 10000);
+  const fail = e => { clearTimeout(boardTimer); board.state = "error"; board.error = (e && e.code) || "خطأ"; renderBoardIfOpen(); };
+  db.doc("runs/latest").onSnapshot(snap => {
+    board.run = snap.exists ? snap.data() : null;
+    const day = board.run && board.run.day;
+    if(!day){ clearTimeout(boardTimer); board.state = "empty"; board.news = []; renderBoardIfOpen(); return; }
+    if(day !== board.day){
+      board.day = day; if(unsubNews) unsubNews();
+      unsubNews = db.collection("news").where("day", "==", day).onSnapshot(s => {
+        clearTimeout(boardTimer);
+        board.news = s.docs.map(d => d.data()); board.state = board.news.length ? "ready" : "empty"; renderBoardIfOpen(); refreshBoardBadge();
+      }, fail);
+    }
+  }, fail);
+  db.collection("decisions").onSnapshot(s => {
+    const m = {}; s.docs.forEach(d => { m[d.id] = d.data(); }); board.decisions = m; renderBoardIfOpen(); refreshBoardBadge();
+  }, fail);
+}
+function refreshBoardBadge(){
+  const n = board.news.filter(c => !board.decisions[c.id]).length;
+  $("boardBtn").textContent = n ? `غرفة الأخبار (${n} جديد)` : "غرفة الأخبار";
+}
+function renderBoardIfOpen(){ if(target && target.type === "board" && !$("panel").hidden) renderBoard(); }
+
+async function decide(card, decision){
+  if(!db) return;
+  const cur = board.decisions[card.id];
+  const ref = db.doc("decisions/" + card.id);
+  try{
+    if(cur && cur.decision === decision) await ref.delete();
+    else await ref.set({decision, at:new Date().toISOString(), title:card.title, desk:card.desk, url:card.url, day:card.day});
+  }catch(e){ notice(e && e.code === "permission_denied" ? "ليس لديك صلاحية تعديل قرارات اللوحة." : "تعذّر حفظ القرار. جرّب مرة ثانية."); }
+}
+
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+function renderBoard(){
+  const log = $("log"), keepScroll = log.dataset.view === "board" ? log.scrollTop : 0; log.innerHTML = ""; log.dataset.view = "board";
+  requestAnimationFrame(() => { log.scrollTop = keepScroll; });
+  const head = el("div", "b-head");
+  if(board.state === "loading"){ head.append(el("p", "thinking", "جاري تحميل أخبار اليوم…")); log.append(head); return; }
+  if(board.state === "unavailable"){ head.append(el("p", null, "لوحة الأخبار تحتاج فتح الصفحة داخل Claude. افتحها من رابط المكتب على claude.ai.")); log.append(head); return; }
+  if(board.state === "error"){ head.append(el("p", null, "تعذّر تحميل لوحة الأخبار (" + board.error + "). أعد فتح الصفحة.")); log.append(head); return; }
+  if(board.state === "empty"){
+    const b = el("div", "intro"); b.append(el("h3", null, "اللوحة فاضية"), el("p", null, "تمتلئ اللوحة عندما يجمع نظام غرفة الأخبار في المشروع أخبار اليوم عبر Parallel Search. اطلب من Claude في جلسة المشروع: «حدّث غرفة الأخبار»."));
+    log.append(b); return;
+  }
+  const r = board.run || {};
+  const cand = board.news.filter(c => (board.decisions[c.id] || {}).decision === "candidate");
+  const rej = board.news.filter(c => (board.decisions[c.id] || {}).decision === "rejected");
+  const meta = el("p", "b-meta", `أخبار يوم ${r.day} · ${board.news.length} خبرًا · المصدر: ${r.source || "Parallel Search"} · آخر تحديث ${r.at ? new Date(r.at).toLocaleString("ar-MA", {hour:"2-digit", minute:"2-digit", day:"numeric", month:"short"}) : "—"}`);
+  const stats = el("div", "b-stats");
+  stats.append(el("span", "b-stat ok", `مرشح للنشرة: ${cand.length}`), el("span", "b-stat", `مستبعد: ${rej.length}`), el("span", "b-stat", `بانتظار قرارك: ${board.news.length - cand.length - rej.length}`));
+  head.append(meta, stats);
+  const tabs = el("div", "b-tabs");
+  const desks = ["all", ...Object.keys(DESK_NAMES)];
+  for(const d of desks){
+    const n = d === "all" ? board.news.length : board.news.filter(c => c.desk === d).length;
+    const t = el("button", "b-tab", (d === "all" ? "الكل" : DESK_NAMES[d]) + " " + n); t.type = "button";
+    t.setAttribute("aria-pressed", String(board.desk === d));
+    if(d !== "all") t.style.setProperty("--dc", DESK_COLORS[d]);
+    t.onclick = () => { board.desk = d; renderBoard(); };
+    tabs.append(t);
+  }
+  const only = el("label", "b-only"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "onlyCand"; cb.checked = board.onlyCandidates;
+  cb.onchange = () => { board.onlyCandidates = cb.checked; renderBoard(); }; only.append(cb, document.createTextNode(" المرشحون فقط")); tabs.append(only);
+  head.append(tabs); log.append(head);
+
+  let list = board.news.filter(c => board.desk === "all" || c.desk === board.desk);
+  if(board.onlyCandidates) list = list.filter(c => (board.decisions[c.id] || {}).decision === "candidate");
+  list.sort((a, b) => String(b.published || "").localeCompare(String(a.published || "")) || a.title.localeCompare(b.title));
+  if(!list.length) log.append(el("p", "b-meta", "لا توجد أخبار في هذا التصنيف."));
+  for(const c of list){
+    const dec = (board.decisions[c.id] || {}).decision;
+    const card = el("article", "b-card" + (dec ? " " + dec : ""));
+    card.style.setProperty("--dc", DESK_COLORS[c.desk] || "var(--muted)");
+    const top = el("div", "b-top");
+    top.append(el("span", "b-desk", DESK_NAMES[c.desk] || c.desk), el("span", "b-src", c.source + (c.published ? " · " + String(c.published).slice(0, 10) : "")));
+    for(const f of c.flags || []) top.append(el("span", "b-flag " + f, FLAG_NAMES[f] || f));
+    if((c.linked || []).length) top.append(el("span", "b-flag linked", "منقول في " + c.linked.length + " موقع آخر"));
+    const a = el("a", "b-title", c.title); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.dir = "auto";
+    card.append(top, a);
+    if(c.summary) card.append(Object.assign(el("p", "b-sum", c.summary), {dir:"auto"}));
+    const acts = el("div", "b-acts");
+    const yes = el("button", "b-btn yes", dec === "candidate" ? "✓ مرشح للنشرة" : "مرشح للنشرة"); yes.type = "button"; yes.setAttribute("aria-pressed", String(dec === "candidate"));
+    const no = el("button", "b-btn no", dec === "rejected" ? "✕ مستبعد" : "استبعاد"); no.type = "button"; no.setAttribute("aria-pressed", String(dec === "rejected"));
+    yes.onclick = () => decide(c, "candidate"); no.onclick = () => decide(c, "rejected");
+    acts.append(yes, no); card.append(acts); log.append(card);
+  }
+  const foot = el("div", "b-foot");
+  const send = el("button", "send", `أرسل المرشحين (${cand.length}) لماجد ليجهّز مسودة النشرة`); send.type = "button"; send.disabled = !cand.length;
+  send.onclick = () => sendCandidatesToMajed(cand);
+  foot.append(send, el("p", "b-meta", "قراراتك تُحفظ وتصل إلى نظام غرفة الأخبار في المشروع. لا يُنشر أي شيء دون موافقتك."));
+  log.append(foot);
+}
+function sendCandidatesToMajed(cand){
+  if(!byId("majed")){ notice("ماجد غير موجود في الفريق."); return; }
+  const lines = cand.map((c, i) => `${i + 1}. [${DESK_NAMES[c.desk]}] ${c.title} — ${c.source}${c.published ? " (" + String(c.published).slice(0, 10) + ")" : ""}\n   ${c.url}`).join("\n");
+  openEmployee("majed");
+  $("input").value = `جهّز مسودة نشرة اليوم من هذه الأخبار المرشحة فقط، بالعربية الفصحى المبسطة:\n${lines}\n\nلكل خبر: تحقق منه بالبحث ومن مصدر مستقل ثانٍ إن أمكن، واذكر مستوى التحقق (مؤكد / قيد التحقق / متنازع عليه)، وفرّق بين التصريحات والوقائع، ونبّه إذا كان الخبر قديمًا. رتّبها حسب الأهمية، واكتب لكل خبر عنوانًا وملخصًا محايدًا من سطرين والمصادر بروابطها. لا تكتب السكريبت بعد؛ أريد مراجعة العناوين أولًا.`;
+  autosize(); $("input").focus();
+}
+function openBoard(){
+  target = {type:"board"};
+  const s = byId("majed"); if(s){ const [px, py] = homeOf(s); walkTo("me", px - 20, py + 120, {face:Math.PI}); focusOn(px, py + 40, Math.min(cam.rGoal, 16)); }
+  openPanel();
 }
 
 /* ======================= Claude, voice ======================= */
@@ -1100,7 +1251,8 @@ async function ensureCaps(){
   if(aiChecked) return sample;
   aiChecked = true;
   const use = n => window.claude ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
-  [sample, tts, dict, downloads, mcp] = await Promise.all([use("sample"), use("tts"), use("dictation"), use("downloads"), use("mcp")]);
+  [sample, tts, dict, downloads, mcp, db] = await Promise.all([use("sample"), use("tts"), use("dictation"), use("downloads"), use("mcp"), use("db")]);
+  startBoard();
   if(tts){
     tts.onLine(({id}) => { speakingId = id || null; refreshStatuses(); });
     tts.onState(({state}) => { if(state === "idle"){ speakingId = null; refreshStatuses(); } });
@@ -1229,7 +1381,7 @@ function endMeeting(stopVoice = true){
 }
 
 async function send(){
-  if(!target) return;
+  if(!target || target.type === "board") return;
   if(target.type === "emp" && working[target.id]){ working[target.id].abort(); return; }
   if(target.type === "meet" && meeting){ endMeeting(); return; }
   const text = $("input").value.trim(); if(!text) return;
@@ -1246,6 +1398,8 @@ $("input").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKe
 $("form").addEventListener("submit", e => { e.preventDefault(); send(); });
 $("closeBtn").onclick = closePanel;
 $("meetBtn").onclick = openMeeting;
+$("boardBtn").onclick = openBoard;
+$("goBoard").onclick = openBoard;
 document.addEventListener("keydown", e => {
   if(e.target.closest && e.target.closest("textarea,input,dialog")) return;
   if(e.key === "Escape" && !$("panel").hidden){ closePanel(); return; }
