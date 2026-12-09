@@ -1,0 +1,10 @@
+{"id":"2026-12-11-x-xmas","format":"bulletin","style":"explainer","tempo":1.1,"gap":0.1,"lead":0.05,"tail":2.4,
+"edition":"الكريسماس","dateLabel":"إسبانيا · الكريسماس 2026","sources":["Wikimedia Commons"],
+"parts":[
+{"key":"hook","color":"#C62828","bg":"#B71C1C","title":"إسبانيا واجدة للكريسماس…","hi":"واش نتا واجد؟","icon":"🎄","text":"إسبانيا استعدت لعيد الميلاد… فهل أنتم مستعدون؟","visuals":[],"heads":[]},
+{"key":"p1","color":"#F9A825","bg":"#1A237E","title":"مدريد ✨","hi":"Gran Vía","photo":"photos/xmas-granvia-madrid.jpg","credit":"الصورة: Luis García (Zaqarbal) · CC BY-SA 3.0 ES","text":"مدريد، شارع غران فيا.","visuals":[],"heads":[]},
+{"key":"p2","color":"#F9A825","bg":"#0D47A1","title":"مدريد 🎄","hi":"Puerta del Sol","photo":"photos/xmas-sol-madrid.jpg","credit":"الصورة: Luis García (Zaqarbal) · CC BY-SA 3.0 ES","text":"ساحة بويرتا ديل سول.","visuals":[],"heads":[]},
+{"key":"p3","color":"#F9A825","bg":"#4A148C","title":"مدريد ⭐","hi":"Cibeles","photo":"photos/xmas-cibeles-madrid.jpg","credit":"الصورة: Michael Gwyther-Jones · CC BY 2.0","text":"وساحة سيبيليس.","visuals":[],"heads":[]},
+{"key":"p4","color":"#F9A825","bg":"#1B5E20","title":"برشلونة ✨","hi":"Passeig de Gràcia","photo":"photos/xmas-pgracia-bcn.jpg","credit":"الصورة: Enric · CC BY 4.0","text":"وبرشلونة، باسيج دي غراسيا.","visuals":[],"heads":[]},
+{"key":"q","color":"#E53935","bg":"#C62828","title":"واش نتا واجد؟","hi":"فين غدوز العيد؟","icon":"💬","text":"وأنتم، أين ستقضون العطلة؟ اكتبوا في التعليقات، وتابعوا بالمختصر.","visuals":[],"heads":[],"tag2":"🔔 تابع الصفحة"}
+]}
