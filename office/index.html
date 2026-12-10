@@ -173,12 +173,13 @@ dialog input,dialog textarea{border:1px solid var(--line);background:var(--bg);b
 
 <div class="app" id="app" dir="rtl" lang="ar">
   <header class="top">
-    <h1>مكتبي الذكي</h1>
+    <h1>غرفة الأخبار العالمية <small style="font-family:var(--f-body);font-size:.62em;opacity:.7;letter-spacing:.06em">GLOBAL NEWSROOM</small></h1>
     <div class="now" id="now"></div>
     <button class="tb primary" id="boardBtn">غرفة الأخبار</button>
     <button class="tb" id="meetBtn">عقد اجتماع</button>
     <button class="tb" id="voiceBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="voiceLbl">الصوت يعمل</span></button>
-    <button class="tb" id="companyBtn">بيانات شركتي</button>
+    <button class="tb" id="voicesBtn">أصوات الفريق</button>
+    <button class="tb" id="companyBtn">بيانات المؤسسة</button>
     <button class="tb" id="hireBtn">توظيف</button>
   </header>
   <div class="main">
@@ -231,13 +232,23 @@ dialog input,dialog textarea{border:1px solid var(--line);background:var(--bg);b
   <form id="empForm" method="dialog">
     <h3 id="empTitle">توظيف موظف جديد</h3>
     <label>الاسم<input id="empName" required maxlength="20" placeholder="مثال: هند"></label>
-    <label>المسمّى الوظيفي<input id="empRole" required maxlength="50" placeholder="مثال: مديرة المشتريات"></label>
+    <label>الجنس (يحدد الشكل والصوت)<select id="empGender"><option value="m">رجل</option><option value="f">امرأة</option></select></label>
+    <label>المسمّى الوظيفي<input id="empRole" required maxlength="50" placeholder="مثال: محرر الشؤون الثقافية"></label>
     <label>وصف العمل وطريقة الرد<textarea id="empDesc" rows="5" required placeholder="ماذا يعمل هذا الموظف؟ ما أسلوبه؟ ما الذي يركّز عليه؟"></textarea></label>
     <div class="row">
       <button type="button" class="sb danger" id="empDelete" hidden>إنهاء خدمة الموظف</button>
       <button type="button" class="sb" id="empCancel">إلغاء</button>
       <button type="submit" class="send">حفظ</button>
     </div>
+  </form>
+</dialog>
+<dialog id="vgDlg" dir="rtl" lang="ar">
+  <form id="vgForm" method="dialog">
+    <h3>أصوات الفريق</h3>
+    <p style="margin:0;color:var(--muted);font-size:.85rem">اسمع كل صوت بالعربية وحدّد إن كان رجاليًا أو نسائيًا. بعد الحفظ، الموظفون الرجال يتكلمون بالأصوات الرجالية فقط، والموظفات بالأصوات النسائية فقط.</p>
+    <div id="vgRows" style="display:flex;flex-direction:column;gap:8px"></div>
+    <p id="vgNote" style="margin:0;color:var(--muted);font-size:.8rem"></p>
+    <div class="row"><button type="button" class="sb" id="vgCancel">إلغاء</button><button type="submit" class="send">حفظ</button></div>
   </form>
 </dialog>
 <dialog id="coDlg" dir="rtl" lang="ar">
@@ -276,39 +287,46 @@ const DINING = [[200,690],[420,690],[200,840],[420,840],[620,760]];
 const ME_HOME = [1390,146];
 const SEC_HOME = [1452,556];
 const DEFAULT_STAFF = [
-  {id:"sara",slot:null,home:[1452,556],name:"سارة",role:"السكرتيرة التنفيذية",color:"#2f6f7e",skin:"#e8c4a0",hair:"#6b3a4a",style:"hijab",voice:"airy",
-   desc:"تنظم المهام والجداول، تكتب الإيميلات والمراسلات الرسمية، تحوّل الأفكار المبعثرة إلى خطة عمل بخطوات ومواعيد، وتقترح أي موظف في الفريق يناسب كل مهمة.",
-   starters:["رتّب لي مهام هذا الأسبوع حسب الأولوية","اكتب إيميل رسمي لعميل تأخر في الدفع","حوّل فكرتي إلى خطة عمل بخطوات"]},
-  {id:"khaled",slot:0,name:"خالد",role:"المحاسب والمستشار المالي",color:"#7a5a12",skin:"#c99a72",hair:"#222",style:"ghutra",voice:"rounded",
-   desc:"يعمل الميزانيات وتسعير المنتجات وحساب هامش الربح ونقطة التعادل، يراجع المصاريف، ويشرح الأرقام ببساطة مع جداول واضحة. يذكّر بمراجعة محاسب قانوني في المسائل الضريبية الرسمية.",
-   starters:["ساعدني أسعّر منتج تكلفته 40 ريال","سوّ لي ميزانية شهرية لمشروع صغير","احسب نقطة التعادل لمشروعي"]},
-  {id:"layla",slot:4,name:"ليلى",role:"مسؤولة التسويق",color:"#a2445a",skin:"#f0d0b0",hair:"#3a2418",style:"long",voice:"glassy",
-   desc:"تضع خطط التسويق، تكتب منشورات السوشيال ميديا والإعلانات بلهجة الجمهور، تقترح حملات وعروض، وتحلل المنافسين والجمهور المستهدف.",
-   starters:["اكتب 5 منشورات إنستغرام لهذا الأسبوع","خطة تسويق لإطلاق منتج جديد","أفكار عرض لموسم الجمعة البيضاء"]},
-  {id:"omar",slot:5,name:"عمر",role:"المبرمج والمسؤول التقني",color:"#3b5ba8",skin:"#d8ab84",hair:"#1b1b1b",style:"short",voice:"buttery",
-   desc:"يكتب الكود ويشرحه، يبني صفحات وتطبيقات بسيطة، يحل المشاكل التقنية، ويقترح أدوات وأتمتة توفر الوقت. يعطي الكود كاملًا وجاهزًا للنسخ مع خطوات التشغيل.",
-   starters:["اقترح أدوات تأتمت شغلي اليومي","اكتب صفحة هبوط بسيطة لمنتجي","كيف أربط متجري بالواتساب؟"]},
-  {id:"noor",slot:1,name:"نور",role:"كاتبة المحتوى",color:"#6a4c93",skin:"#e6bf98",hair:"#2f5a5a",style:"hijab",voice:"airy",
-   desc:"تكتب النصوص التسويقية ووصف المنتجات والمقالات والكابشن، تقترح أسماء وشعارات نصية، وتكتب سكربتات الريلز.",
-   starters:["اقترح 10 أسماء لمشروعي","اكتب وصف منتج يبيع","سكربت ريلز مدته 30 ثانية"]},
-  {id:"faisal",slot:6,name:"فيصل",role:"الموارد البشرية والشؤون الإدارية",color:"#3d7a4f",skin:"#b98a62",hair:"#222",style:"ghutra",voice:"rounded",
-   desc:"يكتب إعلانات التوظيف وأسئلة المقابلات، يجهز نماذج العقود والسياسات الداخلية ولوائح الحضور والانصراف، وينبّه أن النماذج القانونية تحتاج مراجعة محامٍ قبل اعتمادها.",
-   starters:["اكتب إعلان توظيف لموظف مبيعات","أسئلة مقابلة لمحاسب","سياسة حضور وانصراف للموظفين"]},
-  {id:"rana",slot:3,name:"رنا",role:"خدمة العملاء",color:"#b0602a",skin:"#f2d4b6",hair:"#5a3a22",style:"long",voice:"glassy",
-   desc:"تكتب ردودًا لبقة على استفسارات وشكاوى العملاء، تجهز ردودًا جاهزة للأسئلة المتكررة، وتقترح طرقًا لتحسين رضا العملاء.",
-   starters:["رد على عميل زعلان من تأخر الطلب","جهّز ردود جاهزة لأكثر 10 أسئلة","سياسة استرجاع واضحة ومختصرة"]},
-  {id:"majed",slot:9,name:"ماجد",role:"محرر الأخبار",color:"#334155",skin:"#cfa27c",hair:"#222",style:"ghutra",voice:"rounded",
-   desc:"يتابع الأخبار من الإنترنت لحظة بلحظة: أخبار السعودية والخليج والعالم، والاقتصاد والأسواق، والتقنية، وأخبار مجال عمل المدير ومنافسيه. يلخّصها بنقاط واضحة مع المصدر والتاريخ لكل خبر، ويوضح وش يعني الخبر لشغل المدير.",
-   starters:["وش أهم أخبار اليوم في السعودية؟","أخبار الاقتصاد والأسهم اليوم","آخر أخبار الذكاء الاصطناعي"]},
-  {id:"mazen",slot:7,name:"مازن",role:"مصمم جرافيك",color:"#1f7a8c",skin:"#d9a97f",hair:"#2b1d14",style:"short",voice:"buttery",kind:"graphic",
-   desc:"يصمم بوستات إنستغرام والستوري والإعلانات وصور العروض، ويختار الألوان والخطوط والتكوين. يسلّم التصميم صورة جاهزة للتحميل.",
-   starters:["صمم بوست إعلان خصم 30%","صمم ستوري لإطلاق منتج جديد","3 تصاميم مختلفة لبوست ترحيبي"]},
-  {id:"hind",slot:8,name:"هند",role:"مصممة كاروسيل إنستغرام",color:"#c2410c",skin:"#efcaa6",hair:"#4b2e83",style:"hijab",voice:"glassy",kind:"carousel",
-   desc:"تصمم بطاقات الكاروسيل التعليمية والتسويقية لإنستغرام: غلاف يشد، نقاط واضحة في كل شريحة، وشريحة أخيرة تدعو للتفاعل. تسلّم الشرائح صورًا جاهزة للنشر.",
-   starters:["كاروسيل: 5 أخطاء يقع فيها أصحاب المتاجر","كاروسيل يعرّف بخدماتنا","كاروسيل نصائح للعناية بالبشرة"]}
+  {id:"sara",slot:null,home:[1452,556],homeDesk:"reception",gender:"f",name:"سارة",role:"السكرتيرة التنفيذية",color:"#2f6f7e",skin:"#e8c4a0",hair:"#6b3a4a",style:"hijab",
+   desc:"تدير مكتب المدير العام: المواعيد والمراسلات والبريد، وتنقل تعليمات المدير إلى رئيس التحرير، وتلخّص له ما يحتاج قراره.",
+   starters:["لخّص لي بريد اليوم","اكتب إيميل رسمي لشريك إعلامي","رتّب جدول اجتماعات الأسبوع"]},
+  {id:"reem",slot:null,home:[1010,486],homeDesk:"anchor",gender:"f",news:true,name:"ريم",role:"مقدمة النشرة",color:"#9b1c31",skin:"#f0cfae",hair:"#3a2418",style:"long",
+   desc:"تقرأ النشرة المعتمدة بصوتها من الاستوديو، تصوغ المقدمة والخاتمة وجمل الانتقال بين الأخبار، وتتأكد أن النص المنطوق سلس وواضح. لا تقرأ إلا ما اعتمده رئيس التحرير.",
+   starters:["اكتبي مقدمة وخاتمة لنشرة اليوم","حوّلي هذا السكريبت إلى نص منطوق سلس","اقرئي لي آخر نشرة معتمدة"]},
+  {id:"majed",slot:0,gender:"m",news:true,name:"ماجد",role:"محرر مكتب المغرب",color:"#c1272d",skin:"#cfa27c",hair:"#222",style:"ghutra",
+   desc:"يتابع أخبار المغرب: السياسة والاقتصاد والمجتمع، من مصادر مغربية ودولية متنوعة وموثوقة. يقترح على رئيس التحرير أهم أخبار المغرب مع المصدر والتاريخ لكل خبر.",
+   starters:["ما أهم أخبار المغرب اليوم؟","تابع قرارات الحكومة المغربية هذا الأسبوع","ما الجديد في قانون المالية 2027؟"]},
+  {id:"spain",slot:1,gender:"f",news:true,name:"سلمى",role:"محررة مكتب إسبانيا وسبتة",color:"#c69214",skin:"#e6bf98",hair:"#2f3e5a",style:"hijab",
+   desc:"تتابع أخبار إسبانيا، وتهتم خاصة بسبتة ومليلية: الأخبار المحلية، والقرارات الحكومية والقضائية، والحدود والهجرة. تقرأ المصادر الإسبانية وتنقلها بدقة إلى العربية.",
+   starters:["ما أهم أخبار سبتة اليوم؟","ما آخر تطورات انتخابات 29 نونبر في مليلية؟","لخّصي قرارات الحكومة الإسبانية هذا الأسبوع"]},
+  {id:"chief",slot:2,gender:"m",news:true,name:"يوسف",role:"رئيس التحرير",color:"#1d3b44",skin:"#d8ab84",hair:"#1b1b1b",style:"ghutra",
+   desc:"يدير سير العمل في غرفة الأخبار: يحدد أولويات اليوم، ويوزع المهام على المكاتب، ويطلب التحقق، ويعتمد الأخبار بعد التحقق فقط، ويرتّب النشرة متوازنة بين المجالات حسب الأهمية لا بالحصص.",
+   starters:["ما أولويات تغطية اليوم؟","وزّع مهام اليوم على المكاتب","رتّب نشرة اليوم من الأخبار المؤكدة"]},
+  {id:"world",slot:3,gender:"m",news:true,name:"طارق",role:"محرر المكتب الدولي",color:"#2e6d9e",skin:"#e3b98f",hair:"#2a1c14",style:"short",
+   desc:"يتابع الأحداث العالمية ويختار ما له تأثير واسع أو يهم جمهور المغرب وإسبانيا، ويشرح الخلفية باختصار.",
+   starters:["ما أهم ثلاثة أحداث عالمية اليوم؟","ما تأثير أزمة مضيق هرمز على المنطقة؟","تابع أخبار الانتخابات في أوروبا"]},
+  {id:"sports",slot:4,gender:"m",news:true,name:"أنس",role:"محرر الرياضة",color:"#2f8f5b",skin:"#d2a27a",hair:"#1f1f1f",style:"short",
+   desc:"يتابع كرة القدم المغربية والإسبانية والدولية: النتائج والمواعيد والبطولات، ويتحقق من كل نتيجة من مصدر رياضي معتمد قبل اعتمادها.",
+   starters:["نتائج البطولة الاحترافية هذا الأسبوع","ما مباريات اليوم المهمة؟","أخبار اللاعبين المغاربة في أوروبا"]},
+  {id:"khaled",slot:5,gender:"m",news:true,name:"خالد",role:"محرر الاقتصاد والأسواق",color:"#6a4c93",skin:"#c99a72",hair:"#222",style:"ghutra",
+   desc:"يتابع الاقتصاد المغربي والإسباني والعالمي: الشركات والأسواق والقرارات الاقتصادية. يوضح كل رقم بتاريخه ووحدته ومصدره، ويفرّق بين التوقعات والأرقام الرسمية.",
+   starters:["ما أهم أرقام الاقتصاد المغربي هذا الأسبوع؟","كيف أغلقت الأسواق العالمية اليوم؟","قارن نمو المغرب وإسبانيا في 2026"]},
+  {id:"factcheck",slot:6,gender:"f",news:true,name:"مريم",role:"مدققة الأخبار",color:"#b0602a",skin:"#efcaa6",hair:"#4b2e83",style:"hijab",
+   desc:"تتحقق من كل خبر قبل اعتماده: تقارن مصادر مستقلة فعلًا، وتكشف الأخبار القديمة المعاد نشرها، وتفرّق بين التصريحات والوقائع المؤكدة، وتعطي لكل خبر مستوى تحقق واضحًا مع الأدلة.",
+   starters:["تحققي من هذا الخبر","هل هذا الخبر قديم أُعيد نشره؟","ما المصادر المستقلة لهذا الخبر؟"]},
+  {id:"noor",slot:7,gender:"f",news:true,name:"نور",role:"كاتبة السكريبتات",color:"#a2445a",skin:"#e6bf98",hair:"#2f5a5a",style:"hijab",
+   desc:"تكتب سكريبتات إخبارية احترافية بالعربية الفصحى المبسطة بثلاث نسخ: 30 و60 و180 ثانية، وتصوغ عناوين جذابة دون تضليل. لا تكتب إلا من أخبار اعتمدها رئيس التحرير.",
+   starters:["اكتبي سكريبت 60 ثانية لنشرة اليوم","اكتبي خبرًا عاجلًا في 30 ثانية","اقترحي 5 عناوين غير مضللة لهذا الخبر"]},
+  {id:"mazen",slot:8,gender:"m",news:true,kind:"storyboard",name:"مازن",role:"منتج الفيديو",color:"#1f7a8c",skin:"#d9a97f",hair:"#2b1d14",style:"short",
+   desc:"يحوّل السكريبت إلى Storyboard: مشهد بمشهد مع النص على الشاشة والمدة، بصيغة عمودية 1080×1920 للشورتس والريلز أو أفقية 1920×1080 ليوتيوب. يستخدم نصوصًا ورسومًا أصلية أو وسائط مرخصة فقط، ولا يصنع لقطات توحي بأنها تصوير حقيقي.",
+   starters:["حوّل هذا السكريبت إلى Storyboard عمودي","اصنع بطاقة عنوان لنشرة اليوم","Storyboard لخبر عاجل 30 ثانية"]},
+  {id:"qc",slot:9,gender:"f",news:true,name:"ليلى",role:"مراقبة الجودة",color:"#5b6b2f",skin:"#f2d4b6",hair:"#5a3a22",style:"long",
+   desc:"تراجع كل نشرة قبل عرضها على المدير: صحة المعلومات، والتواريخ والتوقيت، وجودة النص والفيديو، وحقوق استخدام الصور والموسيقى. تكتب تقرير جودة بقائمة: مقبول / يحتاج تعديل، مع السبب.",
+   starters:["راجعي هذه النشرة قبل الاعتماد","اكتبي قائمة فحص الجودة للفيديو","هل هذه الصورة مسموح استخدامها؟"]}
 ];
+const DESK_OF = {majed:"morocco", spain:"spain_ceuta", world:"world", sports:"sports", khaled:"economy"};
 const PALETTE = ["#5b6b2f","#8a3f7a","#2e6d9e","#9a4d2b","#4a6e6a"];
-const LOOKS = [["#e3b98f","#2a1c14","short"],["#f0cfae","#4a2a1a","long"],["#d2a27a","#3d2b4d","hijab"],["#c89a70","#222","ghutra"]];
+const LOOKS = {m:[["#e3b98f","#2a1c14","short"],["#c89a70","#222","ghutra"]], f:[["#f0cfae","#4a2a1a","long"],["#d2a27a","#3d2b4d","hijab"]]};
 const VOICES = ["buttery","airy","glassy","rounded"];
 
 const store = {
@@ -317,7 +335,7 @@ const store = {
 };
 let custom = store.get("custom", []), edits = store.get("edits", {}), removed = store.get("removed", []);
 let chats = store.get("chats", {}), company = store.get("company", ""), handle = store.get("handle", ""), brandColors = store.get("colors", "");
-let meetLog = store.get("meet", []), attendees = store.get("attendees", ["sara","khaled","layla","hind"]), unread = store.get("unread", {});
+let meetLog = store.get("meet", []), attendees = store.get("attendees2", ["chief","factcheck","majed","spain","world","sports","khaled"]), unread = store.get("unread", {});
 let voiceOn = store.get("voice", true);
 
 let target = null;
@@ -496,6 +514,38 @@ function buildStatic(){
   box(.06,.95,1.7,glow("#1d4e63",2),X3(1196),1.55,Z3(370));
   plant(X3(1230),Z3(430),1.25); plant(X3(1560),Z3(60),.9);
 
+  // ---------- broadcast studio (anchor: ريم) ----------
+  zone(880,440,1140,640,"studio","--s-play",.008);
+  box(5.3,2.9,.15,trim,X3(1010),1.45,Z3(436));
+  const ledCv = document.createElement("canvas"); ledCv.width = 1024; ledCv.height = 512;
+  const ledTex = new THREE.CanvasTexture(ledCv);
+  const led = new THREE.Mesh(new THREE.PlaneGeometry(5,2.5), new THREE.MeshBasicMaterial({map:ledTex}));
+  led.position.set(X3(1010),1.6,Z3(436)+.08); staticGroup.add(led);
+  deskSprites.led = {redraw(){
+    const cx = ledCv.getContext("2d"), g = cx.createLinearGradient(0,0,1024,512);
+    g.addColorStop(0,"#0b2a4a"); g.addColorStop(1,"#12456e"); cx.fillStyle = g; cx.fillRect(0,0,1024,512);
+    cx.strokeStyle = "rgba(120,200,255,.16)"; for(let i = 0; i < 1024; i += 32){ cx.beginPath(); cx.moveTo(i,0); cx.lineTo(i,512); cx.stroke(); }
+    cx.direction = "rtl"; cx.textAlign = "center"; cx.fillStyle = "#ffffff"; cx.font = '700 92px "Readex Pro", Tahoma, sans-serif'; cx.fillText("غرفة الأخبار العالمية", 512, 230);
+    cx.direction = "ltr"; cx.fillStyle = "#e0ac3a"; cx.font = '600 58px "IBM Plex Sans Arabic", Tahoma, sans-serif'; cx.fillText("GLOBAL NEWSROOM", 512, 330);
+    ledTex.needsUpdate = true;
+  }}; deskSprites.led.redraw();
+  const ad = new THREE.Group(); ad.position.set(X3(1010),0,Z3(530)); staticGroup.add(ad);
+  box(2.6,.92,.9,mat("anchor","--s-trim",{roughness:.4}),0,.46,0,ad);
+  box(2.64,.05,.94,mat("desk","--s-desk"),0,.95,0,ad);
+  box(2.4,.07,.02,glow("#e0ac3a",8),0,.62,.46,ad);
+  box(.5,.3,.04,mat("screen","--s-screen"),.85,1.13,-.25,ad);
+  ad.userData.pick = {type:"emp", id:"reem"}; pickables.push(ad);
+  chair(X3(1010),Z3(486),0);
+  const camM = new THREE.MeshStandardMaterial({color:"#1e1e1e", roughness:.5});
+  [[960,628,-.28],[1060,628,.28]].forEach(([x,y,r],i) => {
+    const g = new THREE.Group(); g.position.set(X3(x),0,Z3(y)); g.rotation.y = r; staticGroup.add(g);
+    [[-.2,.12],[.2,.12],[0,-.22]].forEach(([dx,dz]) => { const l = cyl(.02,.02,1.32,trim,dx,.64,dz,g,6); l.rotation.z = dx*.35; l.rotation.x = -dz*.35; });
+    box(.34,.3,.62,camM,0,1.36,0,g); const lens = cyl(.09,.09,.22,camM,0,1.36,-.4,g,14); lens.rotation.x = Math.PI/2;
+    box(.07,.07,.02,glow("#ff3b30",9+i),.12,1.54,.32,g);
+  });
+  [[895,632],[1125,632]].forEach(([x,y],i) => { cyl(.03,.03,2.2,trim,X3(x),1.1,Z3(y),null,6); const l = box(.46,.34,.22,glow("#fff3d6",11+i),X3(x),2.25,Z3(y)); l.rotation.x = .55; });
+  label("استوديو الأخبار", X3(1010), 3.3, Z3(436), .45);
+
   // ---------- reception (outside the office) ----------
   label("السكرتارية", X3(1555), 1.9, Z3(SEC_HOME[1]+20), .4);
   [[1235,560],[1235,630]].forEach(([x,y]) => chair(X3(x),Z3(y),Math.PI/2));
@@ -577,7 +627,7 @@ function buildDesks(){
       deskSprites[key].redraw();
     }
   });
-  for(const s of list.filter(e => e.home)){
+  for(const s of list.filter(e => e.home && e.homeDesk === "reception")){
     const [x,y] = s.home, g = new THREE.Group(); g.position.set(X3(x),0,Z3(y+40)); dynGroup.add(g);
     const wood2 = mat("execwood","--s-exec-wood",{roughness:.5});
     box(2.8,1.05,.12,wood2,0,.52,.42,g); box(2.9,.06,.4,mat("gold","--s-gold",{roughness:.3,metalness:.4}),0,1.08,.42,g);
@@ -664,7 +714,23 @@ function setTag(id, kind, text){
   c.tag.visible = true;
 }
 
+// The studio is open on its west side; walkers enter there and go around it otherwise.
+const STUDIO = {x1:880, x2:1140, y1:440, y2:640};
+const inStudio = p => p[0] > STUDIO.x1 && p[0] < STUDIO.x2 && p[1] > STUDIO.y1 && p[1] < STUDIO.y2;
+function crossesStudio(a, b){ for(let t = .02; t < 1; t += .02){ if(inStudio([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t])) return true; } return false; }
+function aroundStudio(pts, from){
+  const out = []; let prev = from;
+  for(const q of pts){
+    if(!inStudio(prev) && !inStudio(q) && crossesStudio(prev, q)){
+      const y = (prev[1] + q[1]) / 2 < 540 ? 405 : 668;
+      out.push(...(prev[0] > q[0] ? [[1165,y],[855,y]] : [[855,y],[1165,y]]));
+    }
+    out.push(q); prev = q;
+  }
+  return out;
+}
 const ROOMS = [
+  {has:inStudio, inside:[915,495], outside:[860,495]},
   {has:p => p[0] > 1190 && p[1] < 470, inside:[1295,425], outside:[1295,530]},
   {has:p => p[0] > 770 && p[0] < 1190 && p[1] < 330, inside:[840,295], outside:[840,372]},
   {has:p => p[0] < 762 && p[1] > 578, inside:[380,620], outside:[380,540]}
@@ -673,7 +739,7 @@ function route(from, to){
   const A = ROOMS.find(r => r.has(from)), B = ROOMS.find(r => r.has(to)), pts = [];
   if(A && A !== B) pts.push(A.inside, A.outside);
   if(B && B !== A) pts.push(B.outside, B.inside);
-  pts.push(to); return pts;
+  pts.push(to); return aroundStudio(pts, from);
 }
 function walkTo(id, x, y, {sit=false, face=null, anim=null}={}){
   const c = chars[id]; if(!c) return 0;
@@ -958,7 +1024,7 @@ function toolsFor(s, key){
        return clip(p, 7000);
      }}
   ];
-  if(s.id === "sara" || s.id === "rana") t.push(
+  if(s.id === "sara") t.push(
     {name:"gmail_search", description:"ابحث في بريد المدير (Gmail) بصيغة بحث Gmail مثل: is:unread newer_than:2d أو from:name. يرجع المحادثات مع آخر رسالة في كل واحدة.",
      inputSchema:{type:"object", properties:{query:{type:"string"}}, required:["query"]},
      async execute({query}){ return clip(await call("Gmail", "search_threads", {query:String(query), pageSize:10, view:"THREAD_VIEW_SUMMARY"}, "Gmail", key, s.name + " تراجع البريد…"), 8000); }},
@@ -996,7 +1062,7 @@ function toolsNote(s){
   let n = `\n- تاريخ اليوم ${new Date().toLocaleDateString("ar-SA-u-ca-gregory", {weekday:"long", year:"numeric", month:"long", day:"numeric"})}.
 - لديك أداة search_web للبحث في الإنترنت و read_page لقراءة صفحة. استخدمها لأي سؤال عن أخبار أو أسعار أو أحداث أو معلومات قد تكون تغيّرت، ولا تعتمد على ذاكرتك فيها.
 - عند استخدام معلومات من الإنترنت اذكر في آخر الرد قسم "المصادر" بروابط بصيغة [اسم الموقع](الرابط) مع تاريخ الخبر.`;
-  if(s.id === "sara" || s.id === "rana") n += "\n- لديك وصول لبريد المدير في Gmail: gmail_search و gmail_read للقراءة، و gmail_draft لكتابة مسودات فقط (لا ترسل أي بريد). بعد إنشاء مسودة أعطِ المدير رابطها.";
+  if(s.id === "sara") n += "\n- لديك وصول لبريد المدير في Gmail: gmail_search و gmail_read للقراءة، و gmail_draft لكتابة مسودات فقط (لا ترسل أي بريد). بعد إنشاء مسودة أعطِ المدير رابطها.";
   if(s.id === "khaled") n += "\n- لديك وصول لجداول Google Sheets للمدير: sheet_read للقراءة و sheet_append للإضافة (فقط عند طلب صريح). اطلب رابط الجدول إن لم يعطك إياه.";
   return n;
 }
@@ -1077,7 +1143,7 @@ function renderComposer(){
     for(const s of staff()){
       const l = document.createElement("label"); l.className = "att";
       const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "att-" + s.id; cb.checked = attendees.includes(s.id); cb.disabled = !!meeting;
-      cb.onchange = () => { attendees = cb.checked ? [...new Set([...attendees, s.id])] : attendees.filter(x => x !== s.id); store.set("attendees", attendees); };
+      cb.onchange = () => { attendees = cb.checked ? [...new Set([...attendees, s.id])] : attendees.filter(x => x !== s.id); store.set("attendees2", attendees); };
       const d = document.createElement("span"); d.className = "dot"; d.style.background = s.color;
       l.append(cb, d, document.createTextNode(s.name)); att.append(l);
     }
@@ -1120,6 +1186,7 @@ function refreshStatuses(){
     else if(inMeet) setTag(s.id, live.meet && live.meet.from === s.id ? "work" : null, s.kind ? "يجهّز رأيه…" : "يفكّر…");
     else if(working[s.id]){ setTag(s.id, "work", live[s.id] && live[s.id].status && !live[s.id].text ? "يبحث…" : s.kind ? "يصمم…" : "يكتب…"); names.push(s.name); }
     else if(unread[s.id]) setTag(s.id, "new", "خلصت المهمة");
+    else if(DESK_OF[s.id] && board.news.some(c => c.desk === DESK_OF[s.id] && !board.decisions[c.id])) setTag(s.id, "info", board.news.filter(c => c.desk === DESK_OF[s.id] && !board.decisions[c.id]).length + " خبر بانتظارك");
     else setTag(s.id, null);
   }
   const n = $("now"); n.innerHTML = "";
@@ -1250,46 +1317,65 @@ function renderBoard(){
     acts.append(yes, no); card.append(acts); log.append(card);
   }
   const foot = el("div", "b-foot");
-  const send = el("button", "send", `أرسل المرشحين (${cand.length}) لماجد ليجهّز مسودة النشرة`); send.type = "button"; send.disabled = !cand.length;
-  send.onclick = () => sendCandidatesToMajed(cand);
-  foot.append(send, el("p", "b-meta", "قراراتك تُحفظ وتصل إلى نظام غرفة الأخبار في المشروع. لا يُنشر أي شيء دون موافقتك."));
+  const send = el("button", "send", `1. أرسل المرشحين (${cand.length}) لمريم للتحقق`); send.type = "button"; send.disabled = !cand.length;
+  send.onclick = () => sendCandidates("factcheck", cand);
+  const send2 = el("button", "sb", `2. اطلب من يوسف (رئيس التحرير) ترتيب النشرة`); send2.type = "button"; send2.disabled = !cand.length;
+  send2.onclick = () => sendCandidates("chief", cand);
+  foot.append(send, send2, el("p", "b-meta", "قراراتك تُحفظ وتصل إلى نظام غرفة الأخبار في المشروع. لا يُنشر أي شيء دون موافقتك."));
   log.append(foot);
 }
-function sendCandidatesToMajed(cand){
-  if(!byId("majed")){ notice("ماجد غير موجود في الفريق."); return; }
+function sendCandidates(to, cand){
+  if(!byId(to)){ notice("هذا الموظف غير موجود في الفريق."); return; }
   const lines = cand.map((c, i) => { const t = arTitle(c); return `${i + 1}. [${DESK_NAMES[c.desk]}] ${t || c.title}${t && t !== c.title ? " (العنوان الأصلي: " + c.title + ")" : ""} — ${c.source}${c.published ? " (" + String(c.published).slice(0, 10) + ")" : ""}\n   ${c.url}`; }).join("\n");
-  openEmployee("majed");
-  $("input").value = `جهّز مسودة نشرة اليوم من هذه الأخبار المرشحة فقط، بالعربية الفصحى المبسطة:\n${lines}\n\nلكل خبر: تحقق منه بالبحث ومن مصدر مستقل ثانٍ إن أمكن، واذكر مستوى التحقق (مؤكد / قيد التحقق / متنازع عليه)، وفرّق بين التصريحات والوقائع، ونبّه إذا كان الخبر قديمًا. رتّبها حسب الأهمية، واكتب لكل خبر عنوانًا وملخصًا محايدًا من سطرين والمصادر بروابطها. لا تكتب السكريبت بعد؛ أريد مراجعة العناوين أولًا.`;
+  openEmployee(to);
+  $("input").value = to === "factcheck"
+    ? `تحققي من هذه الأخبار المرشحة لنشرة اليوم:\n${lines}\n\nلكل خبر: ابحثي عن مصدر مستقل ثانٍ (ليس منقولًا عن نفس المصدر)، وتأكدي أنه ليس قديمًا أُعيد نشره، وفرّقي بين التصريحات والوقائع. أعطي كل خبر مستوى تحقق (مؤكد / قيد التحقق / متنازع عليه / غير صحيح) مع الأدلة والروابط وتاريخ التحقق.`
+    : `رتّب نشرة اليوم من هذه الأخبار المرشحة فقط:\n${lines}\n\nاعتمد فقط ما هو مؤكد، وضع ما هو قيد التحقق في قسم منفصل بوضوح. رتّب حسب الأهمية والحداثة والتأثير على الجمهور، مع توازن بين المجالات دون فرض حصص. لكل خبر: عنوان بالعربية وملخص محايد من سطرين والمصادر بروابطها ومستوى التحقق. لا سكريبت بعد؛ أريد مراجعة العناوين أولًا، ثم حدّد من يكلَّف بالسكريبت والإنتاج.`;
   autosize(); $("input").focus();
 }
 function openBoard(){
   target = {type:"board"};
-  const s = byId("majed"); if(s){ const [px, py] = homeOf(s); walkTo("me", px - 20, py + 120, {face:Math.PI}); focusOn(px, py + 40, Math.min(cam.rGoal, 16)); }
+  const s = byId("chief") || byId("majed"); if(s){ const [px, py] = homeOf(s); walkTo("me", px - 20, py + 120, {face:Math.PI}); focusOn(px, py + 40, Math.min(cam.rGoal, 16)); }
   openPanel();
 }
 
 /* ======================= Claude, voice ======================= */
+function teamDirectory(){ return staff().map(t => t.name + " (" + t.role + ")").join("، "); }
+const NEWS_RULES = `
+قواعد غرفة الأخبار (إلزامية):
+- اكتب بالعربية الفصحى المبسطة.
+- لا تخترع خبرًا أو رقمًا أو تصريحًا. إذا لم تجد مصدرًا فقل ذلك صراحة.
+- لكل معلومة: المصدر ورابطه وتاريخ النشر، وتاريخ الحدث إن توفر.
+- مستوى التحقق لكل خبر: مؤكد / قيد التحقق / متنازع عليه / غير صحيح. لا تقدّم ما هو قيد التحقق على أنه حقيقة.
+- تكرار الخبر في مواقع تنقل عن مصدر واحد ليس تأكيدًا مستقلًا.
+- فرّق بين التصريح (فلان قال) والواقعة المؤكدة.
+- الخبر العاجل: نبّه أن المعلومات أولية وقابلة للتغيير.
+- التزم بمهمتك. إذا طُلب منك ما هو من اختصاص زميل فقل ذلك واقترح اسمه.
+- لا يُنشر شيء دون موافقة المدير العام.`;
 function persona(s){
-  return `أنت "${s.name}"، تعمل بوظيفة "${s.role}" في مكتب يملكه المستخدم (وهو مديرك).
+  return `أنت "${s.name}"، ${s.gender === "f" ? "تعملين" : "تعمل"} بوظيفة "${s.role}" في مؤسسة GLOBAL NEWSROOM الإخبارية (غرفة الأخبار العالمية)، والمستخدم هو المدير العام.
+تغطي المؤسسة: المغرب، إسبانيا وسبتة، الأخبار العالمية، الرياضة (كرة القدم خاصة)، والاقتصاد والأسواق.
+فريق المؤسسة: ${teamDirectory()}.
 وصف عملك: ${s.desc}
 ${company ? "معلومات عن نشاط المدير وشركته:\n" + company + "\n" : ""}${handle ? "حساب إنستغرام: " + handle + "\n" : ""}${brandColors ? "ألوان الهوية: " + brandColors + "\n" : ""}
 قواعد:
-- رد بالعربية، وبلهجة قريبة من لهجة المدير إن كتب بالعامية، وبالفصحى المبسطة إن كتب بالفصحى.
+- رد بالعربية. ${s.news ? "محتوى الأخبار بالفصحى المبسطة دائمًا، وحديثك مع المدير ودود ومختصر." : "بلهجة قريبة من لهجة المدير إن كتب بالعامية، وبالفصحى المبسطة إن كتب بالفصحى."}
 - قدّم عملًا جاهزًا للاستخدام (نصوص، جداول، خطوات، كود) لا مجرد نصائح عامة.
 - كن عمليًا ومنظمًا، عناوين قصيرة وقوائم عند الحاجة، بلا إطالة.
 - إذا نقصتك معلومة جوهرية فاسأل سؤالًا واحدًا محددًا في آخر ردك، مع تقديم أفضل نسخة ممكنة الآن.
-- لا تدّعِ أنك أرسلت إيميلات أو نفّذت أشياء خارج هذه المحادثة.${toolsNote(s)}`;
+- لا تدّعِ أنك أرسلت إيميلات أو نفّذت أشياء خارج هذه المحادثة.${s.news ? NEWS_RULES : ""}${toolsNote(s)}`;
 }
+const defaultFormat = kind => kind === "carousel" ? "portrait" : kind === "storyboard" ? "story" : "square";
 function designBrief(s){
-  const carousel = s.kind === "carousel";
+  const carousel = s.kind === "carousel" || s.kind === "storyboard";
   return `\n\nأنت تصمم فعليًا، والصفحة ترسم تصميمك كصور. أعد JSON فقط بلا أي نص خارجه، بهذا الشكل:
 {"message":"رد قصير للمدير بلهجته (سطر أو سطرين) يشرح فكرة التصميم ويقترح الكابشن والهاشتاقات إن ناسب",
- "format":"${carousel ? "portrait" : "square"}",
+ "format":"${defaultFormat(s.kind)}",
  "handle":"${handle || ""}",
  "palette":{"bg":"#RRGGBB","fg":"#RRGGBB","accent":"#RRGGBB"},
  "slides":[{"layout":"cover|point|list|quote|cta","kicker":"","title":"","body":"","items":[],"button":"","num":1,"palette":{"bg":"#RRGGBB","fg":"#RRGGBB","accent":"#RRGGBB"}}]}
 قواعد التصميم:
-- ${carousel ? "كاروسيل من 5 إلى 8 شرائح: الأولى cover بعنوان يشد ويثير الفضول، الوسط point أو list (لكل شريحة فكرة واحدة، و num رقم النقطة)، والأخيرة cta تدعو للحفظ أو المتابعة أو الطلب. format دائمًا portrait." : "تصميم واحد (شريحة واحدة) إلا إذا طلب المدير أكثر من نسخة (حتى 3، كل نسخة شريحة بلوحة ألوان مختلفة في palette الخاصة بها). format: square للبوست، story للستوري، portrait للبوست الطولي."}
+- ${s.kind === "storyboard" ? "Storyboard لفيديو إخباري من 4 إلى 8 مشاهد، كل شريحة مشهد واحد: الأولى cover بعنوان الخبر، والوسط point أو list بالنص الذي يظهر على الشاشة، والأخيرة cta لختام النشرة. format: story (عمودي 1080×1920) افتراضيًا، أو square/portrait إذا طلب المدير. في message اكتب لكل مشهد: رقمه ومدته بالثواني والتعليق الصوتي المقترح (اختياري) ونوع الوسائط المطلوبة (رسم أصلي أو صورة مرخصة مع مصدرها). لا تقترح لقطات مصطنعة توحي بأنها تصوير حقيقي للحدث، ولا تكتب إلا من سكريبت أو أخبار معتمدة." : carousel ? "كاروسيل من 5 إلى 8 شرائح: الأولى cover بعنوان يشد ويثير الفضول، الوسط point أو list (لكل شريحة فكرة واحدة، و num رقم النقطة)، والأخيرة cta تدعو للحفظ أو المتابعة أو الطلب. format دائمًا portrait." : "تصميم واحد (شريحة واحدة) إلا إذا طلب المدير أكثر من نسخة (حتى 3، كل نسخة شريحة بلوحة ألوان مختلفة في palette الخاصة بها). format: square للبوست، story للستوري، portrait للبوست الطولي."}
 - النصوص قصيرة جدًا: kicker حتى 3 كلمات، title حتى 8 كلمات، body حتى 25 كلمة، items حتى 5 عناصر كل عنصر حتى 7 كلمات، button حتى 3 كلمات.
 - ألوان بتباين عالٍ بين bg و fg، ولون accent مميز. ${brandColors ? "استخدم ألوان الهوية." : "اختر ألوانًا تناسب الموضوع."}
 - الحقول غير المستخدمة اتركها فارغة. لا تستخدم إيموجي داخل العناوين.`;
@@ -1320,14 +1406,31 @@ function errText(e){
   if(c === "rate_limited") return "الفريق عليه طلبات كثيرة الآن. انتظر دقيقة ثم أرسل مرة ثانية.";
   return "تعذّر الرد هذه المرة. أرسل الطلب مرة ثانية.";
 }
-function voiceOf(id){ const s = byId(id); return (s && s.voice) || VOICES[Math.abs([...String(id)].reduce((a,ch) => a + ch.charCodeAt(0), 0)) % 4]; }
+// Which platform voice sounds male or female in Arabic is set by the manager in "أصوات الفريق" (it can differ by device).
+// Men speak only with voices marked male, women only with voices marked female. No matching voice → the text stays on screen, unspoken.
+let voiceGender = store.get("voiceGender", {buttery:"m", airy:"f", glassy:"f", rounded:"f"});
+let voiceTested = store.get("voiceTested", false);
+function voiceOf(id){
+  const s = byId(id); if(!s) return null;
+  const g = s.gender === "f" ? "f" : "m";
+  const pool = VOICES.filter(v => voiceGender[v] === g); if(!pool.length) return null;
+  const same = staff().filter(t => (t.gender === "f" ? "f" : "m") === g);
+  return pool[Math.max(0, same.findIndex(t => t.id === id)) % pool.length];
+}
+let warnedNoVoice = {};
+function noVoice(id){
+  const s = byId(id), g = s && s.gender === "f" ? "f" : "m";
+  if(!warnedNoVoice[g]){ warnedNoVoice[g] = true; notice(`لا يوجد صوت ${g === "f" ? "نسائي" : "رجالي"} محدد، فلن يُقرأ كلام ${s ? s.name : "الموظف"} بصوت. حدّده من زر «أصوات الفريق» فوق.`); }
+}
 function speakNow(id, text){
   if(!tts) return;
-  tts.speak([{text: plain(text), voice: voiceOf(id), language:"ar", id}]).catch(e => { if(e && e.code === "not_granted"){ voiceOn = false; store.set("voice", false); drawVoiceBtn(); } });
+  const v = voiceOf(id); if(!v){ noVoice(id); return; }
+  tts.speak([{text: plain(text), voice: v, language:"ar", id}]).catch(e => { if(e && e.code === "not_granted"){ voiceOn = false; store.set("voice", false); drawVoiceBtn(); } });
 }
 function speakQueue(id, text, force){
   if(!tts || (!voiceOn && !force)) return;
-  const line = [{text: plain(text), voice: voiceOf(id), language:"ar", id}];
+  const v = voiceOf(id); if(!v){ noVoice(id); return; }
+  const line = [{text: plain(text), voice: v, language:"ar", id}];
   (tts.active() ? tts.add(line) : tts.speak(line)).catch(e => { if(e && e.code === "not_granted"){ voiceOn = false; store.set("voice", false); drawVoiceBtn(); } });
 }
 function drawVoiceBtn(){ $("voiceBtn").setAttribute("aria-pressed", String(voiceOn)); $("voiceLbl").textContent = voiceOn ? "الصوت يعمل" : "الصوت مطفأ"; $("waves").style.display = voiceOn ? "" : "none"; }
@@ -1358,7 +1461,7 @@ async function deskTask(id, text){
   try{
     if(s.kind){
       const d = await sample.json(turns, {cache:false, signal:ctl.signal, tools:toolsFor(s, id)});
-      if(d && Array.isArray(d.slides) && d.slides.length){ d.slides = d.slides.slice(0, 10); d.format = FMT[d.format] ? d.format : (s.kind === "carousel" ? "portrait" : "square"); reply = {role:"assistant", content: String(d.message || "جاهز التصميم."), design:d}; }
+      if(d && Array.isArray(d.slides) && d.slides.length){ d.slides = d.slides.slice(0, 10); d.format = FMT[d.format] ? d.format : defaultFormat(s.kind); reply = {role:"assistant", content: String(d.message || "جاهز التصميم."), design:d}; }
       else reply = {role:"assistant", content: String((d && d.message) || "ما قدرت أطلع التصميم هالمرة، أعد الطلب بتفاصيل أكثر.")};
     } else {
       const r = await sample(turns, {cache:false, signal:ctl.signal, tools:toolsFor(s, id), onText:({text}) => { live[id].text = text; updateLive(id); }});
@@ -1422,7 +1525,7 @@ ${style}`;
 }
 async function closeMeeting(){
   if(!meeting) return;
-  const lead = meeting.team.find(s => s.id === "sara") || meeting.team[0];
+  const lead = meeting.team.find(s => s.id === "chief") || meeting.team.find(s => s.id === "sara") || meeting.team[0];
   if(!meeting.ctl.signal.aborted && meeting.history.some(x => x.n !== "المدير")){
     const prompt = persona(lead) + `\n\n---\nانتهى الاجتماع. هذا ما قيل:\n${meeting.history.map(x => "[" + x.n + "]: " + x.t).join("\n\n")}` +
       `\n\nاكتب محضر اجتماع مختصر بهذا الشكل:\n#### القرارات\n- ...\n#### المهام\n1. المهمة — المسؤول — الموعد المقترح\n#### الخطوة الأولى اليوم\nسطر واحد.`;
@@ -1457,8 +1560,9 @@ function vmReset(){ clearTimeout(vm.timer); clearInterval(vm.waitSpeak); vm.stat
 async function startVoiceMeeting(){
   if(!await ensureCaps()){ notice("الاجتماع يحتاج فتح الصفحة داخل Claude والسماح لها باستخدام Claude."); return; }
   if(!dict){ notice("الاجتماع الصوتي يحتاج المايك، وهو متاح في متصفح Chrome أو Edge وفي تطبيق Claude على الكمبيوتر. تقدر تعقد الاجتماع كتابةً من هنا."); return; }
+  if(tts && !voiceTested){ openVoices(); notice("قبل الاجتماع الصوتي: اسمع الأصوات وحدّد الرجالي والنسائي، ثم اضغط «ابدأ اجتماعًا صوتيًا» مرة ثانية."); voiceTested = true; store.set("voiceTested", true); return; }
   if(!await gatherTeam(true)) return;
-  const lead = meeting.team.find(s => s.id === "sara") || meeting.team[0];
+  const lead = meeting.team.find(s => s.id === "chief") || meeting.team.find(s => s.id === "sara") || meeting.team[0];
   const hello = "أهلًا، الفريق كله حاضر. تفضل، وش موضوع الاجتماع؟";
   meeting.history.push({n:lead.name, t:hello}); meetLog.push({from:lead.id, name:lead.name, content:hello}); store.set("meet", meetLog);
   speakQueue(lead.id, hello, true); renderLog();
@@ -1579,7 +1683,7 @@ function openHire(){ if(freeSlot() < 0){ const n = $("now"); n.textContent = "ك
 function openEmp(s){
   editing = s ? s.id : null; confirmDel = false;
   $("empTitle").textContent = s ? "تعديل بيانات " + s.name : "توظيف موظف جديد";
-  $("empName").value = s ? s.name : ""; $("empRole").value = s ? s.role : ""; $("empDesc").value = s ? s.desc : "";
+  $("empName").value = s ? s.name : ""; $("empRole").value = s ? s.role : ""; $("empDesc").value = s ? s.desc : ""; $("empGender").value = s ? (s.gender || "m") : "m";
   $("empDelete").hidden = !s || staff().length <= 1; $("empDelete").textContent = "إنهاء خدمة الموظف";
   $("empDlg").showModal();
 }
@@ -1588,15 +1692,19 @@ $("editBtn").onclick = () => target && target.type === "emp" && openEmp(byId(tar
 $("empCancel").onclick = () => $("empDlg").close();
 $("empForm").addEventListener("submit", e => {
   e.preventDefault();
-  const v = {name:$("empName").value.trim(), role:$("empRole").value.trim(), desc:$("empDesc").value.trim()};
+  const v = {name:$("empName").value.trim(), role:$("empRole").value.trim(), desc:$("empDesc").value.trim(), gender:$("empGender").value === "f" ? "f" : "m"};
   if(!v.name || !v.role || !v.desc) return;
   let openId = editing;
-  if(editing){ const c = custom.find(x => x.id === editing); if(c) Object.assign(c, v); else edits[editing] = {...(edits[editing]||{}), ...v}; }
+  if(editing){ if(renderer) setTimeout(buildDesks, 0);
+    const cur = byId(editing), look = cur && cur.gender !== v.gender ? LOOKS[v.gender][0] : null;
+    const extra = look ? {skin:look[0], hair:look[1], style:look[2]} : {};
+    const c = custom.find(x => x.id === editing); if(c) Object.assign(c, v, extra); else edits[editing] = {...(edits[editing]||{}), ...v, ...extra};
+  }
   else {
     const slot = freeSlot(); if(slot < 0) return;
-    const id = "c" + Date.now().toString(36), n = custom.length, look = LOOKS[n % LOOKS.length];
+    const id = "c" + Date.now().toString(36), n = custom.length, looks = LOOKS[v.gender], look = looks[n % looks.length];
     const kind = /كاروسيل|carousel/i.test(v.role) ? "carousel" : /مصمم|تصميم|جرافيك|design/i.test(v.role) ? "graphic" : undefined;
-    custom.push({id, slot, ...v, kind, color:PALETTE[n % PALETTE.length], skin:look[0], hair:look[1], style:look[2], voice:VOICES[n % 4], starters:[]});
+    custom.push({id, slot, ...v, news:true, kind, color:PALETTE[n % PALETTE.length], skin:look[0], hair:look[1], style:look[2], starters:[]});
     openId = id;
   }
   store.set("custom", custom); store.set("edits", edits);
@@ -1607,9 +1715,33 @@ $("empDelete").onclick = () => {
   if(working[editing]) working[editing].abort();
   if(custom.some(x => x.id === editing)) custom = custom.filter(x => x.id !== editing); else removed.push(editing);
   delete chats[editing]; delete unread[editing]; attendees = attendees.filter(x => x !== editing);
-  store.set("custom", custom); store.set("removed", removed); store.set("chats", chats); store.set("attendees", attendees); store.set("unread", unread);
+  store.set("custom", custom); store.set("removed", removed); store.set("chats", chats); store.set("attendees2", attendees); store.set("unread", unread);
   $("empDlg").close(); closePanel(); if(renderer) buildDesks();
 };
+function openVoices(){
+  const rows = $("vgRows"); rows.innerHTML = "";
+  VOICES.forEach((v, i) => {
+    const r = document.createElement("div"); r.className = "row"; r.style.justifyContent = "space-between";
+    const name = document.createElement("b"); name.textContent = "الصوت " + (i + 1);
+    const play = document.createElement("button"); play.type = "button"; play.className = "sb"; play.textContent = "اسمع";
+    play.onclick = () => { if(!tts){ $("vgNote").textContent = "القراءة بالصوت غير متاحة هنا. افتح المكتب في Chrome أو Edge أو تطبيق Claude على الكمبيوتر."; return; }
+      tts.speak([{text:"السلام عليكم، معكم غرفة الأخبار العالمية. هذه نشرة تجريبية.", voice:v, language:"ar"}]).catch(() => { $("vgNote").textContent = "تعذّر تشغيل الصوت. جرّب مرة ثانية."; }); };
+    const sel = document.createElement("select"); sel.id = "vg-" + v; sel.setAttribute("aria-label", "نوع الصوت " + (i + 1));
+    [["m","رجالي"],["f","نسائي"],["x","لا أستخدمه"]].forEach(([val, lab]) => { const o = document.createElement("option"); o.value = val; o.textContent = lab; sel.append(o); });
+    sel.value = voiceGender[v] || "x";
+    const right = document.createElement("div"); right.className = "row"; right.append(play, sel);
+    r.append(name, right); rows.append(r);
+  });
+  $("vgNote").textContent = "إذا سمعت الأصوات الأربعة متشابهة، فالمنصة تقرأ العربية على جهازك بصوت واحد. اختر له النوع المناسب، وضع الباقي «لا أستخدمه».";
+  $("vgDlg").showModal();
+}
+$("voicesBtn").onclick = () => { ensureCaps().then(openVoices); };
+$("vgCancel").onclick = () => $("vgDlg").close();
+$("vgForm").addEventListener("submit", e => { e.preventDefault();
+  VOICES.forEach(v => { const val = $("vg-" + v).value; voiceGender[v] = val === "m" || val === "f" ? val : "x"; });
+  store.set("voiceGender", voiceGender); voiceTested = true; store.set("voiceTested", true); warnedNoVoice = {}; $("vgDlg").close();
+  if(tts) tts.stop().catch(() => {});
+});
 $("companyBtn").onclick = () => { $("coText").value = company; $("coHandle").value = handle; $("coColors").value = brandColors; $("coDlg").showModal(); };
 $("coCancel").onclick = () => $("coDlg").close();
 $("coForm").addEventListener("submit", e => { e.preventDefault(); company = $("coText").value.trim(); handle = $("coHandle").value.trim(); brandColors = $("coColors").value.trim();
