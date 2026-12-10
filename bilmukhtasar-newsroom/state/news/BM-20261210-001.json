@@ -1,0 +1,78 @@
+{
+ "id": "BM-20261210-001",
+ "demo": false,
+ "title": "قنصلية متنقلة للمغرب في لوركا يوم السبت 12 دجنبر",
+ "category": "جالية · خدمات قنصلية",
+ "sources": [
+  {
+   "name": "Islam en Murcia (مدونة تنقل بلاغ القنصلية)",
+   "url": "https://islamenmurcia.blogspot.com/2026/12/el-consulado-de-marruecos-se-traslada.html",
+   "published": "2026-12-09",
+   "owner": "Islam en Murcia"
+  }
+ ],
+ "event_time": "2026-12-12T09:00:00Z",
+ "original_published": "2026-12-09",
+ "discovered_at": "2026-12-10T03:27:34Z",
+ "discovered_by": "EMP-03",
+ "status": "REJECTED",
+ "owner": "EMP-07",
+ "viral": null,
+ "verification": {
+  "level": "under_review",
+  "checked_at": "2026-12-10T03:27:34Z",
+  "independent_sources": 0,
+  "evidence": [
+   "المصدر الوحيد مدونة تنقل بلاغًا منسوبًا للقنصلية العامة في مرسية",
+   "البحث لم يجد مصدرًا مستقلًا ثانيًا لهذا التاريخ (نتائج لوركا في 2023 وغرناطة ولاردة في 2026 لأحداث أخرى)"
+  ],
+  "unconfirmed": [
+   "تاريخ 12 دجنبر 2026 والخدمات المقدمة"
+  ],
+  "checked_by": "EMP-07"
+ },
+ "decision": null,
+ "content": {},
+ "visuals": [],
+ "files": [],
+ "qc": null,
+ "approval": null,
+ "schedule": null,
+ "publish": {
+  "status": "not_published",
+  "links": []
+ },
+ "performance": null,
+ "cost": {
+  "usd": 0.0,
+  "items": []
+ },
+ "history": [
+  {
+   "at": "2026-12-10T03:27:34Z",
+   "status": "DISCOVERED",
+   "by": "EMP-03",
+   "note": "اكتشاف"
+  },
+  {
+   "at": "2026-12-10T03:27:34Z",
+   "status": "ANALYZING",
+   "by": "EMP-06",
+   "note": ""
+  },
+  {
+   "at": "2026-12-10T03:27:34Z",
+   "status": "VERIFYING",
+   "by": "EMP-07",
+   "note": ""
+  },
+  {
+   "at": "2026-12-10T03:27:34Z",
+   "status": "REJECTED",
+   "by": "EMP-07",
+   "note": "مصدر واحد غير رسمي. يُعاد فتحه إذا نشرت القنصلية أو MAP البلاغ"
+  }
+ ],
+ "slug": "12",
+ "updated_at": "2026-12-10T03:27:34Z"
+}

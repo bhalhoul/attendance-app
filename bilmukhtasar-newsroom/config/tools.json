@@ -1,0 +1,213 @@
+[
+ {
+  "name": "Parallel Search (MCP)",
+  "version": "connector",
+  "status": "works",
+  "tested": "2026-12-10 web_search returned current articles",
+  "functions": [
+   "web_search",
+   "web_fetch"
+  ],
+  "employees": [
+   "EMP-02",
+   "EMP-03",
+   "EMP-04",
+   "EMP-05",
+   "EMP-07",
+   "EMP-11"
+  ],
+  "cost": "included"
+ },
+ {
+  "name": "ElevenLabs (MCP)",
+  "version": "connector",
+  "status": "works",
+  "tested": "account_get_usage: creator tier, 6,454 characters left this month; Mazen Lawand voice found (Arabic, male)",
+  "functions": [
+   "creative_generate_speech",
+   "account_get_usage"
+  ],
+  "employees": [
+   "EMP-12"
+  ],
+  "cost": "~0.00018 USD/char; keep 1,500 chars for the publishing session"
+ },
+ {
+  "name": "ElevenLabs (direct API via proxy)",
+  "version": "v1",
+  "status": "fails",
+  "tested": "HTTP 401 on /v1/user/subscription and /v1/voices/{id}",
+  "functions": [],
+  "employees": [],
+  "cost": "-"
+ },
+ {
+  "name": "vidIQ (MCP)",
+  "version": "connector",
+  "status": "connected, no credits",
+  "tested": "vidiq_balance: 0 credits (renews 2026-12-15, max 150)",
+  "functions": [
+   "trends",
+   "analytics",
+   "publishing (not used: single-publisher rule)"
+  ],
+  "employees": [
+   "EMP-05",
+   "EMP-16"
+  ],
+  "cost": "credits"
+ },
+ {
+  "name": "Gmail (MCP)",
+  "version": "connector",
+  "status": "works",
+  "tested": "search_threads returned results",
+  "functions": [
+   "drafts for reports/notifications"
+  ],
+  "employees": [
+   "EMP-01"
+  ],
+  "cost": "free"
+ },
+ {
+  "name": "Google Sheets (MCP)",
+  "version": "connector",
+  "status": "untested",
+  "tested": "-",
+  "functions": [
+   "performance log"
+  ],
+  "employees": [
+   "EMP-16"
+  ],
+  "cost": "free"
+ },
+ {
+  "name": "Scheduled tasks (claude-code-remote)",
+  "version": "-",
+  "status": "works",
+  "tested": "list_triggers: 2 active tasks belong to the short-videos session (they publish via vidIQ)",
+  "functions": [
+   "24/7 cycles"
+  ],
+  "employees": [
+   "EMP-01"
+  ],
+  "cost": "session usage"
+ },
+ {
+  "name": "Remotion",
+  "version": "4.0.540",
+  "status": "works",
+  "tested": "rendered BM-20261210-002 cards (1080x1350, 1080x1920) via short-videos engine",
+  "functions": [
+   "NewsCard",
+   "StudioVideo"
+  ],
+  "employees": [
+   "EMP-10",
+   "EMP-13"
+  ],
+  "cost": "local"
+ },
+ {
+  "name": "FFmpeg",
+  "version": "6.1.1",
+  "status": "works",
+  "tested": "reel-draft.mp4 1080x1920 h264 34.03s; blackdetect 0",
+  "functions": [
+   "xfade",
+   "loudnorm",
+   "blackdetect",
+   "drawtext"
+  ],
+  "employees": [
+   "EMP-12",
+   "EMP-13",
+   "EMP-14"
+  ],
+  "cost": "local"
+ },
+ {
+  "name": "ImageMagick",
+  "version": "6.9.12",
+  "status": "works",
+  "tested": "convert available (no `magick`)",
+  "functions": [
+   "resize",
+   "compose"
+  ],
+  "employees": [
+   "EMP-10"
+  ],
+  "cost": "local"
+ },
+ {
+  "name": "Playwright + Chromium",
+  "version": "1.63.0",
+  "status": "works",
+  "tested": "UI screenshots and Remotion browser",
+  "functions": [
+   "UI tests"
+  ],
+  "employees": [
+   "EMP-14"
+  ],
+  "cost": "local"
+ },
+ {
+  "name": "Node.js / npm",
+  "version": "22.23.5",
+  "status": "works",
+  "tested": "npm ci in engine",
+  "functions": [],
+  "employees": [],
+  "cost": "local"
+ },
+ {
+  "name": "Python",
+  "version": "3.13",
+  "status": "works",
+  "tested": "pytest 7 tests",
+  "functions": [],
+  "employees": [],
+  "cost": "local"
+ },
+ {
+  "name": "yt-dlp",
+  "version": "-",
+  "status": "missing",
+  "tested": "not installed",
+  "functions": [],
+  "employees": [],
+  "cost": "-"
+ },
+ {
+  "name": "Meta / TikTok publishing APIs",
+  "version": "-",
+  "status": "not connected here",
+  "tested": "publishing belongs to the short-videos session",
+  "functions": [],
+  "employees": [],
+  "cost": "-"
+ },
+ {
+  "name": "Context7, 21st.dev, Superpowers",
+  "version": "-",
+  "status": "not found in this session",
+  "tested": "not in tool list",
+  "functions": [],
+  "employees": [],
+  "cost": "-"
+ },
+ {
+  "name": "Canva, Google Drive/Docs, WordPress, Make, Shopify",
+  "version": "connector",
+  "status": "listed, untested",
+  "tested": "-",
+  "functions": [],
+  "employees": [],
+  "cost": "-"
+ }
+]

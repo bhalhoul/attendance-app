@@ -1,0 +1,22 @@
+{
+ "id": "J-00001",
+ "key": "score:BM-20261210-002",
+ "employee": "EMP-06",
+ "kind": "viral_score",
+ "news_id": "BM-20261210-002",
+ "payload": {},
+ "priority": 50,
+ "status": "done",
+ "attempts": 1,
+ "max_attempts": 3,
+ "lease_until": null,
+ "not_before": null,
+ "error": null,
+ "output": {
+  "score": 62
+ },
+ "created_at": "2026-12-10T03:27:34Z",
+ "created_by": "EMP-01",
+ "started_at": "2026-12-10T03:27:34Z",
+ "finished_at": "2026-12-10T03:27:34Z"
+}

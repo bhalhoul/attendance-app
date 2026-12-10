@@ -1,0 +1,8 @@
+{
+ "monitor_minutes": 15,
+ "trends_minutes": 30,
+ "viral_minutes": 30,
+ "morning_report": "08:30",
+ "evening_report": "21:30",
+ "timezone": "Europe/Madrid"
+}

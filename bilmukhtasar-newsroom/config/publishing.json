@@ -1,0 +1,6 @@
+{
+ "enabled": false,
+ "publisher": "short-videos session (single-publisher rule)",
+ "handoff_dir": "short-videos/office/ready",
+ "auto_publish": false
+}

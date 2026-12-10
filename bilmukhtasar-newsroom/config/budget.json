@@ -1,0 +1,10 @@
+{
+ "daily_usd": 3.0,
+ "monthly_usd": 60.0,
+ "elevenlabs_chars_month": 0,
+ "elevenlabs_min_reserve": 1500,
+ "ai_usd_day": 2.0,
+ "videos_per_day": 4,
+ "cards_per_day": 20,
+ "max_concurrent_agents": 3
+}

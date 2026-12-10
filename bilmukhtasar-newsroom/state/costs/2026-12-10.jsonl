@@ -1,0 +1,3 @@
+{"at": "2026-12-10T03:27:34Z", "tool": "remotion", "units": 8, "unit": "still", "usd": 0.0, "news_id": "BM-20261210-002", "job_id": null, "note": "محلي، بدون تكلفة"}
+{"at": "2026-12-10T03:27:34Z", "tool": "ffmpeg", "units": 4, "unit": "render", "usd": 0.0, "news_id": "BM-20261210-002", "job_id": null, "note": "محلي، بدون تكلفة"}
+{"at": "2026-12-10T03:27:34Z", "tool": "parallel_search", "units": 4, "unit": "search", "usd": 0.0, "news_id": "BM-20261210-002", "job_id": null, "note": "طبقة مجانية"}

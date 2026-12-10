@@ -1,0 +1,24 @@
+{"at": "2026-12-10T03:27:34Z", "kind": "news.discovered", "actor": "EMP-03", "message": "قنصلية متنقلة للمغرب في لوركا يوم السبت 12 دجنبر", "news_id": "BM-20261210-001", "demo": false}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-06", "message": "DISCOVERED → ANALYZING", "news_id": "BM-20261210-001", "title": "قنصلية متنقلة للمغرب في لوركا يوم السبت 12 دجنبر"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-07", "message": "ANALYZING → VERIFYING", "news_id": "BM-20261210-001", "title": "قنصلية متنقلة للمغرب في لوركا يوم السبت 12 دجنبر"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-07", "message": "VERIFYING → REJECTED · مصدر واحد غير رسمي. يُعاد فتحه إذا نشرت القنصلية أو MAP البلاغ", "news_id": "BM-20261210-001", "title": "قنصلية متنقلة للمغرب في لوركا يوم السبت 12 دجنبر"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.discovered", "actor": "EMP-03", "message": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز", "news_id": "BM-20261210-002", "demo": false}
+{"at": "2026-12-10T03:27:34Z", "kind": "job.queued", "actor": "EMP-01", "message": "viral_score → EMP-06", "job_id": "J-00001", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:27:34Z", "kind": "job.started", "actor": "EMP-06", "message": "viral_score", "job_id": "J-00001", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-06", "message": "DISCOVERED → ANALYZING", "news_id": "BM-20261210-002", "title": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز"}
+{"at": "2026-12-10T03:27:34Z", "kind": "job.done", "actor": "EMP-06", "message": "viral_score", "job_id": "J-00001", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:27:34Z", "kind": "job.queued", "actor": "EMP-01", "message": "verify → EMP-07", "job_id": "J-00002", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:27:34Z", "kind": "job.started", "actor": "EMP-07", "message": "verify", "job_id": "J-00002", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-07", "message": "ANALYZING → VERIFYING", "news_id": "BM-20261210-002", "title": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-07", "message": "VERIFYING → VERIFIED", "news_id": "BM-20261210-002", "title": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز"}
+{"at": "2026-12-10T03:27:34Z", "kind": "job.done", "actor": "EMP-07", "message": "verify", "job_id": "J-00002", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-01", "message": "VERIFIED → APPROVED_FOR_PRODUCTION · تقييم 62: بطاقة + ريل قصير بلا صوت (رصيد ElevenLabs منخفض)", "news_id": "BM-20261210-002", "title": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-08", "message": "APPROVED_FOR_PRODUCTION → WRITING", "news_id": "BM-20261210-002", "title": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-10", "message": "WRITING → DESIGNING", "news_id": "BM-20261210-002", "title": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-13", "message": "DESIGNING → EDITING · FFmpeg: 5 مشاهد Remotion ثابتة + انتقالات", "news_id": "BM-20261210-002", "title": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-13", "message": "EDITING → QUALITY_CHECK", "news_id": "BM-20261210-002", "title": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز"}
+{"at": "2026-12-10T03:27:34Z", "kind": "news.state", "actor": "EMP-14", "message": "QUALITY_CHECK → WAITING_APPROVAL · مسودة جاهزة لموافقة المدير — لا نشر", "news_id": "BM-20261210-002", "title": "الحكومة الإسبانية: 18,793 عادوا من سبتة إلى المغرب منذ أزمة يوليوز"}
+{"at": "2026-12-10T03:27:34Z", "kind": "cost", "actor": "remotion", "message": "8 still ≈ 0.0$", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:27:34Z", "kind": "cost", "actor": "ffmpeg", "message": "4 render ≈ 0.0$", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:27:34Z", "kind": "cost", "actor": "parallel_search", "message": "4 search ≈ 0.0$", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:27:34Z", "kind": "draft.ready", "actor": "EMP-14", "message": "مسودة جاهزة للموافقة", "news_id": "BM-20261210-002"}
