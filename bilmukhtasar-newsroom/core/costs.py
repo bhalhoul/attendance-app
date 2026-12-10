@@ -23,7 +23,7 @@ def spent_today(day: str | None = None) -> dict:
         for l in p.read_text(encoding="utf-8").splitlines():
             r = json.loads(l)
             tot["usd"] += r.get("usd", 0.0)
-            if r["tool"] == "elevenlabs":
+            if r["tool"].startswith("elevenlabs"):
                 tot["elevenlabs_chars"] += r.get("units", 0)
     return tot
 
