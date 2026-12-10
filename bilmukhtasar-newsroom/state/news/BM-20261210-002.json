@@ -161,8 +161,13 @@
    "voice": {
     "provider": "ElevenLabs",
     "voice": "Mazen Lawand (rPNcQ53R703tTmtue1AT)",
-    "status": "not_generated",
-    "chars_estimate": 560
+    "status": "generated",
+    "chars_estimate": 560,
+    "file": "assets/BM-20261210-002/audio/vo-mazen.mp3",
+    "duration_s": 37.64,
+    "chars": 435,
+    "approved_by": "MANAGER",
+    "generated_at": "2026-12-10T03:41:31Z"
    }
   }
  },
@@ -195,6 +200,14 @@
   {
    "kind": "scene_specs",
    "path": "assets/BM-20261210-002/specs/"
+  },
+  {
+   "path": "assets/BM-20261210-002/out/reel-voice.mp4",
+   "kind": "reel",
+   "w": 1080,
+   "h": 1920,
+   "duration_s": 38.8,
+   "audio": "aac, -13.9 LUFS"
   }
  ],
  "qc": {
@@ -253,7 +266,23 @@
     "note": "لا يوجد تعليق صوتي: فيديو صامت. التعليق ينتظر موافقة المدير على الرصيد"
    }
   ],
-  "revisions": 4
+  "revisions": 4,
+  "reruns": [
+   {
+    "at": "2026-12-10T03:41:31Z",
+    "by": "EMP-14",
+    "file": "reel-voice.mp4",
+    "checks": {
+     "dims": "1080x1920 ok",
+     "duration": "38.8s ok (30-90)",
+     "black_frames": 0,
+     "loudness": "-13.9 LUFS integrated, LRA 2.0",
+     "sync": "scene cuts at 5.55/15.55/25.48/33.78s match word timings",
+     "text_cut": "none (frames 3/10/20/29/36s)"
+    },
+    "result": "pass"
+   }
+  ]
  },
  "approval": null,
  "schedule": null,
@@ -326,8 +355,14 @@
    "status": "WAITING_APPROVAL",
    "by": "EMP-14",
    "note": "مسودة جاهزة لموافقة المدير — لا نشر"
+  },
+  {
+   "at": "2026-12-10T03:41:31Z",
+   "status": "WAITING_APPROVAL",
+   "by": "EMP-12",
+   "note": "تعليق صوتي بصوت مازن (435 حرفًا) بموافقة المدير، والريل أعيد تركيبه على توقيت الكلام"
   }
  ],
  "slug": "18-793",
- "updated_at": "2026-12-10T03:27:34Z"
+ "updated_at": "2026-12-10T03:41:31Z"
 }

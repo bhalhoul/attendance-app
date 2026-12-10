@@ -22,3 +22,6 @@
 {"at": "2026-12-10T03:27:34Z", "kind": "cost", "actor": "ffmpeg", "message": "4 render ≈ 0.0$", "news_id": "BM-20261210-002"}
 {"at": "2026-12-10T03:27:34Z", "kind": "cost", "actor": "parallel_search", "message": "4 search ≈ 0.0$", "news_id": "BM-20261210-002"}
 {"at": "2026-12-10T03:27:34Z", "kind": "draft.ready", "actor": "EMP-14", "message": "مسودة جاهزة للموافقة", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:41:31Z", "kind": "cost", "actor": "elevenlabs_char", "message": "435 char ≈ 0.0783$", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:41:31Z", "kind": "voice.generated", "actor": "EMP-12", "message": "تعليق مازن لخبر سبتة: 37.6 ثانية، 435 حرفًا", "news_id": "BM-20261210-002"}
+{"at": "2026-12-10T03:41:31Z", "kind": "qc.pass", "actor": "EMP-14", "message": "الريل الصوتي اجتاز الفحص", "news_id": "BM-20261210-002"}
